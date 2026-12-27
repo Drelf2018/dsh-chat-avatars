@@ -36,7 +36,29 @@
     "\u4E2A\u4EBA\u5934\u50CF": "Personal",
     "\u56E2\u961F\u5957\u88C5": "Team sets",
     "\u4E92\u52A8\u4F53\u9A8C": "Playground",
+    "\u663E\u793A\u6548\u679C": "Display",
     "\u5DE5\u4F5C\u533A": "Workspace",
+    "\u4F5C\u7528\u57DF": "Scope",
+    "\u5168\u5C40": "Global",
+    "\u5168\u5C40\u9ED8\u8BA4": "Global defaults",
+    "\u6062\u590D\u9ED8\u8BA4": "Restore defaults",
+    "\u5DF2\u6062\u590D\u5168\u5C40\u9ED8\u8BA4 \xB7 \u5C1A\u672A\u4FDD\u5B58": "Restored global defaults \xB7 Unsaved",
+    "\u672C\u5DE5\u4F5C\u533A\u5DF2\u8986\u76D6": "Overridden here",
+    "\u8DDF\u968F\u5168\u5C40": "Following global",
+    "\u6062\u590D\u8DDF\u968F\u5168\u5C40": "Follow global",
+    "\u5F00": "On",
+    "\u5173": "Off",
+    "\u4F5C\u7528\u57DF\u8DDF\u968F\u9876\u90E8\uFF1A\u5168\u5C40\u9ED8\u8BA4\uFF0C\u6216\u5F53\u524D\u5DE5\u4F5C\u533A\u7684\u8986\u76D6\u3002": "Scope follows the selector above: global defaults, or overrides for this workspace.",
+    "\u6D88\u606F\u663E\u793A": "Message display",
+    "\u7C98\u6027\u8DDF\u968F\u5934\u50CF": "Sticky avatars",
+    "\u957F\u56DE\u590D\u6EDA\u52A8\u65F6\uFF0C\u5934\u50CF\u5148\u968F\u9996\u884C\u79FB\u52A8\u3002\u9996\u884C\u6EDA\u51FA\u540E\u5438\u9644\u5728\u5BF9\u8BDD\u9876\u90E8\uFF0C\u76F4\u5230\u6D88\u606F\u672B\u5C3E\u6EDA\u51FA\u540E\u968F\u6700\u540E\u4E00\u884C\u79BB\u5F00\u3002": "On long replies the avatar follows the first line, sticks to the top of the conversation once it scrolls away, then leaves with the last line after the message scrolls out.",
+    "\u64CD\u4F5C\u680F\u4E0E\u6D88\u606F\u5BF9\u9F50": "Align message actions",
+    "\u6D88\u606F\u4E0B\u65B9\u7684\u6309\u94AE\u680F\u6539\u4E0E\u6D88\u606F\u5185\u5BB9\u8FB9\u7F18\u5BF9\u9F50\uFF0C\u800C\u4E0D\u662F\u505C\u5728\u5934\u50CF\u69FD\u6216\u65E7\u4F4D\u7F6E\u3002": "Move the action row under a message to the edge of its content instead of the old avatar gutter.",
+    "\u4E24\u4FA7\u5BF9\u79F0\u7559\u767D": "Symmetric gutters",
+    "\u5934\u50CF\u8BA9\u4E00\u4FA7\u5185\u7F29\u591A\u5C11\uFF0C\u53E6\u4E00\u4FA7\u4E5F\u5185\u7F29\u591A\u5C11\uFF0C\u6D88\u606F\u5217\u4FDD\u6301\u5C45\u4E2D\u3002": "Reserve the same gutter on both sides so the message column stays centered.",
+    "\u601D\u8003\u4E2D\u7684\u5360\u4F4D\u5934\u50CF": "Provisional thinking avatar",
+    "\u5F00\u542F\u5934\u50CF\u5360\u4F4D\u540E\uFF0C\u5F53\u4E3B AI \u5C1A\u672A\u7ED9\u51FA\u56DE\u590D\u65F6\uFF0C\u4E34\u65F6\u663E\u793A\u5176\u5934\u50CF\u3002": "When the placeholder avatar is enabled, show a temporary portrait for the main AI until it gives its first reply.",
+    "\u7531 DSH \u5B98\u65B9\u914D\u7F6E\u4FDD\u5B58\uFF1B\u56FE\u7247\u5B58\u653E\u5728\u672C\u673A\u6570\u636E\u76EE\u5F55\uFF0C\u4E0D\u5199\u5165\u914D\u7F6E\u3002": "Saved in the official DSH configuration. Images live in the local data directory, never inside Config.",
     "\u5207\u6362\u6D45\u8272\u4E0E\u6DF1\u8272": "Toggle light and dark",
     "\u5173\u95ED": "Close",
     "\u6536\u5230\u4EFB\u52A1\u6D88\u606F": "Task message received",
@@ -148,6 +170,17 @@
     "\u5DF2\u6062\u590D\u8349\u7A3F \xB7 \u5C1A\u672A\u4FDD\u5B58": "Draft restored \xB7 Unsaved",
     "\u5F53\u524D\u5DE5\u4F5C\u533A": "Current workspace",
     "\u5DF2\u4FDD\u5B58\u5230\u5F53\u524D\u5DE5\u4F5C\u533A": "Saved to this workspace",
+    "\u5DF2\u4FDD\u5B58\u5230\u5168\u5C40\u9ED8\u8BA4": "Saved to global defaults",
+    "\u90E8\u5206\u5934\u50CF\u56FE\u7247\u7F3A\u5931\uFF0C\u8BF7\u91CD\u65B0\u4E0A\u4F20\u3002": "Some avatar images are missing. Upload them again.",
+    "\u90E8\u5206\u5934\u50CF\u56FE\u7247\u7F3A\u5931\uFF0C\u65E0\u6CD5\u5BFC\u51FA\u914D\u7F6E\u3002": "Some avatar images are missing. Export failed.",
+    "\u90E8\u5206\u5934\u50CF\u56FE\u7247\u7F3A\u5931\uFF0C\u65E0\u6CD5\u5B8C\u6210\u64CD\u4F5C\u3002": "Some avatar images are missing.",
+    "\u65E0\u6CD5\u8FDE\u63A5\u5BBF\u4E3B\u914D\u7F6E\u670D\u52A1\uFF0C\u8BF7\u786E\u8BA4 DSH \u6B63\u5728\u8FD0\u884C\u3002": "Cannot reach the host configuration service. Is DSH running?",
+    "\u5BBF\u4E3B\u914D\u7F6E\u670D\u52A1\u6682\u65F6\u4E0D\u53EF\u7528\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002": "The host configuration service is unavailable. Try again later.",
+    "\u5BBF\u4E3B\u914D\u7F6E\u54CD\u5E94\u65E0\u6548\u3002": "The host configuration response is invalid.",
+    "\u5934\u50CF\u6587\u4EF6\u4FDD\u5B58\u5931\u8D25\u3002": "Could not save the portrait file.",
+    "\u5B98\u65B9\u914D\u7F6E\u4FDD\u5B58\u5931\u8D25\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002": "Saving to the official configuration failed. Try again later.",
+    "\u6B63\u5728\u751F\u6210\u5907\u4EFD\u2026": "Building backup\u2026",
+    "\u5DF2\u5BFC\u51FA\u914D\u7F6E": "Exported",
     "\u5DF2\u64A4\u9500\u4E0A\u6B21\u4FDD\u5B58": "Last save undone",
     "\u5DF2\u653E\u5F03\u4FEE\u6539": "Changes discarded",
     "\u5DF2\u53D6\u6D88\u89C6\u9891": "Video cancelled",
@@ -304,6 +337,400 @@
     return "data:image/svg+xml," + encodeURIComponent(svg);
   }
 
+  // src/assets.js
+  var BASE = "/avatar-studio";
+  var externals = /* @__PURE__ */ new Map();
+  function setExternalUrls(map) {
+    externals = /* @__PURE__ */ new Map();
+    if (!map || typeof map !== "object") return;
+    for (const [file, href] of Object.entries(map)) {
+      if (typeof href === "string" && href) externals.set(file, href);
+    }
+  }
+  function assetHref(itemOrPath) {
+    if (!itemOrPath) return void 0;
+    if (typeof itemOrPath === "string") {
+      if (itemOrPath.startsWith("assets/")) {
+        return BASE + "/asset/" + itemOrPath.split("/").map(encodeURIComponent).join("/");
+      }
+      return externals.get(itemOrPath);
+    }
+    if (itemOrPath.asset) return assetHref(itemOrPath.asset);
+    if (itemOrPath.externalPath) return externals.get(itemOrPath.externalPath);
+    return void 0;
+  }
+  async function assetBlob(itemOrPath, signal) {
+    if (itemOrPath && itemOrPath.blob instanceof Blob) return itemOrPath.blob;
+    const href = assetHref(itemOrPath);
+    if (!href) throw Error("\u90E8\u5206\u5934\u50CF\u56FE\u7247\u7F3A\u5931\uFF0C\u65E0\u6CD5\u5B8C\u6210\u64CD\u4F5C\u3002");
+    const response = await fetch(href, { signal, credentials: "same-origin" });
+    if (!response.ok) throw Error("\u90E8\u5206\u5934\u50CF\u56FE\u7247\u7F3A\u5931\uFF0C\u65E0\u6CD5\u5B8C\u6210\u64CD\u4F5C\u3002");
+    return await response.blob();
+  }
+
+  // shared/model.js
+  var GLOBAL_SCOPE = "__global__";
+  var LAYOUT_KEYS = ["stickyAvatar", "alignActionBar", "symmetricGutter", "workingAvatar"];
+  var DEFAULT_LAYOUT = Object.freeze({
+    stickyAvatar: false,
+    alignActionBar: false,
+    symmetricGutter: false,
+    // Keep the upstream provisional avatar under the prompt while the AI has
+    // no reply yet; the new switch lets users hide it.
+    workingAvatar: true
+  });
+  var APPEARANCE_KEYS = {
+    diameter: [24, 80],
+    agent: [20, 44],
+    radius: [0, 50]
+  };
+  var HISTORY_LIMIT = 12;
+  var FLAGS = [
+    "teamLead",
+    "status",
+    "liveBar",
+    "interact",
+    "pat",
+    "patSound",
+    "actionSound",
+    "handoffSound",
+    "pairPat",
+    "sound",
+    "autoRelay"
+  ];
+  var TEAM = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+  var ASSET = /^assets\/[a-z0-9][a-z0-9_-]{0,31}\/[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
+  var MEMBER = /^member:.{1,512}$/;
+  var FORBIDDEN = /* @__PURE__ */ new Set(["__proto__", "constructor", "prototype"]);
+  var StateConflict = class extends Error {
+    constructor() {
+      super("conflict");
+      this.name = "StateConflict";
+      this.code = "conflict";
+    }
+  };
+  var NothingToUndo = class extends Error {
+    constructor() {
+      super("nothing-to-undo");
+      this.name = "NothingToUndo";
+      this.code = "nothing-to-undo";
+    }
+  };
+  function isPlainObject(value) {
+    if (value === null || typeof value !== "object") return false;
+    const proto = Object.getPrototypeOf(value);
+    return proto === Object.prototype || proto === null;
+  }
+  function clone(value) {
+    if (value === void 0) return void 0;
+    if (typeof structuredClone === "function") {
+      try {
+        return structuredClone(value);
+      } catch {
+      }
+    }
+    return JSON.parse(JSON.stringify(value));
+  }
+  function deepEqual(a, b) {
+    if (a === b) return true;
+    if (typeof Blob !== "undefined" && (a instanceof Blob || b instanceof Blob)) return false;
+    if (Number.isNaN(a) && Number.isNaN(b)) return true;
+    if (Array.isArray(a) || Array.isArray(b)) {
+      if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+      return a.every((item, i) => deepEqual(item, b[i]));
+    }
+    if (isPlainObject(a) && isPlainObject(b)) {
+      const keys = /* @__PURE__ */ new Set([...Object.keys(a), ...Object.keys(b)]);
+      for (const key of keys) {
+        if (!deepEqual(a[key], b[key])) return false;
+      }
+      return true;
+    }
+    return false;
+  }
+  function clampNumber(value, min2, max2, fallback) {
+    return typeof value === "number" && Number.isFinite(value) ? Math.min(max2, Math.max(min2, value)) : fallback;
+  }
+  function cleanItem(item, keepBlobs = false) {
+    if (!isPlainObject(item)) return void 0;
+    const out = {};
+    if (typeof item.asset === "string" && item.asset.length <= 200 && ASSET.test(item.asset) && !item.asset.includes("..")) {
+      out.asset = item.asset;
+    } else if (isExternalPath(item.externalPath)) {
+      out.externalPath = item.externalPath;
+    }
+    if (typeof item.preset === "string" && item.preset.length > 0 && item.preset.length <= 64) out.preset = item.preset;
+    if (isPlainObject(item.design) && typeof item.design.theme === "string" && item.design.theme.length <= 64 && Number.isInteger(item.design.seed) && item.design.seed >= 0 && item.design.seed <= 4294967295) {
+      out.design = { theme: item.design.theme, seed: item.design.seed };
+    }
+    const blob = keepBlobs && typeof Blob !== "undefined" && item.blob instanceof Blob;
+    if (!out.asset && !out.externalPath && !out.preset && !out.design && !blob) return void 0;
+    if (blob) out.blob = item.blob;
+    out.x = clampNumber(item.x, 0, 100, 50);
+    out.y = clampNumber(item.y, 0, 100, 50);
+    out.zoom = clampNumber(item.zoom, 1, 4, 1);
+    out.ratio = clampNumber(item.ratio, 0.01, 100, 1);
+    return out;
+  }
+  function isExternalPath(value) {
+    if (typeof value !== "string" || value.length === 0 || value.length > 4096 || value.includes("\0")) return false;
+    return /^[A-Za-z]:[\\/]/.test(value) || value.startsWith("/") || /^\\\\[^\\]+\\[^\\]+/.test(value);
+  }
+  function normalizeLayout(layout) {
+    const out = { ...DEFAULT_LAYOUT };
+    if (isPlainObject(layout)) {
+      for (const key of LAYOUT_KEYS) if (typeof layout[key] === "boolean") out[key] = layout[key];
+    }
+    return out;
+  }
+  function normalizeGlobal(global) {
+    const out = { ...isPlainObject(global) ? global : {} };
+    out.layout = normalizeLayout(out.layout);
+    if (!isPlainObject(out.appearance)) delete out.appearance;
+    return out;
+  }
+  function emptyState() {
+    return {
+      version: 1,
+      global: normalizeGlobal({}),
+      workspaces: {},
+      revisions: { global: 0, workspaces: {} },
+      previous: { workspaces: {} },
+      migration: { legacyImported: false }
+    };
+  }
+  function coerceState(raw) {
+    const source = isPlainObject(raw) ? raw : {};
+    const previous = isPlainObject(source.previous) ? source.previous : {};
+    const out = {
+      version: 1,
+      global: normalizeGlobal(source.global),
+      workspaces: isPlainObject(source.workspaces) ? clone(source.workspaces) : {},
+      revisions: {
+        global: Number.isInteger(source.revisions?.global) && source.revisions.global >= 0 ? source.revisions.global : 0,
+        workspaces: isPlainObject(source.revisions?.workspaces) ? { ...source.revisions.workspaces } : {}
+      },
+      previous: {
+        workspaces: isPlainObject(previous.workspaces) ? clone(previous.workspaces) : {}
+      },
+      migration: isPlainObject(source.migration) ? clone(source.migration) : { legacyImported: false }
+    };
+    if (Object.hasOwn(previous, "global")) out.previous.global = clone(previous.global);
+    return out;
+  }
+  function mergeEffective(global, override) {
+    const base = normalizeGlobal(global);
+    const extra = isPlainObject(override) ? override : {};
+    const out = { ...base, ...extra };
+    out.layout = { ...base.layout };
+    if (isPlainObject(extra.layout)) {
+      for (const key of LAYOUT_KEYS) if (typeof extra.layout[key] === "boolean") out.layout[key] = extra.layout[key];
+    }
+    if (isPlainObject(base.appearance) || isPlainObject(extra.appearance)) {
+      out.appearance = { ...base.appearance || {}, ...extra.appearance || {} };
+    }
+    return out;
+  }
+  function cleanAppearance(value) {
+    if (!isPlainObject(value)) return void 0;
+    const out = {};
+    for (const [key, [min2, max2]] of Object.entries(APPEARANCE_KEYS)) {
+      const n = value[key];
+      if (Number.isInteger(n) && n >= min2 && n <= max2) out[key] = n;
+    }
+    return out;
+  }
+  function cleanItems(value, limit2, keepBlobs = false) {
+    if (!Array.isArray(value)) return void 0;
+    return value.slice(0, limit2).map((item) => cleanItem(item, keepBlobs)).filter(Boolean);
+  }
+  function sanitizeSettings(value, keepBlobs = false) {
+    if (!isPlainObject(value)) return {};
+    const out = {};
+    if (typeof value.team === "string" && TEAM.test(value.team)) out.team = value.team;
+    for (const key of FLAGS) if (typeof value[key] === "boolean") out[key] = value[key];
+    if (isPlainObject(value.appearance)) {
+      const appearance2 = cleanAppearance(value.appearance);
+      if (Object.keys(appearance2).length) out.appearance = appearance2;
+    }
+    for (const key of ["user", "assistant"]) {
+      const item = cleanItem(value[key], keepBlobs);
+      if (item) out[key] = item;
+    }
+    for (const key of ["favorites", "history"]) {
+      const list = cleanItems(value[key], HISTORY_LIMIT, keepBlobs);
+      if (list) out[key] = list;
+    }
+    if (isPlainObject(value.layout)) {
+      const layout = {};
+      for (const key of LAYOUT_KEYS) if (typeof value.layout[key] === "boolean") layout[key] = value.layout[key];
+      out.layout = { ...DEFAULT_LAYOUT, ...layout };
+    }
+    for (const [key, item] of Object.entries(value)) {
+      if (FORBIDDEN.has(key) || !MEMBER.test(key)) continue;
+      const clean = cleanItem(item, keepBlobs);
+      if (clean) out[key] = clean;
+    }
+    return out;
+  }
+  function sanitizeGlobal(value, keepBlobs = false) {
+    const out = sanitizeSettings(value, keepBlobs);
+    out.layout = normalizeLayout(out.layout);
+    return out;
+  }
+  function sanitizeOverrides(value, keepBlobs = false) {
+    if (!isPlainObject(value)) return {};
+    const out = {};
+    if (typeof value.team === "string" && TEAM.test(value.team)) out.team = value.team;
+    for (const key of FLAGS) if (typeof value[key] === "boolean") out[key] = value[key];
+    if (isPlainObject(value.appearance)) {
+      const appearance2 = cleanAppearance(value.appearance);
+      if (Object.keys(appearance2).length) out.appearance = appearance2;
+    }
+    for (const key of ["user", "assistant"]) {
+      if (Object.hasOwn(value, key)) {
+        const item = cleanItem(value[key], keepBlobs);
+        if (item) out[key] = item;
+      }
+    }
+    for (const key of ["favorites", "history"]) {
+      if (Array.isArray(value[key])) {
+        const list = cleanItems(value[key], HISTORY_LIMIT, keepBlobs);
+        if (list) out[key] = list;
+      }
+    }
+    if (isPlainObject(value.layout)) {
+      const layout = {};
+      for (const key of LAYOUT_KEYS) if (typeof value.layout[key] === "boolean") layout[key] = value.layout[key];
+      if (Object.keys(layout).length) out.layout = layout;
+    }
+    for (const [key, item] of Object.entries(value)) {
+      if (FORBIDDEN.has(key) || !MEMBER.test(key)) continue;
+      const clean = cleanItem(item, keepBlobs);
+      if (clean) out[key] = clean;
+    }
+    return out;
+  }
+  function buildOverrides(global, draft, explicitLayout = []) {
+    const base = normalizeGlobal(global);
+    const next = normalizeGlobal(draft);
+    const explicit = new Set(explicitLayout);
+    const out = {};
+    const keys = /* @__PURE__ */ new Set([...Object.keys(base), ...Object.keys(next)]);
+    for (const key of keys) {
+      if (key === "layout" || key === "appearance" || FORBIDDEN.has(key) || key === "version" || key === "migration") continue;
+      if (!Object.hasOwn(next, key) || next[key] === void 0) continue;
+      if (!deepEqual(next[key], base[key])) out[key] = next[key];
+    }
+    if (isPlainObject(next.appearance) || isPlainObject(base.appearance)) {
+      const a = isPlainObject(next.appearance) ? next.appearance : {};
+      const b = isPlainObject(base.appearance) ? base.appearance : {};
+      const appearance2 = {};
+      for (const key of /* @__PURE__ */ new Set([...Object.keys(a), ...Object.keys(b)])) {
+        if (a[key] !== void 0 && !deepEqual(a[key], b[key])) appearance2[key] = a[key];
+      }
+      if (Object.keys(appearance2).length) out.appearance = appearance2;
+    }
+    const layout = {};
+    for (const key of LAYOUT_KEYS) {
+      if (explicit.has(key) || next.layout[key] !== base.layout[key]) layout[key] = next.layout[key];
+    }
+    if (Object.keys(layout).length) out.layout = layout;
+    return out;
+  }
+  function scopeRevision(state, scope) {
+    return scope === GLOBAL_SCOPE ? state.revisions?.global ?? 0 : state.revisions?.workspaces?.[scope] ?? 0;
+  }
+  function readScope(state, scope = GLOBAL_SCOPE) {
+    const base = normalizeGlobal(state.global);
+    if (scope === GLOBAL_SCOPE) {
+      return {
+        scope: GLOBAL_SCOPE,
+        isGlobal: true,
+        revision: scopeRevision(state, scope),
+        current: base,
+        overrides: null,
+        global: base,
+        canUndo: Object.hasOwn(state.previous || {}, "global")
+      };
+    }
+    const id = String(scope);
+    const overrides = isPlainObject(state.workspaces?.[id]) ? state.workspaces[id] : {};
+    return {
+      scope: id,
+      isGlobal: false,
+      revision: scopeRevision(state, id),
+      current: mergeEffective(base, overrides),
+      overrides: clone(overrides),
+      global: base,
+      canUndo: Object.hasOwn(state.previous?.workspaces || {}, id)
+    };
+  }
+  function saveGlobal(state, revision, value, options = {}) {
+    if (scopeRevision(state, GLOBAL_SCOPE) !== revision) throw new StateConflict();
+    const previous = { ...state.previous || {}, global: normalizeGlobal(state.global) };
+    return {
+      ...state,
+      global: sanitizeGlobal(value, options.keepBlobs === true),
+      revisions: { ...state.revisions, global: revision + 1 },
+      previous: { ...previous, workspaces: { ...state.previous?.workspaces || {} } }
+    };
+  }
+  function saveWorkspace(state, scope, revision, overrides, options = {}) {
+    if (scope === GLOBAL_SCOPE || typeof scope !== "string" || !scope || scope.length > 512) throw new StateConflict();
+    if (scopeRevision(state, scope) !== revision) throw new StateConflict();
+    const clean = sanitizeOverrides(overrides, options.keepBlobs === true);
+    const workspaces = { ...state.workspaces };
+    if (Object.keys(clean).length) workspaces[scope] = clean;
+    else delete workspaces[scope];
+    const previousWorkspaces = { ...state.previous?.workspaces || {} };
+    const old = state.workspaces?.[scope];
+    previousWorkspaces[scope] = old === void 0 ? null : clone(old);
+    return {
+      ...state,
+      workspaces,
+      revisions: {
+        ...state.revisions,
+        workspaces: { ...state.revisions?.workspaces || {}, [scope]: revision + 1 }
+      },
+      previous: { ...state.previous || {}, workspaces: previousWorkspaces }
+    };
+  }
+  function undoScope(state, scope, revision) {
+    if (scope === GLOBAL_SCOPE) {
+      if (!Object.hasOwn(state.previous || {}, "global")) throw new NothingToUndo();
+      if (scopeRevision(state, scope) !== revision) throw new StateConflict();
+      const previous = { ...state.previous };
+      const restored = normalizeGlobal(previous.global);
+      delete previous.global;
+      previous.workspaces = { ...previous.workspaces || {} };
+      return {
+        ...state,
+        global: restored,
+        revisions: { ...state.revisions, global: revision + 1 },
+        previous
+      };
+    }
+    const id = String(scope);
+    if (!Object.hasOwn(state.previous?.workspaces || {}, id)) throw new NothingToUndo();
+    if (scopeRevision(state, id) !== revision) throw new StateConflict();
+    const prior = state.previous.workspaces[id];
+    const workspaces = { ...state.workspaces };
+    if (prior == null) delete workspaces[id];
+    else workspaces[id] = clone(prior);
+    const previousWorkspaces = { ...state.previous.workspaces };
+    delete previousWorkspaces[id];
+    return {
+      ...state,
+      workspaces,
+      revisions: {
+        ...state.revisions,
+        workspaces: { ...state.revisions?.workspaces || {}, [id]: revision + 1 }
+      },
+      previous: { ...state.previous, workspaces: previousWorkspaces }
+    };
+  }
+
   // src/art.js
   function scene(top, bottom, drawing) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
@@ -344,7 +771,7 @@
   function workspaceDefaults(pair2) {
     const team = pair2.team ?? defaultSet;
     const teamLead = pair2.teamLead ?? (sets[team]?.lead != null && !pair2.assistant);
-    return { ...pair2, team, teamLead };
+    return { ...pair2, team, teamLead, layout: normalizeLayout(pair2.layout) };
   }
   function avatar(pair2, role) {
     const set = sets[pair2.team];
@@ -356,7 +783,7 @@
   function size({ ratio, zoom }) {
     return [Math.max(1, ratio) * zoom, Math.max(1, 1 / ratio) * zoom];
   }
-  function background(item, url = item.design ? portrait(item.design.theme, item.design.seed) : art[item.preset]) {
+  function background(item, url = item.design ? portrait(item.design.theme, item.design.seed) : item.asset || item.externalPath ? assetHref(item) : art[item.preset]) {
     const [w, h] = size(item);
     return `url("${url}") ${item.x}% ${item.y}% / ${w * 100}% ${h * 100}% no-repeat`;
   }
@@ -371,14 +798,14 @@
     }
     function styles(pair2) {
       release(new Set(Object.values(pair2).map((item) => item?.blob)));
-      const result = {};
+      const result2 = {};
       for (const role of [...Object.keys(defaults), ...Object.keys(pair2).filter(isMember)]) {
         const preset = defaults[role];
         const item = avatar(pair2, role) || initial(preset);
         if (item.blob && !urls2.has(item.blob)) urls2.set(item.blob, URL.createObjectURL(item.blob));
-        result[role] = background(item, urls2.get(item.blob));
+        result2[role] = background(item, urls2.get(item.blob));
       }
-      return result;
+      return result2;
     }
     return { styles, release };
   }
@@ -499,7 +926,7 @@
     const artGroup = /* @__PURE__ */ new Map();
     for (const id of codes.keys()) {
       const item = pair2[memberKey(id)] || automatic(pair2.team, id);
-      const key = item.blob || item.preset || portrait(item.design?.theme, item.design?.seed ?? seed(id));
+      const key = item.asset || item.externalPath || item.blob || item.preset || portrait(item.design?.theme, item.design?.seed ?? seed(id));
       if (!twins.has(key)) twins.set(key, []);
       const group = twins.get(key);
       group.push(id);
@@ -513,7 +940,7 @@
     }
     function pinsFor(ids) {
       const seen = /* @__PURE__ */ new Map();
-      const result = /* @__PURE__ */ new Map();
+      const result2 = /* @__PURE__ */ new Map();
       for (const id of ids) {
         if (!signs.has(id)) continue;
         const group = artGroup.get(id);
@@ -526,18 +953,18 @@
         for (const id of [...peers].sort()) {
           let sign = signs.get(id);
           while (used.size < pins.length && used.has(sign)) sign = String((+sign + 1) % pins.length);
-          result.set(id, sign);
+          result2.set(id, sign);
           used.add(sign);
         }
       }
-      return result;
+      return result2;
     }
-    function decorate(button, id) {
+    function decorate2(button, id) {
       pin(button, signs.get(id));
       button.dataset.mark = code(id);
       button.toggleAttribute("data-ambiguous", ambiguous(id));
     }
-    return { register, decorate, pinsFor, ambiguous, ids: names.keys(), code, name: name2, label: (id) => name2(id) + " \xB7 " + code(id) };
+    return { register, decorate: decorate2, pinsFor, ambiguous, ids: names.keys(), code, name: name2, label: (id) => name2(id) + " \xB7 " + code(id) };
   }
   function pin(button, sign) {
     if (button.dataset.sign === sign) return;
@@ -969,8 +1396,8 @@
     const peak = 1 - Math.min(0.25, (1 - limit2) * 0.55);
     const t2 = Math.max(0, Math.min(1, fraction / peak));
     const travel = peak * t2 - (peak - limit2) * t2 ** (peak / (peak - limit2));
-    const load = Math.max(0, Math.min(1, (fraction - peak) / (1 - peak)));
-    return { travel, peak, pressure: load * load * (3 - 2 * load) };
+    const load2 = Math.max(0, Math.min(1, (fraction - peak) / (1 - peak)));
+    return { travel, peak, pressure: load2 * load2 * (3 - 2 * load2) };
   }
   function spring({ pressure, velocity, target }, dt) {
     const decay = 16, frequency = 22;
@@ -1935,10 +2362,10 @@
         spark.setAttribute("aria-hidden", "true");
         user.append(guest, spark);
         if (user.closest("#from-me")) animate(user, [
-          { translate: "0" },
-          { translate: "-120%", offset: 0.2 },
-          { translate: "-120%", offset: 0.74 },
-          { translate: "0" }
+          { transform: "none" },
+          { transform: "translateX(-120%)", offset: 0.2 },
+          { transform: "translateX(-120%)", offset: 0.74 },
+          { transform: "none" }
         ], 1380);
         animate(spark, [
           pose2(0, "scale(.1) rotate(-24deg)", 0),
@@ -2144,8 +2571,8 @@
   }
   function participants(parent, projections, summaries, statuses) {
     const entries = projections?.[parent]?.values?.subagentCatalog || [];
-    const result = /* @__PURE__ */ new Map();
-    if (!Array.isArray(entries)) return result;
+    const result2 = /* @__PURE__ */ new Map();
+    if (!Array.isArray(entries)) return result2;
     for (const entry of entries) {
       const { id, mode } = entry || {};
       if (typeof id !== "string" || !id.trim() || id === parent || mode === "external") continue;
@@ -2156,9 +2583,9 @@
       const timing = latestTiming(detail, listed);
       const running = live?.running ?? summary?.running ?? !!timing?.active;
       const phase = live?.pendingInteraction ? "waiting" : running ? "working" : live?.completionFailed ? "error" : timing?.lastTurnCompleted === true ? "completed" : "idle";
-      result.set(id, { phase, endedAt: timing?.lastTurnEndedAt });
+      result2.set(id, { phase, endedAt: timing?.lastTurnEndedAt });
     }
-    return result;
+    return result2;
   }
   function seat(id) {
     const node = document.createElement("div");
@@ -2374,9 +2801,10 @@
   var attributes = ["data-chat-node-key", "data-chat-flow-kind", "data-chat-group-part", "data-chat-turn", "data-turn-process-hidden", "hidden"];
   function attach(root, nodes, interactive) {
     let pair2 = {}, styles = {}, members = directory(null, pair2);
+    let showWorking = true;
     const senders2 = /* @__PURE__ */ new Set();
     const backgrounds = /* @__PURE__ */ new Map();
-    function decorate({ button, id }) {
+    function decorate2({ button, id }) {
       if (!id || !button) return;
       if (!backgrounds.has(id)) backgrounds.set(id, memberStyle(pair2, styles, id));
       button.firstElementChild.style.background = backgrounds.get(id);
@@ -2392,7 +2820,7 @@
     let activeTurn, workPending = false;
     function syncWork() {
       workPending = false;
-      if (!activeTurn) return working.remove();
+      if (!activeTurn || !showWorking) return working.remove();
       const replies = turns.get(activeTurn);
       if (replies) {
         for (const el of replies) {
@@ -2432,7 +2860,7 @@
           binding.button = null;
         } else if (binding.unsubscribe && !binding.button) {
           binding.button = face("assistant");
-          el.append(binding.button);
+          el.prepend(binding.button);
         }
       }
     }
@@ -2452,13 +2880,25 @@
       for (const { target, isIntersecting } of entries) {
         const binding = rows.get(target);
         if (!binding) continue;
+        binding.near = isIntersecting;
+        const turn = binding.turn;
         if (isIntersecting) {
           pending.delete(binding);
           binding.start();
-        } else pause(binding);
+          const representative = turnRepresentative(turn);
+          if (representative && representative !== binding && !representative.unsubscribe) representative.start();
+        } else if (binding.element?.dataset.avRole === "assistant" && turnNear(turn, binding.element)) {
+        } else {
+          pause(binding);
+          if (binding.element?.dataset.avRole === "continuation") {
+            const representative = turnRepresentative(turn);
+            if (representative && !turnNear(turn)) pause(representative);
+          }
+        }
       }
     }, { rootMargin: "1200px 0px", scrollMargin: "1200px 0px" });
     function pause(binding) {
+      binding.near = false;
       binding.button?.remove();
       binding.button = null;
       try {
@@ -2466,6 +2906,22 @@
       } catch {
       }
       binding.unsubscribe = null;
+    }
+    function turnNear(turn, except) {
+      if (!turn) return false;
+      for (const el of turns.get(turn) || []) {
+        if (el === except) continue;
+        if (rows.get(el)?.near) return true;
+      }
+      return false;
+    }
+    function turnRepresentative(turn) {
+      if (!turn) return null;
+      for (const el of turns.get(turn) || []) {
+        const binding = rows.get(el);
+        if (binding && el.dataset.avRole === "assistant") return binding;
+      }
+      return null;
     }
     function drop(element) {
       const binding = rows.get(element);
@@ -2487,7 +2943,7 @@
       if (!key || !kind || !root.contains(element)) return;
       if (kind === "assistant-step" && part === "reasoning") return;
       const source = nodes.source(key);
-      const binding = { turn: element.dataset.chatTurn };
+      const binding = { turn: element.dataset.chatTurn, element, near: false };
       function paint() {
         let role, id;
         try {
@@ -2527,16 +2983,20 @@
           binding.button = face(role);
         } else if (id) {
           senders2.add(id);
-          if (members.register(id)) rows.forEach(decorate);
+          if (members.register(id)) rows.forEach(decorate2);
           const button = binding.button = memberFace(id);
           button.classList.add("av-member");
           button.disabled = !interactive;
-          decorate(binding);
+          decorate2(binding);
         }
-        if (binding.button) element.append(binding.button);
+        if (binding.button) {
+          if (role === "user") element.prepend(binding.button);
+          else element.append(binding.button);
+        }
       }
       binding.start = () => {
         if (binding.unsubscribe) return;
+        pending.delete(binding);
         binding.unsubscribe = source.subscribe(paint);
         paint();
       };
@@ -2588,6 +3048,7 @@
       return {
         dispose,
         senders: senders2,
+        turns,
         work(turn) {
           activeTurn = Number.isSafeInteger(turn) ? String(turn) : void 0;
           syncWork();
@@ -2597,13 +3058,312 @@
           if (styles !== nextStyles) backgrounds.clear();
           pair2 = nextPair;
           styles = nextStyles;
-          rows.forEach(decorate);
+          const nextWorking = nextPair?.layout?.workingAvatar !== false;
+          if (showWorking !== nextWorking) {
+            showWorking = nextWorking;
+            syncWork();
+          }
+          rows.forEach(decorate2);
         }
       };
     } catch (error) {
       dispose();
       throw error;
     }
+  }
+
+  // src/layout.js
+  var TOP_GAP = 8;
+  var BOTTOM_GAP = 2;
+  var NATIVE_SCROLL_TIMELINE = typeof ScrollTimeline === "function";
+  var NATIVE_POSITION_STICKY = typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("position", "sticky");
+  var STICK_VARS = ["--av-stick-start", "--av-stick-end", "--av-stick-from", "--av-stick-to"];
+  function resolveStickyTop({ natural, sticky, bottomLimit }) {
+    if (natural >= sticky) return natural;
+    return Math.max(natural, Math.min(sticky, bottomLimit));
+  }
+  function stickyKeyframes({ start, distance, scrollMax }) {
+    const max2 = Math.max(1, scrollMax);
+    const points = /* @__PURE__ */ new Set([0, max2]);
+    for (const point of [start, start + distance]) {
+      if (point > 0 && point < max2) points.add(Math.round(point * 100) / 100);
+    }
+    return [...points].sort((a, b) => a - b).map((point) => ({
+      offset: Math.min(1, Math.max(0, point / max2)),
+      translate: `0 ${Math.max(0, Math.min(distance, point - start)).toFixed(2)}px`
+    }));
+  }
+  function visible2(el) {
+    if (!el || !el.isConnected) return false;
+    if (el.hidden || el.hasAttribute("hidden") || el.hasAttribute("data-turn-process-hidden")) return false;
+    if (el.dataset.chatGroupPart === "reasoning") return false;
+    return true;
+  }
+  function layoutEngine(root, tracks) {
+    let flags2 = normalizeLayout(void 0);
+    let frame2 = 0;
+    let column;
+    let resizeObserver;
+    let mutationObserver;
+    let listeningScroll = false;
+    let listeningResize = false;
+    let listeningMutations = false;
+    const animations = /* @__PURE__ */ new WeakMap();
+    let scrollTimeline;
+    let timelineSource;
+    const schedule = () => {
+      if (!flags2.stickyAvatar || frame2) return;
+      if (typeof requestAnimationFrame !== "function") return;
+      frame2 = requestAnimationFrame(measure);
+    };
+    function syncActions() {
+      const turns = /* @__PURE__ */ new Set();
+      if (flags2.alignActionBar) {
+        for (const el of root.querySelectorAll('[data-av-role="assistant"]')) {
+          if (visible2(el) && el.dataset.chatTurn != null) turns.add(el.dataset.chatTurn);
+        }
+      }
+      for (const tail of root.querySelectorAll('[data-chat-flow-kind="turn-tail"]')) {
+        if (turns.has(tail.dataset.chatTurn)) tail.setAttribute("data-av-align-actions", "");
+        else tail.removeAttribute("data-av-align-actions");
+      }
+    }
+    function findScrollport() {
+      const marked = root.querySelector("[data-conversation-scroll]");
+      if (marked) return marked;
+      for (const host of root.querySelectorAll('[data-av-role="user"], [data-av-role="assistant"]')) {
+        for (let el = host.parentElement; el && el !== document.documentElement; el = el.parentElement) {
+          const overflow = getComputedStyle(el).overflowY;
+          if ((overflow === "auto" || overflow === "scroll" || overflow === "overlay") && el.scrollHeight > el.clientHeight + 1) return el;
+        }
+      }
+      return null;
+    }
+    function linesOf(host, role) {
+      if (role === "user") return [host];
+      const turn = host.dataset.chatTurn;
+      const set = tracks.turns?.get(turn);
+      const lines = [];
+      if (set) {
+        for (const el of set) if (visible2(el)) lines.push(el);
+      }
+      if (!lines.includes(host) && visible2(host)) lines.push(host);
+      return lines.length ? lines : [host];
+    }
+    function clearVars(button) {
+      button.removeAttribute("data-av-stick");
+      button.removeAttribute("data-av-native-stick");
+      for (const key of STICK_VARS) button.style.removeProperty(key);
+      button.style.removeProperty("--av-sticky-top");
+    }
+    function stopAnimation(button) {
+      const entry = animations.get(button);
+      if (entry === void 0) return;
+      entry.animation.cancel();
+      animations.delete(button);
+    }
+    function timelineFor(port) {
+      if (timelineSource !== port) {
+        timelineSource = port;
+        scrollTimeline = new ScrollTimeline({ source: port, axis: "block" });
+      }
+      return scrollTimeline;
+    }
+    function measure() {
+      frame2 = 0;
+      if (!flags2.stickyAvatar) return;
+      if (resizeObserver && !column) {
+        column = root.querySelector("[data-chat-flow]");
+        if (column) resizeObserver.observe(column);
+      }
+      const buttons = root.querySelectorAll(
+        '[data-av-role="user"] > button.av-face[data-who="user"], [data-av-role="assistant"] > button.av-face[data-who="assistant"]'
+      );
+      if (!buttons.length) return;
+      const port = findScrollport();
+      if (!port) return;
+      const portRect = port.getBoundingClientRect();
+      const stickyTop = portRect.top + TOP_GAP;
+      const scrollTop = port.scrollTop;
+      const scrollMax = Math.max(1, port.scrollHeight - port.clientHeight);
+      const pending = [];
+      for (const button of buttons) {
+        const host = button.parentElement?.closest("[data-av-role]");
+        if (!host) continue;
+        const role = host.dataset.avRole;
+        if (role !== "user" && role !== "assistant") continue;
+        const hostRect = host.getBoundingClientRect();
+        const lines = linesOf(host, role);
+        let top = Infinity;
+        let bottom = -Infinity;
+        for (const line of lines) {
+          const rect = line.getBoundingClientRect();
+          if (rect.top < top) top = rect.top;
+          if (rect.bottom > bottom) bottom = rect.bottom;
+        }
+        const firstTop = Math.min(top, hostRect.top) + 1;
+        const height = button.getBoundingClientRect().height || 28;
+        const distance = bottom - firstTop - height - BOTTOM_GAP;
+        if (distance <= 0.01) {
+          pending.push([button, null]);
+          continue;
+        }
+        if (NATIVE_POSITION_STICKY && (role === "user" || lines.length === 1)) {
+          pending.push([button, { native: true }]);
+          continue;
+        }
+        if (NATIVE_SCROLL_TIMELINE) {
+          const start = firstTop + scrollTop - stickyTop;
+          pending.push([button, { frames: stickyKeyframes({ start, distance, scrollMax }), port }]);
+        } else {
+          const target = resolveStickyTop({ natural: firstTop, sticky: stickyTop, bottomLimit: bottom - height - BOTTOM_GAP });
+          const delta = Math.round((target - firstTop) * 100) / 100;
+          pending.push([button, Math.abs(delta) < 0.01 ? "" : delta + "px"]);
+        }
+      }
+      if (NATIVE_SCROLL_TIMELINE) {
+        for (const [button, data] of pending) {
+          if (data === null) {
+            stopAnimation(button);
+            clearVars(button);
+            continue;
+          }
+          if (data.native) {
+            stopAnimation(button);
+            if (!button.hasAttribute("data-av-stick")) button.setAttribute("data-av-stick", "");
+            if (!button.hasAttribute("data-av-native-stick")) button.setAttribute("data-av-native-stick", "");
+            for (const name2 of STICK_VARS) button.style.removeProperty(name2);
+            button.style.removeProperty("--av-sticky-top");
+            continue;
+          }
+          if (button.hasAttribute("data-av-native-stick")) button.removeAttribute("data-av-native-stick");
+          const key = data.frames.map((frame3) => `${frame3.offset}:${frame3.translate}`).join(";");
+          const existing = animations.get(button);
+          if (existing === void 0 || existing.source !== data.port) {
+            stopAnimation(button);
+            const animation = button.animate(data.frames, {
+              timeline: timelineFor(data.port),
+              fill: "both",
+              easing: "linear"
+            });
+            animations.set(button, { animation, key, source: data.port });
+          } else if (existing.key !== key) {
+            existing.animation.effect.setKeyframes(data.frames);
+            existing.key = key;
+          }
+          if (!button.hasAttribute("data-av-stick")) button.setAttribute("data-av-stick", "");
+          for (const name2 of STICK_VARS) button.style.removeProperty(name2);
+          button.style.removeProperty("--av-sticky-top");
+        }
+      } else {
+        for (const [button, value] of pending) {
+          stopAnimation(button);
+          button.removeAttribute("data-av-stick");
+          button.removeAttribute("data-av-native-stick");
+          for (const key of STICK_VARS) button.style.removeProperty(key);
+          if (value && typeof value === "object" && value.native) {
+            button.setAttribute("data-av-stick", "");
+            button.setAttribute("data-av-native-stick", "");
+            button.style.removeProperty("--av-sticky-top");
+            continue;
+          }
+          if (button.style.getPropertyValue("--av-sticky-top") !== value) {
+            if (value) button.style.setProperty("--av-sticky-top", value);
+            else button.style.removeProperty("--av-sticky-top");
+          }
+        }
+      }
+    }
+    const clearSticky = () => {
+      if (frame2 && typeof cancelAnimationFrame === "function") cancelAnimationFrame(frame2);
+      frame2 = 0;
+      for (const button of root.querySelectorAll(".av-face")) {
+        stopAnimation(button);
+        clearVars(button);
+      }
+    };
+    const onScroll = () => schedule();
+    const onResize = () => schedule();
+    const onMutation = () => {
+      syncActions();
+      schedule();
+    };
+    function syncWatchers() {
+      const wantScroll = flags2.stickyAvatar && !NATIVE_SCROLL_TIMELINE;
+      if (wantScroll && !listeningScroll) {
+        listeningScroll = true;
+        root.addEventListener("scroll", onScroll, { capture: true, passive: true });
+      } else if (!wantScroll && listeningScroll) {
+        listeningScroll = false;
+        root.removeEventListener("scroll", onScroll, { capture: true });
+      }
+      const wantResize = flags2.stickyAvatar;
+      if (wantResize && !listeningResize) {
+        listeningResize = true;
+        window.addEventListener("resize", onResize, { passive: true });
+        if (typeof ResizeObserver === "function") {
+          resizeObserver = new ResizeObserver(() => schedule());
+          resizeObserver.observe(root);
+          column = root.querySelector("[data-chat-flow]");
+          if (column) resizeObserver.observe(column);
+        }
+      } else if (!wantResize && listeningResize) {
+        listeningResize = false;
+        window.removeEventListener("resize", onResize);
+        resizeObserver?.disconnect();
+        resizeObserver = void 0;
+        column = void 0;
+      }
+      const wantMutations = flags2.stickyAvatar || flags2.alignActionBar;
+      if (wantMutations && !listeningMutations) {
+        listeningMutations = true;
+        if (typeof MutationObserver === "function") {
+          mutationObserver = new MutationObserver(onMutation);
+          mutationObserver.observe(root, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: [
+              "hidden",
+              "data-turn-process-hidden",
+              "data-chat-group-part",
+              "data-av-role",
+              "data-chat-turn",
+              "data-chat-flow-kind",
+              "data-chat-flow-key"
+            ]
+          });
+        }
+      } else if (!wantMutations && listeningMutations) {
+        listeningMutations = false;
+        mutationObserver?.disconnect();
+        mutationObserver = void 0;
+      }
+    }
+    function configure(next) {
+      const previous = flags2;
+      flags2 = normalizeLayout(next);
+      root.toggleAttribute("data-av-sticky", flags2.stickyAvatar);
+      root.toggleAttribute("data-av-align", flags2.alignActionBar);
+      root.toggleAttribute("data-av-symmetric", flags2.symmetricGutter);
+      syncWatchers();
+      syncActions();
+      if (flags2.stickyAvatar) schedule();
+      else if (previous.stickyAvatar || frame2) clearSticky();
+    }
+    function dispose() {
+      flags2 = normalizeLayout(void 0);
+      syncWatchers();
+      clearSticky();
+      syncActions();
+      root.removeAttribute("data-av-sticky");
+      root.removeAttribute("data-av-align");
+      root.removeAttribute("data-av-symmetric");
+      for (const el of root.querySelectorAll("[data-av-align-actions]")) el.removeAttribute("data-av-align-actions");
+      timelineSource = void 0;
+      scrollTimeline = void 0;
+    }
+    return { configure, dispose };
   }
 
   // src/media.js
@@ -2806,23 +3566,47 @@
       check(Number.isInteger(n) && n >= min2 && n <= max2);
       out.appearance[key] = n;
     }
+    if (source.layout != null) {
+      check(typeof source.layout === "object");
+      for (const key of LAYOUT_KEYS) {
+        if (typeof source.layout[key] === "boolean") {
+          out.layout = out.layout || {};
+          out.layout[key] = source.layout[key];
+        }
+      }
+    }
     return out;
   }
-  function archive(pair2, includeMembers) {
+  async function archive(pair2, includeMembers, signal) {
     const files = /* @__PURE__ */ new Map();
-    function pack({ x, y, zoom, preset, design, blob }) {
+    const fetched = /* @__PURE__ */ new Map();
+    async function bytesOf(item) {
+      if (item.blob instanceof Blob) return item.blob;
+      const key = item.asset || item.externalPath;
+      if (!key) return void 0;
+      if (!fetched.has(key)) fetched.set(key, await assetBlob(item, signal));
+      return await fetched.get(key);
+    }
+    async function pack(item) {
+      const blob = await bytesOf(item);
       if (blob && !files.has(blob)) files.set(blob, files.size);
-      return { x, y, zoom, preset, design, file: files.get(blob) };
+      return { x: item.x, y: item.y, zoom: item.zoom, preset: item.preset, design: item.design, file: files.get(blob) };
     }
     const data = {
       format,
       settings: preferences(pair2),
-      user: pack(pair2.user),
-      assistant: pack(pair2.assistant),
-      favorites: (pair2.favorites || []).map(pack),
-      history: (pair2.history || []).map(pack)
+      user: await pack(pair2.user),
+      assistant: await pack(pair2.assistant),
+      favorites: [],
+      history: []
     };
-    if (includeMembers) data.members = Object.keys(pair2).filter(isMember).map((key) => [key, pack(pair2[key])]);
+    for (const item of pair2.favorites || []) data.favorites.push(await pack(item));
+    for (const item of pair2.history || []) data.history.push(await pack(item));
+    if (includeMembers) {
+      data.members = [];
+      for (const key of Object.keys(pair2).filter(isMember)) data.members.push([key, await pack(pair2[key])]);
+    }
+    signal?.throwIfAborted?.();
     const media = [...files.keys()];
     data.media = media.map(({ type, size: size2 }) => ({ type, size: size2 }));
     const header = new TextEncoder().encode(JSON.stringify(data));
@@ -2841,7 +3625,7 @@
     let pos = 4 + length;
     const data = JSON.parse(await file.slice(4, pos).text());
     check(data.format === format && Array.isArray(data.media) && data.media.length <= mediaLimit);
-    const result = preferences(data.settings);
+    const result2 = preferences(data.settings);
     const media = [];
     for (const entry of data.media) {
       signal.throwIfAborted();
@@ -2869,24 +3653,24 @@
       check(typeof preset === "string" && Object.hasOwn(art, preset));
       return { ...base, preset };
     }
-    for (const key of ["user", "assistant"]) result[key] = read2(data[key]);
+    for (const key of ["user", "assistant"]) result2[key] = read2(data[key]);
     for (const key of ["favorites", "history"]) {
       check(Array.isArray(data[key]) && data[key].length <= capacity);
-      result[key] = data[key].map(read2);
+      result2[key] = data[key].map(read2);
     }
     if (data.members != null) {
       check(Array.isArray(data.members));
       for (const [key, value] of data.members) {
-        check(typeof key === "string" && isMember(key) && key.length > 7 && key.length <= 512 && !Object.hasOwn(result, key));
-        result[key] = read2(value);
+        check(typeof key === "string" && isMember(key) && key.length > 7 && key.length <= 512 && !Object.hasOwn(result2, key));
+        result2[key] = read2(value);
       }
     }
-    return result;
+    return result2;
   }
 
   // src/library.js
   function same(a, b) {
-    return a && b && a.blob === b.blob && a.preset === b.preset && a.design?.theme === b.design?.theme && a.design?.seed === b.design?.seed && a.x === b.x && a.y === b.y && a.zoom === b.zoom;
+    return a && b && a.blob === b.blob && a.asset === b.asset && a.externalPath === b.externalPath && a.preset === b.preset && a.design?.theme === b.design?.theme && a.design?.seed === b.design?.seed && a.x === b.x && a.y === b.y && a.zoom === b.zoom;
   }
   function remember(before, next) {
     const history = [...next.history || []];
@@ -2960,15 +3744,21 @@
       modified();
     };
     $("export-pack").onclick = () => {
-      try {
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(archive(draft, $("with-members").checked));
-        link.download = "avatar-studio.avatar";
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(link.href), 3e4);
-      } catch (error) {
-        note(error.message, true);
-      }
+      run(async (signal) => {
+        try {
+          note("\u6B63\u5728\u751F\u6210\u5907\u4EFD\u2026");
+          const file = await archive(draft, $("with-members").checked, signal);
+          if (signal.aborted) return;
+          const link = document.createElement("a");
+          link.href = URL.createObjectURL(file);
+          link.download = "avatar-studio.avatar";
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(link.href), 3e4);
+          note("\u5DF2\u5BFC\u51FA\u914D\u7F6E");
+        } catch (error) {
+          if (!signal.aborted) note(error.message === "\u90E8\u5206\u5934\u50CF\u56FE\u7247\u7F3A\u5931\uFF0C\u65E0\u6CD5\u5B8C\u6210\u64CD\u4F5C\u3002" ? "\u90E8\u5206\u5934\u50CF\u56FE\u7247\u7F3A\u5931\uFF0C\u65E0\u6CD5\u5BFC\u51FA\u914D\u7F6E\u3002" : error.message, true);
+        }
+      });
     };
     $("import-pack").onclick = () => $("pack-file").click();
     $("pack-file").onchange = (e) => {
@@ -3316,18 +4106,88 @@
   var icon_default = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 1260 1260">%0A  <defs>%0A    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="490" y1="80" x2="570" y2="1215"><stop offset="0" stop-color="%23353671"/><stop offset="0.5" stop-color="%23252c5b"/><stop offset="1" stop-color="%23393061"/></linearGradient>%0A    <linearGradient id="cap" x1=".4" y1=".16" x2=".42" y2=".8"><stop offset="0" stop-color="%23fff4dd"/><stop offset="1" stop-color="%23ede0f0"/></linearGradient>%0A    <linearGradient id="hair" gradientUnits="userSpaceOnUse" x1="450" y1="110" x2="705" y2="943"><stop offset="0" stop-color="%238fa6ef"/><stop offset="0.5" stop-color="%235178d9"/><stop offset="1" stop-color="%23505eb1"/></linearGradient>%0A    <radialGradient id="skin" cx=".53" cy=".53" r=".59"><stop offset="0" stop-color="%23fff6ee"/><stop offset="0.5" stop-color="%23ffe9e0"/><stop offset="1" stop-color="%23ffd0c8"/></radialGradient>%0A    <linearGradient id="wave" x1=".05" y1=".38" x2=".92" y2=".55"><stop offset="0" stop-color="%2375d5e6"/><stop offset="1" stop-color="%236296ed"/></linearGradient>%0A    <linearGradient id="bow" x1=".25" y1=".12" x2=".73" y2=".89"><stop offset="0" stop-color="%238ae3e7"/><stop offset="1" stop-color="%235bb5e5"/></linearGradient>%0A    <linearGradient id="eye" x1=".25" y1=".12" x2=".73" y2=".89"><stop offset="0" stop-color="%233f388f"/><stop offset="1" stop-color="%234394df"/></linearGradient>%0A    <linearGradient id="lip" x1=".25" y1=".12" x2=".73" y2=".89"><stop offset="0" stop-color="%23f56277"/><stop offset="1" stop-color="%23ff9584"/></linearGradient>%0A    <linearGradient id="hand" x1=".25" y1=".12" x2=".73" y2=".89"><stop offset="0" stop-color="%23fff4ed"/><stop offset="1" stop-color="%23ffdfd5"/></linearGradient>%0A  </defs>%0A  <path fill="url(%23ink)" stroke="%23fff2e5" stroke-width="23" stroke-linejoin="round" paint-order="stroke"%0A    d="M95 296C105 45 511 -86 578 154Q671 66 758 148Q884 96 924 224Q995 224 1016 310C1103 229 1153 354 1110 437Q1156 491 1225 502Q1216 617 1112 640C1232 744 1241 930 1122 1049Q1151 953 1098 899C1148 1080 925 1219 650 1157C551 1136 473 1157 543 1211C317 1212 156 1134 136 985C126 920 10 927 56 766Q146 783 185 855Q223 792 325 810C320 926 189 920 219 978Q300 962 335 835Q267 800 229 722Q106 743 76 630Q142 607 202 541Q177 463 244 413Q245 297 354 282Q365 210 440 186C315 125 151 203 95 296Z"/>%0A  <g fill="url(%23cap)">%0A    <path d="M228 516Q205 458 286 434C262 368 314 306 382 319C390 187 544 176 530 262C628 67 741 144 747 204C809 127 915 181 890 267Q981 239 977 354Q939 326 885 341Q780 232 585 264Q356 296 248 514Q238 527 228 516Z"/>%0A    <path d="M110 644Q171 642 224 586L212 690Q148 698 110 644M980 502L1181 532Q1106 651 980 579Z"/>%0A  </g>%0A  <path fill="%235256a2" d="M110 644Q178 614 234 578L214 653Q159 675 110 644M985 465Q1046 488 1084 452Q1139 512 1182 531Q1059 597 980 552Z"/>%0A  <path fill="url(%23hair)" d="M154 197C275 22 582 -19 542 242C496 101 294 103 154 197ZM1008 646C1141 667 1197 789 1172 948Q1165 807 1093 767Q1039 807 1012 790Z"/>%0A  <path fill="url(%23skin)" d="M391 731L518 453L689 428L958 604L961 763L788 977Q757 1038 600 1004C457 969 435 919 453 866L403 830Z"/>%0A  <path fill="url(%23hair)" d="M542 340C407 416 350 630 382 682L465 468L510 592L568 660L604 631L696 701L704 475C765 571 925 612 925 758L1030 734Q1028 422 789 340Q669 300 542 340Z"/>%0A  <path fill="url(%23ink)" d="M394 729L414 705Q399 653 479 503Q513 681 655 728Q617 692 607 650Q662 716 740 711Q712 649 723 500C796 599 904 600 925 768C939 610 787 583 691 404Q710 582 684 665Q563 615 537 509Q528 571 547 633Q435 458 582 317L518 358Q371 454 373 698Z"/>%0A  <path fill="url(%23hair)" d="M542 340C355 375 176 610 274 767Q264 684 302 627C298 761 396 854 476 873C405 888 326 783 329 690Q364 721 394 724C346 654 396 460 542 340ZM259 1004Q349 990 374 854L428 897Q408 1053 259 1004"/>%0A  <path fill="url(%23wave)" d="M78 817Q156 835 181 900Q203 852 284 845C251 901 173 882 184 976C244 1114 419 946 604 1024S938 1169 1033 1028C925 1239 633 1038 457 1117C329 1171 164 1100 151 967Q151 927 114 902Q76 877 78 817Z"/>%0A  <path fill="url(%23ink)" d="M820 381Q831 304 974 345Q1026 387 979 463Q866 609 820 381"/>%0A  <path fill="url(%23bow)" d="M982 376C846 330 828 369 895 463Q911 489 932 468L992 416C1088 441 1112 416 1076 337Q1064 299 1038 322Z"/>%0A  <circle fill="%23ffcc7d" stroke="url(%23ink)" stroke-width="16" cx="984" cy="396" r="29"/>%0A  <path fill="url(%23ink)" d="M362 691Q398 719 432 697C517 634 648 720 597 817Q564 871 492 852Q434 835 409 779Q376 769 364 740L410 748Q379 728 362 691Z"/>%0A  <path fill="%23fffae9" d="M469 724C389 766 471 869 552 851Q443 824 469 724"/>%0A  <path fill="url(%23eye)" d="M479 780Q550 712 601 769C625 891 473 874 479 780Z"/>%0A  <path fill="url(%23bow)" d="M509 846C507 793 581 792 582 835Q550 863 509 846"/>%0A  <path fill="%23fffae9" d="M531 700Q541 747 581 750Q539 761 538 805Q528 763 484 760Q526 750 531 700Z"/>%0A  <path fill="url(%23ink)" d="M717 763Q746 690 837 642C870 625 892 665 860 682L786 722Q867 693 923 742C840 738 802 749 736 781Q710 791 717 763Z"/>%0A  <path fill="%23f4877e" d="M478 916C449 895 539 859 562 880C584 905 499 936 478 916M799 837C776 815 851 768 875 790C897 814 816 854 799 837Z"/>%0A  <path fill="%23b64061" d="M611 867Q659 829 737 811C778 802 801 949 742 982C691 1004 584 889 611 867Z"/>%0A  <path fill="url(%23lip)" d="M632 901Q670 853 750 851C795 979 719 1022 632 901Z"/>%0A  <path fill="url(%23ink)" d="M762 1016Q753 898 868 850C929 637 1062 637 1039 777C1164 697 1176 840 1058 900C1126 1003 832 1194 762 1016Z"/>%0A  <path fill="url(%23hand)" d="M899 863C951 671 1074 679 950 859L972 877C1147 683 1176 826 1012 899C1102 971 967 1117 832 1053C758 1017 800 851 899 863Z"/>%0A  <path fill="url(%23ink)" d="M869 860C945 861 942 965 842 906Q867 951 920 942Q924 987 970 984Q975 1026 1014 1010L1021 993Q943 1012 1006 943C932 1000 895 914 1026 912L1022 898Q983 877 948 906Q950 847 892 836Z"/>%0A</svg>%0A';
 
   // src/editor.html
-  var editor_default = '<header>\n  <img class="logo" alt="">\n  <h2>\u5934\u50CF\u5DE5\u574A</h2>\n  <div id="sections" role="group" aria-label="\u5DE5\u574A\u9875\u9762">\n    <button id="personal" aria-controls="edit-view" aria-pressed="true">\u4E2A\u4EBA\u5934\u50CF</button>\n    <button id="teams" aria-controls="team-view" aria-pressed="false">\u56E2\u961F\u5957\u88C5</button>\n    <button id="pages" aria-controls="play-view" aria-pressed="false">\u4E92\u52A8\u4F53\u9A8C</button>\n  </div>\n  <select id="workspace" aria-label="\u5DE5\u4F5C\u533A"></select>\n  <button id="theme" title="\u5207\u6362\u6D45\u8272\u4E0E\u6DF1\u8272" aria-label="\u5207\u6362\u6D45\u8272\u4E0E\u6DF1\u8272">\n    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path fill="currentColor" d="M12 4a8 8 0 0 0 0 16Z"/></svg>\n  </button>\n  <button id="close" title="\u5173\u95ED" aria-label="\u5173\u95ED" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>\n</header>\n<section id="team-view" hidden>\n  <h2>\u7ED9\u56E2\u961F\u9009\u4E00\u5957\u5934\u50CF</h2>\n  <small>\u65B0\u6210\u5458\u81EA\u52A8\u5206\u914D\u5934\u50CF\u3002\u5207\u6362\u5957\u88C5\u4F1A\u4FDD\u7559\u4F60\u7684\u5934\u50CF\u548C\u6210\u5458\u81EA\u5B9A\u4E49\u5934\u50CF\u3002</small>\n  <div id="packs"></div>\n  <label hidden><input id="team-lead" type="checkbox"><span></span></label>\n  <label class="agent-size">\u5B50\u667A\u80FD\u4F53\u5934\u50CF\u5927\u5C0F<input id="agent" type="range"><output></output></label>\n  <section id="collab">\n    <div class="scene-tabs">\n      <h3>\u534F\u4F5C\u793A\u4F8B</h3>\n      <div role="group" aria-label="\u534F\u4F5C\u793A\u4F8B">\n        <button id="working" aria-pressed="true">\u5B50\u4F1A\u8BDD\u5DE5\u4F5C\u4E2D</button>\n        <button id="reports" aria-pressed="false">\u4E3B\u5BF9\u8BDD\u6536\u4FE1</button>\n      </div>\n    </div>\n    <div class="request"><span>\u5E2E\u6211\u7B56\u5212\u4E00\u573A\u6D77\u8FB9\u89C2\u661F\u591C\u3002</span><i data-face="user"></i></div>\n    <div class="brief"><i data-face="assistant"></i><span>\u6211\u8BA9\u4E09\u4F4D\u4F19\u4F34\u5206\u5934\u51C6\u5907\u3002</span></div>\n    <div id="missions"></div>\n    <div id="try-team"></div>\n    <small id="context"></small>\n  </section>\n  <details id="roster">\n    <summary><strong id="roster-title"></strong><b id="member-count"></b><small>\u6700\u8FD1\u6D3B\u8DC3\u4F18\u5148</small></summary>\n    <label id="filter-row" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>\n      <input type="search" id="member-filter" placeholder="\u641C\u7D22\u540D\u79F0\u6216\u77ED\u7801" aria-label="\u641C\u7D22\u540D\u79F0\u6216\u77ED\u7801">\n    </label>\n    <div id="members"></div>\n    <p id="empty">\u8FD8\u6CA1\u6709\u53EF\u663E\u793A\u7684\u6210\u5458\u3002\u73B0\u5728\u9009\u597D\u5957\u88C5\uFF0C\u7B2C\u4E00\u4F4D\u6210\u5458\u53D1\u8A00\u65F6\u5C31\u4F1A\u6234\u4E0A\u65B0\u5934\u50CF\u3002</p>\n  </details>\n</section>\n<main id="edit-view">\n  <section>\n    <h3 id="member-heading" hidden></h3>\n    <nav aria-label="\u7F16\u8F91\u5BF9\u8C61">\n      <button data-role="user"><i data-face="user"></i>\u6211</button>\n      <button data-role="assistant"><i data-face="assistant"></i>\u4E3B AI</button>\n    </nav>\n    <div id="board">\n      <button id="favorite" aria-label="\u6536\u85CF\u5F53\u524D\u5934\u50CF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1Z"/></svg></button>\n      <div id="crop" tabindex="0" role="group" aria-label="\u6EDA\u8F6E\u7F29\u653E\uFF0C\u62D6\u52A8\u6216\u4F7F\u7528\u65B9\u5411\u952E\u8C03\u6574\u4F4D\u7F6E">\n        <video hidden muted playsinline></video>\n      </div>\n      <small id="hint">\u6EDA\u8F6E\u7F29\u653E \xB7 \u62D6\u52A8\u8C03\u6574\u4F4D\u7F6E</small>\n    </div>\n    <div class="row zoom">\n      <button id="minus" aria-label="\u7F29\u5C0F">\u2212</button>\n      <input type="range" id="zoom" aria-label="\u7F29\u653E" min="1" max="4" step=".01" value="1">\n      <button id="plus" aria-label="\u653E\u5927">\uFF0B</button>\n      <output id="scale">100%</output>\n      <button id="center">\u590D\u4F4D</button>\n    </div>\n    <div id="trim" hidden>\n      <label>\u8D77\u70B9<input id="start" type="range" min="0" step=".01"><output></output></label>\n      <label>\u65F6\u957F<input id="length" type="range" min=".2" step=".01"><output></output></label>\n      <div class="row"><button id="cancel">\u53D6\u6D88\u89C6\u9891</button><button class="primary" id="convert">\u751F\u6210\u5FAA\u73AF</button></div>\n    </div>\n    <button id="upload"><svg viewBox="0 0 24 24"><path d="M12 15V4m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>\u4E0A\u4F20\u56FE\u7247\u6216\u89C6\u9891</button>\n    <input type="file" id="file" hidden accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm">\n    <small id="budget"></small>\n    <button id="discover" hidden>\n      <span id="lineup" aria-hidden="true"></span>\n      <span><strong id="collection-name"></strong><small>\u8BD5\u6362\u56E2\u961F\u5957\u88C5\uFF0C\u9884\u89C8\u534F\u4F5C\u6548\u679C</small></span>\n      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>\n    </button>\n  </section>\n  <aside>\n    <h3>\u5BF9\u8BDD\u9884\u89C8 <button id="try-five" aria-controls="play-view">\u8BD5\u8BD5\u51FB\u638C<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></h3>\n    <div id="appearance" role="group" aria-label="\u5DE5\u4F5C\u533A\u5171\u7528\u5916\u89C2">\n      <label>\u5934\u50CF\u5927\u5C0F<input id="diameter" type="range"><output></output></label>\n      <label>\u5934\u50CF\u5706\u89D2<input id="radius" type="range"><output></output></label>\n    </div>\n    <article>\n      <div class="me"><div>\u4ECA\u5929\u4ECE\u54EA\u91CC\u5F00\u59CB\uFF1F</div><i data-face="user"></i></div>\n      <div class="ai"><i data-face="assistant"></i><div>\u4ECE\u4F60\u6700\u60F3\u505A\u7684\u90A3\u4EF6\u4E8B\u5F00\u59CB\u3002<br>\u6211\u6765\u5E2E\u4F60\u62C6\u6210\u51E0\u6B65\u3002</div></div>\n      <div class="me"><div>\u597D\uFF0C\u5C31\u8FD9\u4E48\u529E\u3002</div><i data-face="user"></i></div>\n    </article>\n    <h3><select id="collection" aria-label="\u9009\u62E9\u56FE\u96C6"><option value="landscape">\u98CE\u666F\u7CFB\u5217</option></select><button id="reset">\u6062\u590D\u9ED8\u8BA4\u56FE</button></h3>\n    <div id="gallery"></div>\n    <details id="library">\n      <summary>\u5934\u50CF\u5E93<small id="shelf-size"></small></summary>\n      <div class="shelf-tabs">\n        <button id="favorites">\u6536\u85CF</button><button id="history">\u5386\u53F2</button>\n        <button id="clear-history" hidden>\u6E05\u7A7A\u5386\u53F2</button>\n      </div>\n      <div id="shelf"></div>\n      <small id="shelf-empty"></small>\n      <div class="row"><button id="import-pack">\u5BFC\u5165\u914D\u7F6E</button><button id="export-pack">\u5BFC\u51FA\u914D\u7F6E</button></div>\n      <input id="pack-file" type="file" hidden accept=".avatar">\n      <label><input type="checkbox" id="with-members">\u5BFC\u51FA\u6210\u5458\u5934\u50CF\u53CA\u4F1A\u8BDD\u7F16\u53F7</label>\n      <small>\u5907\u4EFD\u542B\u5F53\u524D\u914D\u7F6E\u3001\u6536\u85CF\u3001\u5386\u53F2\u53CA\u88C1\u526A\u5916\u753B\u9762\u3002\u5BFC\u5165\u524D\u8BF7\u5148\u4FDD\u5B58\u6216\u64A4\u9500\u4FEE\u6539\u3002</small>\n    </details>\n    <small class="privacy"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 6 8 9 8-3 8-9V6ZM9 12l2 2 4-5"/></svg>\u4EC5\u4FDD\u5B58\u5728\u6B64\u6D4F\u89C8\u5668\uFF0C\u6309\u5DE5\u4F5C\u533A\u72EC\u7ACB\u4F7F\u7528\u3002</small>\n  </aside>\n</main>\n<section id="play-view" hidden>\n  <div class="play-demo">\n    <div id="scene">\n      <div class="stage-bar"><strong>\u5BF9\u8BDD\u9884\u89C8</strong><span id="indicator"></span></div>\n      <div class="stage-lines">\n        <div id="from-me" class="me"><div>\u6765\uFF0C\u78B0\u4E2A\u5934\u3002</div></div>\n        <div id="from-ai" class="ai"><div>\u6211\u5728\u3002\u51C6\u5907\u597D\u4E86\u3002</div></div>\n      </div>\n    </div>\n    <fieldset id="acts" aria-label="\u8BD5\u8BD5\u52A8\u4F5C">\n      <button data-kind="tap">\u8F7B\u78B0</button><button data-kind="echo">\u547C\u5E94</button>\n      <button data-kind="duet">\u5408\u62CD</button><button data-kind="five">\u51FB\u638C</button><button data-kind="visit">\u8D34\u8D34</button>\n      <button data-kind="stop">\u505C\u6B62</button>\n    </fieldset>\n    <small id="guide">\u628A\u4F60\u7684\u5934\u50CF\u62D6\u5411\u4E3B AI\uFF0C\u4EAE\u5708\u540E\u677E\u624B\u51FB\u638C\u3002</small>\n    <div class="simulation">\n      <h3>\u5DE5\u4F5C\u72B6\u6001 <span>\u6A21\u62DF\u9884\u89C8</span></h3>\n      <fieldset id="states" aria-label="\u6A21\u62DF\u9884\u89C8"></fieldset>\n    </div>\n  </div>\n  <div class="play-settings">\n    <section>\n      <label class="switch"><strong>\u5934\u50CF\u4E92\u52A8</strong><input type="checkbox" role="switch" id="actions-on"></label>\n      <div class="click-row">\n        <span>\u70B9\u51FB\u5934\u50CF\u65F6</span>\n        <fieldset id="click-mode" aria-label="\u70B9\u51FB\u5934\u50CF\u65F6">\n          <label><input type="radio" name="click" value="pat">\u62CD\u62CD\u5934</label>\n          <label><input type="radio" name="click" value="menu">\u6253\u5F00\u83DC\u5355</label>\n        </fieldset>\n      </div>\n      <label class="option" hidden><input type="checkbox" id="pair-pat">\u53CC\u4EBA\u84C4\u529B\uFF08\u957F\u6309\u65F6\u53E6\u4E00\u65B9\u8DDF\u7740\u8E72\u4E0B\uFF09</label>\n      <label class="option"><input type="checkbox" id="auto-relay">\u81EA\u52A8\u64AD\u653E\u4EA4\u63A5\u52A8\u753B</label>\n    </section>\n    <section>\n      <label class="switch"><strong>\u4E92\u52A8\u97F3\u6548</strong><input type="checkbox" role="switch" id="sound-on"></label>\n      <fieldset id="sound-groups" aria-label="\u4E92\u52A8\u97F3\u6548">\n        <label><input type="checkbox" id="pat-sound">\u62CD\u62CD\u5934\u4E0E\u957F\u6309</label>\n        <label><input type="checkbox" id="action-sound">\u5176\u4ED6\u52A8\u4F5C\u548C\u4E3B AI \u5B8C\u6210\u63D0\u793A</label>\n        <label><input type="checkbox" id="handoff-sound">\u5B50\u667A\u80FD\u4F53\u81EA\u52A8\u4EA4\u63A5\uFF08\u4EC5\u524D\u53F0\uFF09</label>\n      </fieldset>\n      <small id="sound-hint">\u5F00\u542F\u540E\u53EF\u5206\u522B\u8BBE\u7F6E\u62CD\u62CD\u5934\u3001\u5176\u4ED6\u52A8\u4F5C\u548C\u81EA\u52A8\u4EA4\u63A5\u3002</small>\n    </section>\n    <section>\n      <label class="switch"><strong>\u5DE5\u4F5C\u72B6\u6001</strong><input type="checkbox" role="switch" id="status-on"></label>\n      <label class="option"><input type="checkbox" id="live-on">\u5728\u8F93\u5165\u6846\u4E0A\u65B9\u663E\u793A\u534F\u4F5C\u680F</label>\n      <small id="state-hint">\u4E3B AI \u548C\u5B50\u667A\u80FD\u4F53\u7684\u8FDB\u5EA6\u96C6\u4E2D\u663E\u793A\u5728\u534F\u4F5C\u680F\u3002</small>\n    </section>\n  </div>\n</section>\n<footer>\n  <span id="status" role="status"></span>\n  <button id="undo">\u64A4\u9500</button>\n  <button id="save" class="primary">\u4FDD\u5B58</button>\n</footer>\n<dialog id="discard" aria-labelledby="discard-title">\n  <h3 id="discard-title">\u653E\u5F03\u5C1A\u672A\u4FDD\u5B58\u7684\u4FEE\u6539\uFF1F</h3>\n  <form method="dialog" class="row">\n    <button autofocus value="keep">\u7EE7\u7EED\u7F16\u8F91</button>\n    <button class="primary" value="discard">\u653E\u5F03\u5E76\u5173\u95ED</button>\n  </form>\n</dialog>\n';
+  var editor_default = '<header>\n  <img class="logo" alt="">\n  <h2>\u5934\u50CF\u5DE5\u574A</h2>\n  <div id="sections" role="group" aria-label="\u5DE5\u574A\u9875\u9762">\n    <button id="personal" aria-controls="edit-view" aria-pressed="true">\u4E2A\u4EBA\u5934\u50CF</button>\n    <button id="teams" aria-controls="team-view" aria-pressed="false">\u56E2\u961F\u5957\u88C5</button>\n    <button id="pages" aria-controls="play-view" aria-pressed="false">\u4E92\u52A8\u4F53\u9A8C</button>\n  </div>\n  <select id="workspace" aria-label="\u4F5C\u7528\u57DF"></select>\n  <button id="theme" title="\u5207\u6362\u6D45\u8272\u4E0E\u6DF1\u8272" aria-label="\u5207\u6362\u6D45\u8272\u4E0E\u6DF1\u8272">\n    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path fill="currentColor" d="M12 4a8 8 0 0 0 0 16Z"/></svg>\n  </button>\n  <button id="close" title="\u5173\u95ED" aria-label="\u5173\u95ED" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>\n</header>\n<section id="team-view" hidden>\n  <h2>\u7ED9\u56E2\u961F\u9009\u4E00\u5957\u5934\u50CF</h2>\n  <small>\u65B0\u6210\u5458\u81EA\u52A8\u5206\u914D\u5934\u50CF\u3002\u5207\u6362\u5957\u88C5\u4F1A\u4FDD\u7559\u4F60\u7684\u5934\u50CF\u548C\u6210\u5458\u81EA\u5B9A\u4E49\u5934\u50CF\u3002</small>\n  <div id="packs"></div>\n  <label hidden><input id="team-lead" type="checkbox"><span></span></label>\n  <label class="agent-size">\u5B50\u667A\u80FD\u4F53\u5934\u50CF\u5927\u5C0F<input id="agent" type="range"><output></output></label>\n  <section id="collab">\n    <div class="scene-tabs">\n      <h3>\u534F\u4F5C\u793A\u4F8B</h3>\n      <div role="group" aria-label="\u534F\u4F5C\u793A\u4F8B">\n        <button id="working" aria-pressed="true">\u5B50\u4F1A\u8BDD\u5DE5\u4F5C\u4E2D</button>\n        <button id="reports" aria-pressed="false">\u4E3B\u5BF9\u8BDD\u6536\u4FE1</button>\n      </div>\n    </div>\n    <div class="request"><span>\u5E2E\u6211\u7B56\u5212\u4E00\u573A\u6D77\u8FB9\u89C2\u661F\u591C\u3002</span><i data-face="user"></i></div>\n    <div class="brief"><i data-face="assistant"></i><span>\u6211\u8BA9\u4E09\u4F4D\u4F19\u4F34\u5206\u5934\u51C6\u5907\u3002</span></div>\n    <div id="missions"></div>\n    <div id="try-team"></div>\n    <small id="context"></small>\n  </section>\n  <details id="roster">\n    <summary><strong id="roster-title"></strong><b id="member-count"></b><small>\u6700\u8FD1\u6D3B\u8DC3\u4F18\u5148</small></summary>\n    <label id="filter-row" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>\n      <input type="search" id="member-filter" placeholder="\u641C\u7D22\u540D\u79F0\u6216\u77ED\u7801" aria-label="\u641C\u7D22\u540D\u79F0\u6216\u77ED\u7801">\n    </label>\n    <div id="members"></div>\n    <p id="empty">\u8FD8\u6CA1\u6709\u53EF\u663E\u793A\u7684\u6210\u5458\u3002\u73B0\u5728\u9009\u597D\u5957\u88C5\uFF0C\u7B2C\u4E00\u4F4D\u6210\u5458\u53D1\u8A00\u65F6\u5C31\u4F1A\u6234\u4E0A\u65B0\u5934\u50CF\u3002</p>\n  </details>\n</section>\n<main id="edit-view">\n  <section>\n    <h3 id="member-heading" hidden></h3>\n    <nav aria-label="\u7F16\u8F91\u5BF9\u8C61">\n      <button data-role="user"><i data-face="user"></i>\u6211</button>\n      <button data-role="assistant"><i data-face="assistant"></i>\u4E3B AI</button>\n    </nav>\n    <div id="board">\n      <button id="favorite" aria-label="\u6536\u85CF\u5F53\u524D\u5934\u50CF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1Z"/></svg></button>\n      <div id="crop" tabindex="0" role="group" aria-label="\u6EDA\u8F6E\u7F29\u653E\uFF0C\u62D6\u52A8\u6216\u4F7F\u7528\u65B9\u5411\u952E\u8C03\u6574\u4F4D\u7F6E">\n        <video hidden muted playsinline></video>\n      </div>\n      <small id="hint">\u6EDA\u8F6E\u7F29\u653E \xB7 \u62D6\u52A8\u8C03\u6574\u4F4D\u7F6E</small>\n    </div>\n    <div class="row zoom">\n      <button id="minus" aria-label="\u7F29\u5C0F">\u2212</button>\n      <input type="range" id="zoom" aria-label="\u7F29\u653E" min="1" max="4" step=".01" value="1">\n      <button id="plus" aria-label="\u653E\u5927">\uFF0B</button>\n      <output id="scale">100%</output>\n      <button id="center">\u590D\u4F4D</button>\n    </div>\n    <div id="trim" hidden>\n      <label>\u8D77\u70B9<input id="start" type="range" min="0" step=".01"><output></output></label>\n      <label>\u65F6\u957F<input id="length" type="range" min=".2" step=".01"><output></output></label>\n      <div class="row"><button id="cancel">\u53D6\u6D88\u89C6\u9891</button><button class="primary" id="convert">\u751F\u6210\u5FAA\u73AF</button></div>\n    </div>\n    <button id="upload"><svg viewBox="0 0 24 24"><path d="M12 15V4m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>\u4E0A\u4F20\u56FE\u7247\u6216\u89C6\u9891</button>\n    <input type="file" id="file" hidden accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm">\n    <small id="budget"></small>\n    <button id="discover" hidden>\n      <span id="lineup" aria-hidden="true"></span>\n      <span><strong id="collection-name"></strong><small>\u8BD5\u6362\u56E2\u961F\u5957\u88C5\uFF0C\u9884\u89C8\u534F\u4F5C\u6548\u679C</small></span>\n      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>\n    </button>\n  </section>\n  <aside>\n    <h3>\u5BF9\u8BDD\u9884\u89C8 <button id="try-five" aria-controls="play-view">\u8BD5\u8BD5\u51FB\u638C<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></h3>\n    <div id="appearance" role="group" aria-label="\u5DE5\u4F5C\u533A\u5171\u7528\u5916\u89C2">\n      <label>\u5934\u50CF\u5927\u5C0F<input id="diameter" type="range"><output></output></label>\n      <label>\u5934\u50CF\u5706\u89D2<input id="radius" type="range"><output></output></label>\n    </div>\n    <article>\n      <div class="me"><div>\u4ECA\u5929\u4ECE\u54EA\u91CC\u5F00\u59CB\uFF1F</div><i data-face="user"></i></div>\n      <div class="ai"><i data-face="assistant"></i><div>\u4ECE\u4F60\u6700\u60F3\u505A\u7684\u90A3\u4EF6\u4E8B\u5F00\u59CB\u3002<br>\u6211\u6765\u5E2E\u4F60\u62C6\u6210\u51E0\u6B65\u3002</div></div>\n      <div class="me"><div>\u597D\uFF0C\u5C31\u8FD9\u4E48\u529E\u3002</div><i data-face="user"></i></div>\n    </article>\n    <h3><select id="collection" aria-label="\u9009\u62E9\u56FE\u96C6"><option value="landscape">\u98CE\u666F\u7CFB\u5217</option></select><button id="reset">\u6062\u590D\u9ED8\u8BA4\u56FE</button></h3>\n    <div id="gallery"></div>\n    <details id="library">\n      <summary>\u5934\u50CF\u5E93<small id="shelf-size"></small></summary>\n      <div class="shelf-tabs">\n        <button id="favorites">\u6536\u85CF</button><button id="history">\u5386\u53F2</button>\n        <button id="clear-history" hidden>\u6E05\u7A7A\u5386\u53F2</button>\n      </div>\n      <div id="shelf"></div>\n      <small id="shelf-empty"></small>\n      <div class="row"><button id="import-pack">\u5BFC\u5165\u914D\u7F6E</button><button id="export-pack">\u5BFC\u51FA\u914D\u7F6E</button></div>\n      <input id="pack-file" type="file" hidden accept=".avatar">\n      <label><input type="checkbox" id="with-members">\u5BFC\u51FA\u6210\u5458\u5934\u50CF\u53CA\u4F1A\u8BDD\u7F16\u53F7</label>\n      <small>\u5907\u4EFD\u542B\u5F53\u524D\u914D\u7F6E\u3001\u6536\u85CF\u3001\u5386\u53F2\u53CA\u88C1\u526A\u5916\u753B\u9762\u3002\u5BFC\u5165\u524D\u8BF7\u5148\u4FDD\u5B58\u6216\u64A4\u9500\u4FEE\u6539\u3002</small>\n    </details>\n    <small class="privacy"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 6 8 9 8-3 8-9V6ZM9 12l2 2 4-5"/></svg>\u7531 DSH \u5B98\u65B9\u914D\u7F6E\u4FDD\u5B58\uFF1B\u56FE\u7247\u5B58\u653E\u5728\u672C\u673A\u6570\u636E\u76EE\u5F55\uFF0C\u4E0D\u5199\u5165\u914D\u7F6E\u3002</small>\n  </aside>\n</main>\n<section id="play-view" hidden>\n  <div class="play-demo">\n    <div id="scene">\n      <div class="stage-bar"><strong>\u5BF9\u8BDD\u9884\u89C8</strong><span id="indicator"></span></div>\n      <div class="stage-lines">\n        <div id="from-me" class="me"><div>\u6765\uFF0C\u78B0\u4E2A\u5934\u3002</div></div>\n        <div id="from-ai" class="ai"><div>\u6211\u5728\u3002\u51C6\u5907\u597D\u4E86\u3002</div></div>\n      </div>\n    </div>\n    <fieldset id="acts" aria-label="\u8BD5\u8BD5\u52A8\u4F5C">\n      <button data-kind="tap">\u8F7B\u78B0</button><button data-kind="echo">\u547C\u5E94</button>\n      <button data-kind="duet">\u5408\u62CD</button><button data-kind="five">\u51FB\u638C</button><button data-kind="visit">\u8D34\u8D34</button>\n      <button data-kind="stop">\u505C\u6B62</button>\n    </fieldset>\n    <small id="guide">\u628A\u4F60\u7684\u5934\u50CF\u62D6\u5411\u4E3B AI\uFF0C\u4EAE\u5708\u540E\u677E\u624B\u51FB\u638C\u3002</small>\n    <div class="simulation">\n      <h3>\u5DE5\u4F5C\u72B6\u6001 <span>\u6A21\u62DF\u9884\u89C8</span></h3>\n      <fieldset id="states" aria-label="\u6A21\u62DF\u9884\u89C8"></fieldset>\n    </div>\n  </div>\n  <div class="play-settings">\n    <section>\n      <label class="switch"><strong>\u5934\u50CF\u4E92\u52A8</strong><input type="checkbox" role="switch" id="actions-on"></label>\n      <div class="click-row">\n        <span>\u70B9\u51FB\u5934\u50CF\u65F6</span>\n        <fieldset id="click-mode" aria-label="\u70B9\u51FB\u5934\u50CF\u65F6">\n          <label><input type="radio" name="click" value="pat">\u62CD\u62CD\u5934</label>\n          <label><input type="radio" name="click" value="menu">\u6253\u5F00\u83DC\u5355</label>\n        </fieldset>\n      </div>\n      <label class="option" hidden><input type="checkbox" id="pair-pat">\u53CC\u4EBA\u84C4\u529B\uFF08\u957F\u6309\u65F6\u53E6\u4E00\u65B9\u8DDF\u7740\u8E72\u4E0B\uFF09</label>\n      <label class="option"><input type="checkbox" id="auto-relay">\u81EA\u52A8\u64AD\u653E\u4EA4\u63A5\u52A8\u753B</label>\n      <label class="option"><input type="checkbox" id="layout-sticky" aria-describedby="layout-sticky-hint">\u7C98\u6027\u8DDF\u968F\u5934\u50CF</label>\n      <small id="layout-sticky-hint">\u957F\u56DE\u590D\u6EDA\u52A8\u65F6\uFF0C\u5934\u50CF\u5148\u968F\u9996\u884C\u79FB\u52A8\u3002\u9996\u884C\u6EDA\u51FA\u540E\u5438\u9644\u5728\u5BF9\u8BDD\u9876\u90E8\uFF0C\u76F4\u5230\u6D88\u606F\u672B\u5C3E\u6EDA\u51FA\u540E\u968F\u6700\u540E\u4E00\u884C\u79BB\u5F00\u3002</small>\n    </section>\n    <section>\n      <label class="switch"><strong>\u4E92\u52A8\u97F3\u6548</strong><input type="checkbox" role="switch" id="sound-on"></label>\n      <fieldset id="sound-groups" aria-label="\u4E92\u52A8\u97F3\u6548">\n        <label><input type="checkbox" id="pat-sound">\u62CD\u62CD\u5934\u4E0E\u957F\u6309</label>\n        <label><input type="checkbox" id="action-sound">\u5176\u4ED6\u52A8\u4F5C\u548C\u4E3B AI \u5B8C\u6210\u63D0\u793A</label>\n        <label><input type="checkbox" id="handoff-sound">\u5B50\u667A\u80FD\u4F53\u81EA\u52A8\u4EA4\u63A5\uFF08\u4EC5\u524D\u53F0\uFF09</label>\n      </fieldset>\n      <small id="sound-hint">\u5F00\u542F\u540E\u53EF\u5206\u522B\u8BBE\u7F6E\u62CD\u62CD\u5934\u3001\u5176\u4ED6\u52A8\u4F5C\u548C\u81EA\u52A8\u4EA4\u63A5\u3002</small>\n    </section>\n    <section>\n      <label class="switch"><strong>\u5DE5\u4F5C\u72B6\u6001</strong><input type="checkbox" role="switch" id="status-on"></label>\n      <label class="option"><input type="checkbox" id="live-on">\u5728\u8F93\u5165\u6846\u4E0A\u65B9\u663E\u793A\u534F\u4F5C\u680F</label>\n      <small id="state-hint">\u4E3B AI \u548C\u5B50\u667A\u80FD\u4F53\u7684\u8FDB\u5EA6\u96C6\u4E2D\u663E\u793A\u5728\u534F\u4F5C\u680F\u3002</small>\n      <label class="option"><input type="checkbox" id="layout-working" aria-describedby="layout-working-hint">\u601D\u8003\u4E2D\u7684\u5360\u4F4D\u5934\u50CF</label>\n      <small id="layout-working-hint">\u5F00\u542F\u5934\u50CF\u5360\u4F4D\u540E\uFF0C\u5F53\u4E3B AI \u5C1A\u672A\u7ED9\u51FA\u56DE\u590D\u65F6\uFF0C\u4E34\u65F6\u663E\u793A\u5176\u5934\u50CF\u3002</small>\n    </section>\n    <section>\n      <label class="switch"><strong>\u6D88\u606F\u663E\u793A</strong><input type="checkbox" role="switch" id="message-display"></label>\n      <label class="option"><input type="checkbox" id="layout-align" aria-describedby="layout-align-hint">\u64CD\u4F5C\u680F\u4E0E\u6D88\u606F\u5BF9\u9F50</label>\n      <small id="layout-align-hint">\u6D88\u606F\u4E0B\u65B9\u7684\u6309\u94AE\u680F\u6539\u4E0E\u6D88\u606F\u5185\u5BB9\u8FB9\u7F18\u5BF9\u9F50\uFF0C\u800C\u4E0D\u662F\u505C\u5728\u5934\u50CF\u69FD\u6216\u65E7\u4F4D\u7F6E\u3002</small>\n      <label class="option"><input type="checkbox" id="layout-symmetric" aria-describedby="layout-symmetric-hint">\u4E24\u4FA7\u5BF9\u79F0\u7559\u767D</label>\n      <small id="layout-symmetric-hint">\u5934\u50CF\u8BA9\u4E00\u4FA7\u5185\u7F29\u591A\u5C11\uFF0C\u53E6\u4E00\u4FA7\u4E5F\u5185\u7F29\u591A\u5C11\uFF0C\u6D88\u606F\u5217\u4FDD\u6301\u5C45\u4E2D\u3002</small>\n    </section>\n  </div>\n</section>\n<footer>\n  <div class="footer-status">\n    <span id="status" role="status"></span>\n    <button id="reset-scope" class="scope-reset" hidden>\u6062\u590D\u9ED8\u8BA4</button>\n  </div>\n  <button id="undo">\u64A4\u9500</button>\n  <button id="save" class="primary">\u4FDD\u5B58</button>\n</footer>\n<dialog id="discard" aria-labelledby="discard-title">\n  <h3 id="discard-title">\u653E\u5F03\u5C1A\u672A\u4FDD\u5B58\u7684\u4FEE\u6539\uFF1F</h3>\n  <form method="dialog" class="row">\n    <button autofocus value="keep">\u7EE7\u7EED\u7F16\u8F91</button>\n    <button class="primary" value="discard">\u653E\u5F03\u5E76\u5173\u95ED</button>\n  </form>\n</dialog>\n';
 
   // src/editor.css
-  var editor_default2 = ":host {\n  --paper:light-dark(#fff,#191e2b); --ink:light-dark(#18233c,#edf2ff);\n  --muted:light-dark(#606d86,#abb9d4); --line:light-dark(#dfe5f2,#343d55);\n  --wash:light-dark(#f4f6fb,#101623); --accent:light-dark(#314ed8,#a6baff);\n  --tint:light-dark(#edf1ff,#273458); --active:light-dark(#3657e6,#adc0ff);\n  --blue:#4d6bfe;\n  display:block; color:var(--ink); background:var(--paper); font:14px/1.6 system-ui,sans-serif;\n  container-type:inline-size; text-align:left; border-radius:22px;\n}\n*{box-sizing:border-box}\n[hidden]{display:none!important}\nsvg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.75}\n.logo{width:36px;height:36px;stroke:none;flex:none}\nheader,footer,nav,button,.row,.privacy,h3,article>div,label{display:flex;align-items:center;gap:10px}\nheader,footer{padding:20px 26px}\nheader{border-bottom:1px solid var(--line)}\nfooter{border-top:1px solid var(--line)}\nh2,h3{margin:0;font-size:19px;letter-spacing:-.4px}\nh2{white-space:nowrap}\nh3{font-size:15px;justify-content:space-between}\nh3 span,small,output,#status{color:var(--muted);font-size:12px;font-weight:400;letter-spacing:0}\nselect,button{font:inherit;font-weight:550;font-size:13px;cursor:pointer;border:0;color:inherit;border-radius:10px;padding:8px 12px;background:transparent;justify-content:center;white-space:nowrap}\nselect{margin-left:auto;max-width:40%;text-overflow:ellipsis;background:var(--wash);border-right:9px solid transparent}\nbutton:enabled:hover:where(:not(.av-face,.av-options button)){background:var(--tint);color:var(--accent)}\nbutton:active{transform:translateY(1px)}\nbutton:disabled{opacity:.48;cursor:default}\n:focus-visible{outline:3px solid var(--active);outline-offset:3px}\nheader button{padding:7px}\nmain{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:24px 26px}\nsection,aside{min-width:0}\nnav{background:var(--wash);padding:4px;border-radius:14px;gap:4px}\nnav button{flex:1;padding:7px}\nnav button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:0 1px 5px #162e6018}\ni{display:block;flex:none;width:var(--av-diameter);aspect-ratio:1;border-radius:var(--av-radius);box-shadow:inset 0 0 0 1px #15204712}\nnav i{width:23px}\n#board{position:relative;display:grid;place-items:center;padding:22px 0 13px;gap:14px;margin-top:14px;border-radius:18px;background:radial-gradient(ellipse at 46% 38%,var(--tint),var(--wash) 74%)}\n#board.over{outline:2px dashed var(--accent)}\n#crop{width:min(206px,72%);position:relative;aspect-ratio:1;border-radius:var(--av-radius);overflow:hidden;touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:grab;box-shadow:0 0 0 4px var(--paper),0 10px 24px #102d3424}\n#crop:active{cursor:grabbing}\nvideo{position:absolute;pointer-events:none;object-fit:fill;max-width:none}\n#hint{max-width:95%;text-align:center}\n.zoom{gap:5px;margin:8px 0}\n.zoom button{font-size:17px;padding:5px 9px}\n#center,#reset{font-size:12px;color:var(--accent);padding:5px}\ninput[type=range]{min-width:0;flex:1;accent-color:var(--accent);cursor:pointer;height:20px}\noutput{min-width:36px;font-variant-numeric:tabular-nums;text-align:right}\n#upload{width:100%;border:1px solid var(--line);min-height:42px}\n#budget{display:block;text-align:center;margin-top:7px}\n#trim{background:var(--wash);padding:12px;border-radius:12px}\nlabel{margin-bottom:9px;font-size:13px}\n#trim .row{justify-content:flex-end}\narticle{border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;display:grid;gap:14px}\n#appearance{padding-bottom:6px}\n#appearance output{min-width:42px}\narticle>div{align-items:flex-start;gap:8px;min-height:44px}\n.me{justify-content:flex-end}\n.me div{background:var(--wash);border-radius:14px 4px 14px 14px;padding:8px 13px}\n.ai div{padding-top:2px;line-height:1.85}\n#gallery{display:flex;gap:12px;margin:12px 0 18px}\n#gallery button{padding:3px;flex:1;flex-direction:column;gap:6px;color:var(--muted);font-size:12px}\n#gallery i{width:100%;border-radius:30%}\n#gallery [aria-pressed=true] i{outline:2px solid var(--active);outline-offset:2px}\n.privacy{gap:6px;line-height:1.5}\n.privacy svg{width:16px;height:16px;flex:none;color:var(--accent)}\n#status{margin-right:auto;overflow-wrap:anywhere}\n#status[data-dirty]:not([data-error=true]){color:var(--accent);font-weight:550}\n#status[data-dirty]::before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:currentColor;vertical-align:1px}\n#status[data-error=true]{color:light-dark(#a22833,#ffaba7)}\n.primary{background:var(--active);color:var(--paper);padding:10px 20px}\n.primary:enabled:hover{background:var(--accent);color:var(--paper);filter:brightness(1.12)}\n@container (max-width:539px){\n  main{grid-template-columns:1fr;gap:22px;padding:16px}\n  header,footer{padding:14px 16px;gap:6px}\n  h2{font-size:17px}\n  .logo{width:28px;height:28px}\n  #crop{width:min(176px,70%)}\n  article{padding:14px;gap:14px}\n  footer{flex-wrap:wrap}\n  #status{flex-basis:100%}\n  #undo{margin-left:auto}\n  select{max-width:32%;padding:7px}\n}\nsection :is(button,input,summary){scroll-margin-bottom:110px}\nfooter{position:sticky;bottom:0;z-index:1;background:var(--paper);border-radius:0 0 22px 22px}\n@media(max-height:790px){\n  header,footer{padding-block:12px}\n  main{padding-block:15px}\n  #crop{max-width:174px}\n  #board{padding-block:13px;gap:10px}\n  article{margin-block:10px 16px;padding:12px;gap:10px}\n  #gallery{margin-block:6px 12px;gap:14px}\n}\n@container (max-width:420px){\n  select{max-width:38%;padding-inline:4px;border-right-width:0;font-size:12px}\n  header{gap:4px}\n}\n@container (min-width:540px) and (max-width:690px){\n  main{padding:14px;gap:16px}\n  header,footer{padding:12px 16px}\n  #gallery{gap:6px}\n  #crop{width:154px}\n  #board{padding:12px 0;gap:10px}\n  #hint,#budget{font-size:11px}\n  article{padding:12px 10px;margin-block:10px;gap:10px;font-size:13px}\n  .zoom{gap:2px}\n  .zoom button{padding-inline:5px}\n}\nheader{flex-wrap:wrap}\n#team-view{padding:24px 26px}\n#packs,#members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}\n#packs button{position:relative;flex-direction:column;background:var(--wash);padding:13px 6px 7px;gap:6px;border:1px solid var(--line);border-radius:17px}\n#packs button:is([aria-pressed=true],:hover){border-color:var(--active);color:var(--accent);background:var(--tint)}\n#team-lead{accent-color:var(--blue);margin:0;cursor:pointer}\n#packs button[aria-pressed=true]::after{content:'\u2713';position:absolute;right:-3px;top:-6px;background:var(--active);color:var(--paper);width:16px;font-size:10px;border-radius:50%;box-shadow:0 0 0 2px var(--paper)}\n#packs span{display:flex;justify-content:center;width:100%}\n#packs i{width:min(17%,49px);border-radius:36%;box-shadow:0 2px 4px #1232,0 0 0 2px var(--paper)}\n#packs i+i{margin-left:-1%}\n#packs i:nth-child(even){transform:translateY(-4px) rotate(5deg)}\n#packs i:nth-child(odd){transform:rotate(-5deg)}\n#members button{justify-content:start;min-width:0;padding:10px;background:var(--wash)}\n#members button:hover{background:var(--tint)}\n#members span,#member-heading bdi{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}\n#members b{font:600 12px monospace;color:var(--accent)}\n#members small{margin-left:auto;color:var(--accent)}\n#member-heading{justify-content:center;white-space:nowrap;gap:5px;padding:10px;background:var(--tint);border-radius:12px;text-align:center}\n#empty{padding:20px;background:var(--wash);border-radius:14px;color:var(--muted)}\n@container(max-width:560px){\n  #team-view{padding:16px}\n  #members{grid-template-columns:1fr}\n}\n#sections{display:flex;padding:3px;gap:2px;background:var(--wash);border-radius:12px;margin-left:8px}\n#sections button{flex:1;padding:6px 12px;border-radius:9px}\n#sections [aria-pressed=true]{background:var(--paper);color:var(--active);box-shadow:0 1px 5px #162e601f}\n#workspace{max-width:clamp(110px,20cqw,180px)}\n#workspace[hidden] + #theme{margin-left:auto}\n#collection{margin:0;max-width:64%;background:transparent;padding:4px 2px;font-size:14px;color:var(--accent)}\noption{background:var(--paper);color:var(--ink)}\n#gallery button{min-width:0}\n#gallery{gap:8px}\n#try-five{padding:4px 7px;gap:3px;font-size:12px;color:var(--accent);background:var(--tint)}\n#try-five svg{width:14px;height:14px}\n#appearance{margin-top:7px}\n#discover{width:100%;justify-content:flex-start;text-align:left;white-space:normal;line-height:1.5;margin:14px 0 0;padding:10px 12px;background:var(--tint);color:var(--accent)}\n#discover small{display:block;font-size:11px;color:inherit}\n#discover svg{margin-left:auto;flex:none;width:16px}\n#lineup{display:flex}\n#lineup i{width:32px;border-radius:50%;box-shadow:0 0 0 2px var(--paper)}\n#lineup i+i{margin-left:-10px}\n#lineup i:nth-child(n+5){display:none}\n#team-view h2{white-space:normal}\n@container(max-width:740px){\n  #sections{order:5;flex-basis:100%;margin:4px 0 0}\n  #sections button{padding-inline:4px}\n  #workspace{max-width:35%}\n}\n@container(max-width:420px){\n  header{padding-inline:12px}\n  #workspace{max-width:28%;padding:6px 2px}\n  header h2{font-size:15px}\n  #gallery{gap:4px}\n  #packs button{font-size:12px}\n}\n#discard{background:var(--paper);color:var(--ink);border:none;padding:22px;border-radius:18px;box-shadow:0 15px 48px #122c3940;max-width:94vw}\n#discard::backdrop{background:#0c183870}\n#discard form{margin:18px 0 0;justify-content:flex-end;flex-wrap:wrap}\n#discard .primary{padding-inline:14px}\n\n#packs{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}\n#collab{border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:20px;font-size:13px}\n.scene-tabs,.scene-tabs>div,.request,.brief{display:flex;align-items:center;gap:9px}\n.scene-tabs{justify-content:space-between;flex-wrap:wrap}\n.scene-tabs>div{gap:2px;padding:3px;background:var(--wash);border-radius:12px}\n.scene-tabs button{font-size:12px;padding:5px 10px}\n.scene-tabs button[aria-pressed=true]{color:var(--accent);background:var(--paper);box-shadow:0 1px 4px #1232}\n.request{justify-content:flex-end;margin:12px 0 6px}\n.request span{background:var(--tint);padding:7px 12px;border-radius:14px 14px 4px 14px}\n#missions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}\n#missions>div{position:relative;display:grid;gap:3px;padding:14px 16px 10px;background:var(--wash);border-radius:14px}\n#missions .av-badge{margin-bottom:6px;gap:12px}\n#missions:not(.inbox) :is(.av-member,details),#missions.inbox :is(.av-badge,strong,small){display:none}\n#missions.inbox{grid-template-columns:1fr}\n#missions.inbox>div{background:none;--av-side:var(--av-agent);padding:0 0 0 calc(var(--av-side) + 12px);min-height:calc(var(--av-side) + 14px);gap:0}\n#missions strong small{margin-left:7px;color:var(--muted);font:600 11px monospace}\n#missions details{background:var(--wash);border:1px solid var(--line);border-radius:14px}\n#missions summary{display:flex;align-items:center;gap:8px;cursor:pointer;padding:10px 14px;color:var(--muted)}\n#missions summary svg{width:14px;height:14px;flex:none}\n#missions summary::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin-left:auto}\n#missions details[open] summary::after{transform:rotate(225deg)}\n#missions details div{padding:0 14px 11px}\n#missions .av-member{inset-inline-start:3px}\n@container(max-width:750px){\n  #packs{grid-template-columns:1fr 1fr}\n  #packs button:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;gap:14px;padding:12px 6px}\n  #packs button:last-child:nth-child(odd) span{width:45%;max-width:220px}\n}\n@container(max-width:620px){\n  #collab{padding:12px}\n  #missions{grid-template-columns:1fr}\n  #missions:not(.inbox)>div{grid-template-columns:1fr auto;align-items:center;padding:10px 12px;gap:0}\n  #missions .av-badge{grid-row:1/3;grid-column:2;margin:0}\n  .scene-tabs button{padding-inline:6px}\n}\n@container(max-width:380px){\n  #missions .av-badge{flex-direction:column;gap:8px}\n}\n#collab .brief i{position:relative}\n#collab .av-portrait{background:none;--av-side:var(--av-agent);width:var(--av-side);height:var(--av-side)}\n#collab .av-face{opacity:1}\n#collab .av-face:active{transform:none}\n#try-team{color:var(--accent);font-size:12px;margin-bottom:2px}\n#roster{border:1px solid var(--line);border-radius:16px;padding:0 14px}\n#roster summary{display:flex;align-items:center;gap:8px;padding:14px 0;cursor:pointer}\n#roster summary::-webkit-details-marker{display:none}\n#roster summary::after{content:'';height:7px;width:7px;transform:rotate(45deg);border:solid var(--muted);border-width:0 1.5px 1.5px 0;margin:0 5px 3px}\n#roster[open] summary::after{transform:rotate(225deg);margin-block:3px 0}\n#roster summary small{margin-left:auto}\n#member-count{color:var(--accent);background:var(--tint);padding:0 8px;border-radius:10px;font:600 12px/20px system-ui}\n#members{max-height:316px;overflow:auto;overscroll-behavior:contain;margin:0 0 14px;gap:6px}\n#members:empty{display:none}\n#members button:focus-visible{outline-offset:-3px}\n#members i{width:32px}\n#members button{gap:7px;padding:9px 8px}\n#members small{font-size:11px}\n#filter-row{margin-bottom:10px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;color:var(--muted)}\n#filter-row:focus-within{border-color:var(--blue)}\n#member-filter{width:100%;min-width:0;background:none;border:0;font:inherit;color:var(--ink);outline:0}\n#empty{margin-top:0}\n@container(max-width:360px){\n  #roster summary{flex-wrap:wrap}\n  #roster summary small{display:none}\n  #roster summary::after{margin-left:auto}\n  #members button{gap:5px}\n  #members i{width:25px}\n}\n.agent-size{margin:14px 0;gap:12px}.agent-size output{min-width:38px}\n\n#favorite{position:absolute;z-index:1;inset:10px 10px auto auto;padding:7px;background:var(--paper);box-shadow:0 1px 6px #10234e15;border-radius:50%;color:var(--muted)}\n#shelf-size{margin-left:auto;margin-right:10px}\n#favorite[aria-pressed=true]{color:light-dark(#b46b0a,#ffd070)}\n#favorite[aria-pressed=true] svg{fill:#ffcf64}\n#library{margin:8px 0 12px;background:var(--wash);border-radius:14px;padding:0 14px}\n#library summary{display:flex;align-items:center;padding:10px 0;cursor:pointer;font-size:13px;font-weight:600}\n#library summary::-webkit-details-marker{display:none}\n#library summary::after{content:'';width:6px;height:6px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}\n#library[open] summary::after{transform:rotate(225deg)}\n#library[open]{padding-bottom:12px}\n.shelf-tabs{display:flex;gap:4px}\n.shelf-tabs button{padding:5px 9px;font-size:12px}\n#library [aria-pressed=true],#library .row button{background:var(--paper);color:var(--accent)}\n#library .row button{flex:1;padding:7px}\n#clear-history{margin-left:auto;color:var(--muted)}\n#shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:12px 0}\n#shelf button{aspect-ratio:1;border-radius:30%;padding:0}\n#shelf button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}\n#library small{display:block;line-height:1.55}\n#shelf-empty{margin-bottom:14px}\n#library label{font-size:12px;gap:6px;margin:10px 0 5px}\n#library input{accent-color:var(--blue);margin:0}\n#library button{scroll-margin-bottom:112px}\n";
+  var editor_default2 = ":host {\n  --paper:light-dark(#fff,#191e2b); --ink:light-dark(#18233c,#edf2ff);\n  --muted:light-dark(#606d86,#abb9d4); --line:light-dark(#dfe5f2,#343d55);\n  --wash:light-dark(#f4f6fb,#101623); --accent:light-dark(#314ed8,#a6baff);\n  --tint:light-dark(#edf1ff,#273458); --active:light-dark(#3657e6,#adc0ff);\n  --blue:#4d6bfe;\n  display:block; color:var(--ink); background:var(--paper); font:14px/1.6 system-ui,sans-serif;\n  container-type:inline-size; text-align:left; border-radius:22px;\n}\n/* The conversation quick editor makes its host the scroll container while the\n   dialog itself stays a rounded, non-scrolling clip. */\n:host(.av-dialog-host) { max-height: 92dvh; overflow: hidden auto; overscroll-behavior: contain; }\n*{box-sizing:border-box}\n[hidden]{display:none!important}\nsvg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.75}\n.logo{width:36px;height:36px;stroke:none;flex:none}\nheader,footer,nav,button,.row,.privacy,h3,article>div,label{display:flex;align-items:center;gap:10px}\nheader,footer{padding:20px 26px}\nheader{border-bottom:1px solid var(--line)}\nfooter{border-top:1px solid var(--line)}\nh2,h3{margin:0;font-size:19px;letter-spacing:-.4px}\nh2{white-space:nowrap}\nh3{font-size:15px;justify-content:space-between}\nh3 span,small,output,#status{color:var(--muted);font-size:12px;font-weight:400;letter-spacing:0}\nselect,button{font:inherit;font-weight:550;font-size:13px;cursor:pointer;border:0;color:inherit;border-radius:10px;padding:8px 12px;background:transparent;justify-content:center;white-space:nowrap}\nselect{margin-left:auto;max-width:40%;text-overflow:ellipsis;background:var(--wash);border-right:9px solid transparent}\nbutton:enabled:hover:where(:not(.av-face,.av-options button)){background:var(--tint);color:var(--accent)}\nbutton:active{transform:translateY(1px)}\nbutton:disabled{opacity:.48;cursor:default}\n:focus-visible{outline:3px solid var(--active);outline-offset:3px}\nheader button{padding:7px}\nmain{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:24px 26px}\nsection,aside{min-width:0}\nnav{background:var(--wash);padding:4px;border-radius:14px;gap:4px}\nnav button{flex:1;padding:7px}\nnav button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:0 1px 5px #162e6018}\ni{display:block;flex:none;width:var(--av-diameter);aspect-ratio:1;border-radius:var(--av-radius);box-shadow:inset 0 0 0 1px #15204712}\nnav i{width:23px}\n#board{position:relative;display:grid;place-items:center;padding:22px 0 13px;gap:14px;margin-top:14px;border-radius:18px;background:radial-gradient(ellipse at 46% 38%,var(--tint),var(--wash) 74%)}\n#board.over{outline:2px dashed var(--accent)}\n#crop{width:min(206px,72%);position:relative;aspect-ratio:1;border-radius:var(--av-radius);overflow:hidden;touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:grab;box-shadow:0 0 0 4px var(--paper),0 10px 24px #102d3424}\n#crop:active{cursor:grabbing}\nvideo{position:absolute;pointer-events:none;object-fit:fill;max-width:none}\n#hint{max-width:95%;text-align:center}\n.zoom{gap:5px;margin:8px 0}\n.zoom button{font-size:17px;padding:5px 9px}\n#center,#reset{font-size:12px;color:var(--accent);padding:5px}\ninput[type=range]{min-width:0;flex:1;accent-color:var(--accent);cursor:pointer;height:20px}\noutput{min-width:36px;font-variant-numeric:tabular-nums;text-align:right}\n#upload{width:100%;border:1px solid var(--line);min-height:42px}\n#budget{display:block;text-align:center;margin-top:7px}\n#trim{background:var(--wash);padding:12px;border-radius:12px}\nlabel{margin-bottom:9px;font-size:13px}\n#trim .row{justify-content:flex-end}\narticle{border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;display:grid;gap:14px}\n#appearance{padding-bottom:6px}\n#appearance output{min-width:42px}\narticle>div{align-items:flex-start;gap:8px;min-height:44px}\n.me{justify-content:flex-end}\n.me div{background:var(--wash);border-radius:14px 4px 14px 14px;padding:8px 13px}\n.ai div{padding-top:2px;line-height:1.85}\n#gallery{display:flex;gap:12px;margin:12px 0 18px}\n#gallery button{padding:3px;flex:1;flex-direction:column;gap:6px;color:var(--muted);font-size:12px}\n#gallery i{width:100%;border-radius:30%}\n#gallery [aria-pressed=true] i{outline:2px solid var(--active);outline-offset:2px}\n.privacy{gap:6px;line-height:1.5}\n.privacy svg{width:16px;height:16px;flex:none;color:var(--accent)}\n.footer-status{display:flex;align-items:center;gap:8px;min-width:0;margin-right:auto;flex-wrap:wrap}\n#status{overflow-wrap:anywhere}\n#status[data-dirty]:not([data-error=true]){color:var(--accent);font-weight:550}\n#status[data-dirty]::before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:currentColor;vertical-align:1px}\n#status[data-error=true]{color:light-dark(#a22833,#ffaba7)}\n.primary{background:var(--active);color:var(--paper);padding:10px 20px}\n.primary:enabled:hover{background:var(--accent);color:var(--paper);filter:brightness(1.12)}\n@container (max-width:539px){\n  main{grid-template-columns:1fr;gap:22px;padding:16px}\n  header,footer{padding:14px 16px;gap:6px}\n  h2{font-size:17px}\n  .logo{width:28px;height:28px}\n  #crop{width:min(176px,70%)}\n  article{padding:14px;gap:14px}\n  footer{flex-wrap:wrap}\n  .footer-status{flex-basis:100%}\n  #undo{margin-left:auto}\n  select{max-width:32%;padding:7px}\n}\nsection :is(button,input,summary){scroll-margin-bottom:110px}\nfooter{position:sticky;bottom:0;z-index:1;background:var(--paper);border-radius:0 0 22px 22px}\n/* Inside DSH settings the editor absorbs the scroll column's bottom padding\n   (editor.js) so the footer can sit flush with the panel at every scroll\n   position; keep its bottom edge square and let the panel clip the corners. */\n:host([data-av-footer-flush]) footer{border-radius:0}\n@media(max-height:790px){\n  header,footer{padding-block:12px}\n  main{padding-block:15px}\n  #crop{max-width:174px}\n  #board{padding-block:13px;gap:10px}\n  article{margin-block:10px 16px;padding:12px;gap:10px}\n  #gallery{margin-block:6px 12px;gap:14px}\n}\n@container (max-width:420px){\n  select{max-width:38%;padding-inline:4px;border-right-width:0;font-size:12px}\n  header{gap:4px}\n}\n@container (min-width:540px) and (max-width:690px){\n  main{padding:14px;gap:16px}\n  header,footer{padding:12px 16px}\n  #gallery{gap:6px}\n  #crop{width:154px}\n  #board{padding:12px 0;gap:10px}\n  #hint,#budget{font-size:11px}\n  article{padding:12px 10px;margin-block:10px;gap:10px;font-size:13px}\n  .zoom{gap:2px}\n  .zoom button{padding-inline:5px}\n}\nheader{flex-wrap:wrap}\n#team-view{padding:24px 26px}\n#packs,#members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}\n#packs button{position:relative;flex-direction:column;background:var(--wash);padding:13px 6px 7px;gap:6px;border:1px solid var(--line);border-radius:17px}\n#packs button:is([aria-pressed=true],:hover){border-color:var(--active);color:var(--accent);background:var(--tint)}\n#team-lead{accent-color:var(--blue);margin:0;cursor:pointer}\n#packs button[aria-pressed=true]::after{content:'\u2713';position:absolute;right:-3px;top:-6px;background:var(--active);color:var(--paper);width:16px;font-size:10px;border-radius:50%;box-shadow:0 0 0 2px var(--paper)}\n#packs span{display:flex;justify-content:center;width:100%}\n#packs i{width:min(17%,49px);border-radius:36%;box-shadow:0 2px 4px #1232,0 0 0 2px var(--paper)}\n#packs i+i{margin-left:-1%}\n#packs i:nth-child(even){transform:translateY(-4px) rotate(5deg)}\n#packs i:nth-child(odd){transform:rotate(-5deg)}\n#members button{justify-content:start;min-width:0;padding:10px;background:var(--wash)}\n#members button:hover{background:var(--tint)}\n#members span,#member-heading bdi{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}\n#members b{font:600 12px monospace;color:var(--accent)}\n#members small{margin-left:auto;color:var(--accent)}\n#member-heading{justify-content:center;white-space:nowrap;gap:5px;padding:10px;background:var(--tint);border-radius:12px;text-align:center}\n#empty{padding:20px;background:var(--wash);border-radius:14px;color:var(--muted)}\n@container(max-width:560px){\n  #team-view{padding:16px}\n  #members{grid-template-columns:1fr}\n}\n#sections{display:flex;padding:3px;gap:2px;background:var(--wash);border-radius:12px;margin-left:8px}\n#sections button{flex:1;padding:6px 12px;border-radius:9px}\n#sections [aria-pressed=true]{background:var(--paper);color:var(--active);box-shadow:0 1px 5px #162e601f}\n#workspace{max-width:clamp(110px,20cqw,180px)}\n#reset-scope{flex:none;padding:4px 8px;font-size:12px;color:var(--accent);background:var(--tint);border-radius:9px}\n#reset-scope:disabled{opacity:.42}\n#workspace[hidden] + #theme{margin-left:auto}\n#collection{margin:0;max-width:64%;background:transparent;padding:4px 2px;font-size:14px;color:var(--accent)}\noption{background:var(--paper);color:var(--ink)}\n#gallery button{min-width:0}\n#gallery{gap:8px}\n#try-five{padding:4px 7px;gap:3px;font-size:12px;color:var(--accent);background:var(--tint)}\n#try-five svg{width:14px;height:14px}\n#appearance{margin-top:7px}\n#discover{width:100%;justify-content:flex-start;text-align:left;white-space:normal;line-height:1.5;margin:14px 0 0;padding:10px 12px;background:var(--tint);color:var(--accent)}\n#discover small{display:block;font-size:11px;color:inherit}\n#discover svg{margin-left:auto;flex:none;width:16px}\n#lineup{display:flex}\n#lineup i{width:32px;border-radius:50%;box-shadow:0 0 0 2px var(--paper)}\n#lineup i+i{margin-left:-10px}\n#lineup i:nth-child(n+5){display:none}\n#team-view h2{white-space:normal}\n@container(max-width:740px){\n  #sections{order:5;flex-basis:100%;margin:4px 0 0}\n  #sections button{padding-inline:4px}\n  #workspace{max-width:35%}\n}\n@container(max-width:420px){\n  header{padding-inline:12px}\n  #workspace{max-width:28%;padding:6px 2px}\n  header h2{font-size:15px}\n  #gallery{gap:4px}\n  #packs button{font-size:12px}\n}\n#discard{background:var(--paper);color:var(--ink);border:none;padding:22px;border-radius:18px;box-shadow:0 15px 48px #122c3940;max-width:94vw}\n#discard::backdrop{background:#0c183870}\n#discard form{margin:18px 0 0;justify-content:flex-end;flex-wrap:wrap}\n#discard .primary{padding-inline:14px}\n\n#packs{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}\n#collab{border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:20px;font-size:13px}\n.scene-tabs,.scene-tabs>div,.request,.brief{display:flex;align-items:center;gap:9px}\n.scene-tabs{justify-content:space-between;flex-wrap:wrap}\n.scene-tabs>div{gap:2px;padding:3px;background:var(--wash);border-radius:12px}\n.scene-tabs button{font-size:12px;padding:5px 10px}\n.scene-tabs button[aria-pressed=true]{color:var(--accent);background:var(--paper);box-shadow:0 1px 4px #1232}\n.request{justify-content:flex-end;margin:12px 0 6px}\n.request span{background:var(--tint);padding:7px 12px;border-radius:14px 14px 4px 14px}\n#missions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}\n#missions>div{position:relative;display:grid;gap:3px;padding:14px 16px 10px;background:var(--wash);border-radius:14px}\n#missions .av-badge{margin-bottom:6px;gap:12px}\n#missions:not(.inbox) :is(.av-member,details),#missions.inbox :is(.av-badge,strong,small){display:none}\n#missions.inbox{grid-template-columns:1fr}\n#missions.inbox>div{background:none;--av-side:var(--av-agent);padding:0 0 0 calc(var(--av-side) + 12px);min-height:calc(var(--av-side) + 14px);gap:0}\n#missions strong small{margin-left:7px;color:var(--muted);font:600 11px monospace}\n#missions details{background:var(--wash);border:1px solid var(--line);border-radius:14px}\n#missions summary{display:flex;align-items:center;gap:8px;cursor:pointer;padding:10px 14px;color:var(--muted)}\n#missions summary svg{width:14px;height:14px;flex:none}\n#missions summary::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin-left:auto}\n#missions details[open] summary::after{transform:rotate(225deg)}\n#missions details div{padding:0 14px 11px}\n#missions .av-member{inset-inline-start:3px}\n@container(max-width:750px){\n  #packs{grid-template-columns:1fr 1fr}\n  #packs button:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;gap:14px;padding:12px 6px}\n  #packs button:last-child:nth-child(odd) span{width:45%;max-width:220px}\n}\n@container(max-width:620px){\n  #collab{padding:12px}\n  #missions{grid-template-columns:1fr}\n  #missions:not(.inbox)>div{grid-template-columns:1fr auto;align-items:center;padding:10px 12px;gap:0}\n  #missions .av-badge{grid-row:1/3;grid-column:2;margin:0}\n  .scene-tabs button{padding-inline:6px}\n}\n@container(max-width:380px){\n  #missions .av-badge{flex-direction:column;gap:8px}\n}\n#collab .brief i{position:relative}\n#collab .av-portrait{background:none;--av-side:var(--av-agent);width:var(--av-side);height:var(--av-side)}\n#collab .av-face{opacity:1}\n#collab .av-face:active{transform:none}\n#try-team{color:var(--accent);font-size:12px;margin-bottom:2px}\n#roster{border:1px solid var(--line);border-radius:16px;padding:0 14px}\n#roster summary{display:flex;align-items:center;gap:8px;padding:14px 0;cursor:pointer}\n#roster summary::-webkit-details-marker{display:none}\n#roster summary::after{content:'';height:7px;width:7px;transform:rotate(45deg);border:solid var(--muted);border-width:0 1.5px 1.5px 0;margin:0 5px 3px}\n#roster[open] summary::after{transform:rotate(225deg);margin-block:3px 0}\n#roster summary small{margin-left:auto}\n#member-count{color:var(--accent);background:var(--tint);padding:0 8px;border-radius:10px;font:600 12px/20px system-ui}\n#members{max-height:316px;overflow:auto;overscroll-behavior:contain;margin:0 0 14px;gap:6px}\n#members:empty{display:none}\n#members button:focus-visible{outline-offset:-3px}\n#members i{width:32px}\n#members button{gap:7px;padding:9px 8px}\n#members small{font-size:11px}\n#filter-row{margin-bottom:10px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;color:var(--muted)}\n#filter-row:focus-within{border-color:var(--blue)}\n#member-filter{width:100%;min-width:0;background:none;border:0;font:inherit;color:var(--ink);outline:0}\n#empty{margin-top:0}\n@container(max-width:360px){\n  #roster summary{flex-wrap:wrap}\n  #roster summary small{display:none}\n  #roster summary::after{margin-left:auto}\n  #members button{gap:5px}\n  #members i{width:25px}\n}\n.agent-size{margin:14px 0;gap:12px}.agent-size output{min-width:38px}\n\n#favorite{position:absolute;z-index:1;inset:10px 10px auto auto;padding:7px;background:var(--paper);box-shadow:0 1px 6px #10234e15;border-radius:50%;color:var(--muted)}\n#shelf-size{margin-left:auto;margin-right:10px}\n#favorite[aria-pressed=true]{color:light-dark(#b46b0a,#ffd070)}\n#favorite[aria-pressed=true] svg{fill:#ffcf64}\n#library{margin:8px 0 12px;background:var(--wash);border-radius:14px;padding:0 14px}\n#library summary{display:flex;align-items:center;padding:10px 0;cursor:pointer;font-size:13px;font-weight:600}\n#library summary::-webkit-details-marker{display:none}\n#library summary::after{content:'';width:6px;height:6px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}\n#library[open] summary::after{transform:rotate(225deg)}\n#library[open]{padding-bottom:12px}\n.shelf-tabs{display:flex;gap:4px}\n.shelf-tabs button{padding:5px 9px;font-size:12px}\n#library [aria-pressed=true],#library .row button{background:var(--paper);color:var(--accent)}\n#library .row button{flex:1;padding:7px}\n#clear-history{margin-left:auto;color:var(--muted)}\n#shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:12px 0}\n#shelf button{aspect-ratio:1;border-radius:30%;padding:0}\n#shelf button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}\n#library small{display:block;line-height:1.55}\n#shelf-empty{margin-bottom:14px}\n#library label{font-size:12px;gap:6px;margin:10px 0 5px}\n#library input{accent-color:var(--blue);margin:0}\n#library button{scroll-margin-bottom:112px}\n";
 
   // src/playground.css
   var playground_default = "#play-view {\n  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);\n  gap:24px;padding:24px 26px;align-items:start;\n}\n#scene{\n  scroll-margin-block:12px;\n  border-radius:18px;position:relative;border:1px solid var(--line);\n  background:linear-gradient(135deg,var(--tint),var(--wash) 72%);\n}\n.stage-bar,.stage-lines>div,.click-row,.switch{display:flex;align-items:center;gap:10px}\n.stage-bar{justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--line)}\n.stage-lines{display:grid;gap:26px;padding:32px 18px}\n.stage-lines .me div,.stage-lines .ai div{\n  background:var(--paper);border-radius:15px 15px 15px 4px;\n  line-height:1.5;padding:10px 14px;box-shadow:0 2px 7px #21315a09;\n}\n.stage-lines .me div{background:var(--active);color:var(--paper);border-radius:15px 15px 4px 15px}\n#scene button.av-face:disabled{opacity:1}\n#scene button.av-face:active{transform:none}\n#play-view fieldset{border:0;padding:0;min-width:0;margin:0}\n#play-view label{margin:0;cursor:pointer}\n#play-view input{accent-color:var(--blue);margin:0;cursor:pointer;flex:none}\n#play-view input:disabled{cursor:default}\n#play-view fieldset:disabled,#play-view label:has(>input:disabled){opacity:.55}\n#play-view fieldset:disabled label{opacity:1}\n#acts,#states{display:grid;gap:6px}\n#play-view #acts{grid-template-columns:repeat(6,minmax(max-content,1fr));margin:12px 0}\n#acts button,#states button{\n  background:var(--wash);font-size:12px;padding:10px 2px;gap:4px;\n  border:1px solid transparent;flex-direction:column;line-height:1.45;\n}\n#acts button{padding-block:8px;user-select:none}\n#acts .av-action-icon{color:var(--accent);height:22px;width:22px}\n#acts button:last-child svg{color:var(--muted)}\n#acts button:enabled:hover,#states button:enabled:hover,#states [aria-pressed=true]{\n  color:var(--accent);background:var(--tint);border-color:var(--blue)\n}\n#guide,.play-settings small{display:block;line-height:1.6}\n.simulation{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}\n#play-view #states{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}\n#states button{padding:8px 1px;flex-direction:row}\n#states button svg{color:var(--accent);width:15px;height:15px}\n.play-settings{display:grid;gap:12px}\n.play-settings section{border:1px solid var(--line);border-radius:16px;padding:16px 18px}\n.switch,.click-row{justify-content:space-between}\n.switch strong{font-size:15px}\n.switch input{\n  appearance:none;width:36px;height:21px;background:light-dark(#bcc6d9,#48516a);\n  border-radius:12px;padding:3px;border:0;\n}\n.switch input:checked{background:var(--blue)}\n.switch input::before{\n  content:'';display:block;width:15px;height:15px;border-radius:50%;background:white;box-shadow:0 1px 3px #11224933\n}\n.switch input:checked::before{transform:translateX(15px)}\n@media(prefers-reduced-motion:no-preference){\n  .switch input::before{transition:transform .17s ease}\n  .switch input{transition:background .17s ease}\n}\n@media(forced-colors:active){.switch input{appearance:auto}.switch input::before{display:none}}\n.click-row{font-size:13px;margin-top:14px;flex-wrap:wrap}\n#play-view #click-mode{display:flex;padding:3px;background:var(--wash);border-radius:10px;gap:2px}\n#click-mode label{position:relative;padding:5px 10px;border-radius:8px;color:var(--muted)}\n#click-mode input{position:absolute;inset:0;width:100%;height:100%;opacity:0}\n#click-mode label:has(:checked){background:var(--paper);color:var(--accent);font-weight:600;box-shadow:0 1px 5px #1324621a}\n#click-mode label:has(:focus-visible){outline:2px solid var(--accent)}\n#play-view .option,#play-view #sound-groups{margin-top:14px}\n#sound-groups{display:grid;gap:10px}\n#sound-groups label,.option{gap:7px}\n.option input,#sound-groups input{width:16px;height:16px}\n.play-settings small{margin-top:8px}\n@container(max-width:740px){\n  #play-view{grid-template-columns:minmax(0,1fr);padding:14px;gap:16px}\n  .stage-lines{padding:24px 12px;gap:18px}\n  .stage-lines .me div,.stage-lines .ai div{padding:8px 10px}\n  .play-settings section{padding:13px 14px}\n  .simulation{margin-top:12px;padding-top:12px}\n}\n@container(max-width:400px){\n  #states button{flex-direction:column;white-space:normal;overflow-wrap:anywhere}\n  #play-view{padding:12px}\n  .stage-bar{padding:12px}\n  .stage-lines>div{font-size:13px;gap:6px}\n}\n#scene .av-face.av-dragging{z-index:2;cursor:grabbing}\n#scene .av-ready .av-image{outline:1.5px solid var(--active);outline-offset:3px}\n@container(max-width:740px){#play-view #acts{grid-template-columns:repeat(3,minmax(0,1fr))}}\n/* The fixed hit target stays put while the portrait moves. Restore its\n   keyboard focus outline automatically when it lands. */\n#scene .av-face:is(.av-airborne,.av-dragging){outline:none}\n#scene .av-airborne{z-index:2}\n#scene #from-me .av-airborne{z-index:3}\n@media(prefers-reduced-motion:no-preference){\n  .stage-lines>div>div{transition:opacity .16s ease}\n  .stage-lines:has(.av-airborne,.av-dragging)>div>div,.stage-lines .me:has(.av-guest)>div{opacity:0}\n}\n";
 
+  // src/local.js
+  var DB = "avatar-studio-local-v2";
+  var STORE = "state";
+  var KEY = "state";
+  function open() {
+    return new Promise((resolve, reject) => {
+      let request;
+      try {
+        request = indexedDB.open(DB, 1);
+      } catch (error) {
+        reject(error);
+        return;
+      }
+      request.onupgradeneeded = () => {
+        if (!request.result.objectStoreNames.contains(STORE)) request.result.createObjectStore(STORE);
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+      request.onblocked = () => reject(Object.assign(new Error("Offline preview storage is blocked."), { name: "BlockedError" }));
+    });
+  }
+  function result(request) {
+    return new Promise((resolve, reject) => {
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+  async function load() {
+    const db = await open();
+    try {
+      const tx = db.transaction(STORE, "readonly");
+      const value = await result(tx.objectStore(STORE).get(KEY));
+      return coerceState(value ?? emptyState());
+    } finally {
+      db.close();
+    }
+  }
+  async function store(state) {
+    const db = await open();
+    try {
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE, "readwrite");
+        tx.objectStore(STORE).put(state, KEY);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error || new Error("Offline preview save aborted."));
+      });
+    } finally {
+      db.close();
+    }
+  }
+  async function readLocal(scope) {
+    return readScope(await load(), scope);
+  }
+  async function saveLocal(scope, revision, value, options = {}) {
+    const state = await load();
+    let next;
+    if (options.undo || value === null) next = undoScope(state, scope, revision);
+    else if (scope === GLOBAL_SCOPE) next = saveGlobal(state, revision, value, { keepBlobs: true });
+    else next = saveWorkspace(state, scope, revision, value, { keepBlobs: true });
+    await store(next);
+    return readScope(next, scope);
+  }
+
   // src/store.js
   var channel = "avatar-studio-v1";
-  var table = "pairs";
+  var API = "/avatar-studio/api";
+  var LEGACY_DB = "avatar-studio-v1";
+  var LEGACY_STORE = "pairs";
   var RevisionConflict = class extends Error {
+    constructor(message = "\u5176\u4ED6\u7A97\u53E3\u5DF2\u66F4\u65B0\u3002\u8BF7\u5237\u65B0\u540E\u518D\u7F16\u8F91\u3002") {
+      super(message);
+      this.name = "RevisionConflict";
+    }
   };
   function connect() {
     try {
@@ -3336,57 +4196,215 @@
       return null;
     }
   }
-  function open() {
-    return new Promise((resolve, reject) => {
-      const request = indexedDB.open(channel, 1);
-      request.onupgradeneeded = () => request.result.createObjectStore(table);
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error);
-    });
-  }
-  async function transaction(key, change) {
-    const db = await open();
-    try {
-      return await new Promise((resolve, reject) => {
-        const tx = db.transaction(table, change ? "readwrite" : "readonly");
-        const store = tx.objectStore(table);
-        const read2 = store.get(key);
-        let result;
-        read2.onsuccess = () => {
-          result = read2.result ?? { revision: 0, current: {} };
-          result.current = workspaceDefaults(result.current);
-          if (!change) return;
-          try {
-            result = change(result);
-            store.put(result, key);
-          } catch (error) {
-            reject(error);
-            tx.abort();
-          }
-        };
-        tx.oncomplete = () => resolve(result);
-        tx.onabort = () => reject(tx.error || Error("\u4FDD\u5B58\u4E2D\u65AD"));
-      });
-    } finally {
-      db.close();
-    }
-  }
-  var read = (key) => transaction(key);
-  async function save(key, revision, pair2) {
-    const result = await transaction(key, (old) => {
-      if (old.revision !== revision) throw new RevisionConflict("\u5176\u4ED6\u7A97\u53E3\u5DF2\u66F4\u65B0\u3002\u8BF7\u5237\u65B0\u540E\u518D\u7F16\u8F91\u3002");
-      if (!pair2 && !old.previous) throw Error("\u6CA1\u6709\u53EF\u64A4\u9500\u7684\u66F4\u6539\u3002");
-      return { revision: revision + 1, current: pair2 || workspaceDefaults(old.previous), previous: pair2 && old.current };
-    });
-    window.dispatchEvent(new CustomEvent(channel, { detail: key }));
+  function announce(scope) {
+    window.dispatchEvent(new CustomEvent(channel, { detail: scope }));
     const bus = connect();
     try {
-      bus?.postMessage(key);
+      bus?.postMessage(scope);
     } catch {
     } finally {
       bus?.close();
     }
-    return result;
+  }
+  var backend;
+  async function detect() {
+    if (backend) return backend;
+    let mode = "local";
+    if (globalThis.location && /^https?:$/.test(location.protocol)) {
+      try {
+        const response = await fetch(API + "/state?scope=" + encodeURIComponent(GLOBAL_SCOPE), {
+          headers: { accept: "application/json" },
+          credentials: "same-origin"
+        });
+        if (response.ok && (response.headers.get("content-type") || "").includes("application/json")) {
+          const data = await response.json();
+          if (data?.host === "avatar-studio") mode = "remote";
+        }
+      } catch {
+      }
+    }
+    backend = mode;
+    return mode;
+  }
+  async function json(path, options = {}) {
+    let response;
+    try {
+      response = await fetch(path, { credentials: "same-origin", ...options });
+    } catch {
+      throw Error("\u65E0\u6CD5\u8FDE\u63A5\u5BBF\u4E3B\u914D\u7F6E\u670D\u52A1\uFF0C\u8BF7\u786E\u8BA4 DSH \u6B63\u5728\u8FD0\u884C\u3002");
+    }
+    let data = null;
+    try {
+      data = await response.json();
+    } catch {
+    }
+    if (!response.ok) {
+      if (data?.error?.code === "conflict") throw new RevisionConflict();
+      if (data?.error?.code === "nothing-to-undo") throw Error("\u6CA1\u6709\u53EF\u64A4\u9500\u7684\u66F4\u6539\u3002");
+      throw Error(data?.error?.message || "\u5BBF\u4E3B\u914D\u7F6E\u670D\u52A1\u6682\u65F6\u4E0D\u53EF\u7528\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002");
+    }
+    return data;
+  }
+  function decorate(data) {
+    if (!data || typeof data !== "object") throw Error("\u5BBF\u4E3B\u914D\u7F6E\u54CD\u5E94\u65E0\u6548\u3002");
+    setExternalUrls(data.externals);
+    const global = workspaceDefaults(data.global || {});
+    let current;
+    if (data.isGlobal === true) current = global;
+    else if (data.overrides && typeof data.overrides === "object") current = workspaceDefaults(mergeEffective(global, data.overrides));
+    else current = workspaceDefaults(data.current || {});
+    return {
+      ...data,
+      current,
+      global,
+      missing: Array.isArray(data.missing) ? data.missing : [],
+      canUndo: !!data.canUndo
+    };
+  }
+  async function legacyRecords() {
+    if (typeof indexedDB === "undefined" || typeof indexedDB.databases !== "function") return [];
+    let listing;
+    try {
+      listing = await indexedDB.databases();
+    } catch {
+      return [];
+    }
+    if (!listing.some((entry) => entry.name === LEGACY_DB)) return [];
+    let db;
+    try {
+      db = await new Promise((resolve, reject) => {
+        const request = indexedDB.open(LEGACY_DB);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      if (!db.objectStoreNames.contains(LEGACY_STORE)) return [];
+      const tx = db.transaction(LEGACY_STORE, "readonly");
+      const store2 = tx.objectStore(LEGACY_STORE);
+      const keysRequest = store2.getAllKeys();
+      const valuesRequest = store2.getAll();
+      const [keys, values] = await Promise.all([
+        new Promise((resolve, reject) => {
+          keysRequest.onsuccess = () => resolve(keysRequest.result);
+          keysRequest.onerror = () => reject(keysRequest.error);
+        }),
+        new Promise((resolve, reject) => {
+          valuesRequest.onsuccess = () => resolve(valuesRequest.result);
+          valuesRequest.onerror = () => reject(valuesRequest.error);
+        })
+      ]);
+      return keys.map((key, index) => ({ id: String(key), ...values[index] || {} }));
+    } catch {
+      return [];
+    } finally {
+      db?.close();
+    }
+  }
+  async function uploadBlob(blob, kind) {
+    const response = await fetch(API + "/asset?kind=" + encodeURIComponent(kind), {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "content-type": blob.type || "image/webp", accept: "application/json" },
+      body: blob
+    });
+    let data = null;
+    try {
+      data = await response.json();
+    } catch {
+    }
+    if (!response.ok || typeof data?.asset !== "string") throw Error(data?.error?.message || "\u5934\u50CF\u6587\u4EF6\u4FDD\u5B58\u5931\u8D25\u3002");
+    return data.asset;
+  }
+  async function uploadItems(value, hint = "library", cache = /* @__PURE__ */ new Map(), top = false) {
+    if (value === null || typeof value !== "object") return value;
+    if (value instanceof Blob) return value;
+    if (Array.isArray(value)) return Promise.all(value.map((item) => uploadItems(item, hint, cache)));
+    const out = {};
+    for (const [key, child] of Object.entries(value)) {
+      if (key === "blob" && child instanceof Blob) continue;
+      if (child instanceof Blob) continue;
+      let nextHint = hint;
+      if (top) {
+        if (key === "user" || key === "assistant") nextHint = key;
+        else if (key.startsWith("member:")) nextHint = "member";
+        else if (key === "history" || key === "favorites") nextHint = "library";
+      }
+      out[key] = await uploadItems(child, nextHint, cache);
+    }
+    if (value.blob instanceof Blob) {
+      if (!cache.has(value.blob)) cache.set(value.blob, uploadBlob(value.blob, hint));
+      out.asset = await cache.get(value.blob);
+    }
+    return out;
+  }
+  var migration;
+  function ensureMigrated() {
+    if (migration) return migration;
+    migration = (async () => {
+      const probe = await json(API + "/state?scope=" + encodeURIComponent(GLOBAL_SCOPE));
+      if (probe.migrated === true || probe.migration?.legacyImported === true) return;
+      const legacy = await legacyRecords();
+      const records = [];
+      for (const record of legacy) {
+        if (!record.id || typeof record.current !== "object" || record.current === null) continue;
+        const current = await uploadItems(record.current, "library", /* @__PURE__ */ new Map(), true);
+        records.push({
+          id: record.id,
+          revision: Number.isInteger(record.revision) ? record.revision : 1,
+          current
+        });
+      }
+      await json(API + "/migrate", {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify({ records })
+      });
+      announce("*");
+    })().catch((error) => {
+      migration = null;
+      throw error;
+    });
+    return migration;
+  }
+  async function read(scope = GLOBAL_SCOPE) {
+    const mode = await detect();
+    if (mode === "remote") {
+      try {
+        await ensureMigrated();
+      } catch (error) {
+        console.warn("[Avatar Studio] legacy migration deferred", error);
+      }
+      return decorate(await json(API + "/state?scope=" + encodeURIComponent(scope)));
+    }
+    return decorate(await readLocal(scope));
+  }
+  async function save(scope, revision, value, options = {}) {
+    const mode = await detect();
+    if (mode === "remote") {
+      let request;
+      if (options.undo || value === null) request = { scope, revision, undo: true };
+      else if (scope === GLOBAL_SCOPE) {
+        request = { scope, revision, current: await uploadItems(value, "library", /* @__PURE__ */ new Map(), true) };
+      } else {
+        request = { scope, revision, overrides: await uploadItems(value, "library", /* @__PURE__ */ new Map(), true) };
+      }
+      const data2 = await json(API + "/save", {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify(request)
+      });
+      announce(scope);
+      return decorate(data2);
+    }
+    let data;
+    try {
+      data = await saveLocal(scope, revision, value, options);
+    } catch (error) {
+      if (error?.code === "conflict") throw new RevisionConflict();
+      if (error?.code === "nothing-to-undo") throw Error("\u6CA1\u6709\u53EF\u64A4\u9500\u7684\u66F4\u6539\u3002");
+      throw error;
+    }
+    announce(scope);
+    return decorate(data);
   }
   function watch(root, key, onPair) {
     applyAppearance(root);
@@ -3403,18 +4421,16 @@
         pair2 = {};
       }
       if (turn !== generation) return;
+      pair2 = workspaceDefaults(pair2);
       applyAppearance(root, pair2.appearance);
       const styles = rendered.styles(pair2);
       onPair(pair2, styles);
       applied = true;
-      for (const role of ["user", "assistant"]) {
-        const value = styles[role];
-        root.style.setProperty("--av-" + role, value);
-      }
+      for (const role of ["user", "assistant"]) root.style.setProperty("--av-" + role, styles[role]);
     }
     const bus = connect();
-    const update = (event) => {
-      if ((event.detail ?? event.data) === key) refresh();
+    const update = () => {
+      refresh();
     };
     window.addEventListener(channel, update);
     bus?.addEventListener("message", update);
@@ -3432,8 +4448,22 @@
 
   // src/editor.js
   var clamp = (n, max2 = 100) => Math.min(max2, Math.max(0, n));
-  function mount(host, spaces, close, role = "user", getSpaces = () => spaces, session2) {
+  function mount(host, spaces, close, role = "user", getSpaces = () => spaces, session2, preferGlobal = false) {
     const root = host.shadowRoot || host.attachShadow({ mode: "open" });
+    let restoreScrollPadding;
+    for (let el = host.parentElement; el && el !== document.documentElement; el = el.parentElement) {
+      const computed = getComputedStyle(el);
+      if (!/(auto|scroll|overlay)/.test(computed.overflowY)) continue;
+      if ((parseFloat(computed.paddingBottom) || 0) > 0) {
+        const previous = el.style.paddingBottom;
+        el.style.paddingBottom = "0px";
+        host.setAttribute("data-av-footer-flush", "");
+        restoreScrollPadding = () => {
+          if (el.style.paddingBottom === "0px") el.style.paddingBottom = previous;
+        };
+      }
+      break;
+    }
     root.innerHTML = "<style>" + editor_default2 + motion_default + playground_default + "</style>" + editor_default;
     root.querySelector(".logo").src = icon_default;
     translateTemplate(root);
@@ -3442,15 +4472,17 @@
     const crop = $("crop");
     const video = root.querySelector("video");
     const picker = $("workspace");
-    picker.hidden = spaces.length < 2;
+    picker.hidden = false;
     const roles = all("nav button");
     const images = artwork();
     let record, draft, clip, drag;
+    let layoutExplicit = /* @__PURE__ */ new Set();
     let busy = false;
     let dirty = false;
     let stale = false;
     let job = new AbortController();
-    const space = () => getSpaces().find((w) => String(w.workspaceId) === picker.value);
+    const isGlobal = () => picker.value === GLOBAL_SCOPE;
+    const space = () => getSpaces().find((w) => String(w.workspaceId) === picker.value) || { workspaceId: picker.value, members: [], senders: [] };
     const memberId = () => role.slice(memberKey("").length);
     const current = () => clip || avatar(draft, role) || automatic(draft.team, memberId());
     const team = teamView($, (key) => {
@@ -3474,9 +4506,11 @@
       run,
       note: (...args) => note(...args),
       replace(pair2) {
-        const known = /* @__PURE__ */ new Set([...directory(space(), draft).ids, ...space()?.senders || []]);
-        for (const key of Object.keys(pair2).filter(isMember)) {
-          if (!known.has(key.slice(memberKey("").length))) delete pair2[key];
+        if (!isGlobal()) {
+          const known = /* @__PURE__ */ new Set([...directory(space(), draft).ids, ...space()?.senders || []]);
+          for (const key of Object.keys(pair2).filter(isMember)) {
+            if (!known.has(key.slice(memberKey("").length))) delete pair2[key];
+          }
         }
         draft = workspaceDefaults(pair2);
         importing = true;
@@ -3486,8 +4520,33 @@
       }
     });
     const galleryView = gallery($, change);
+    const layoutControls = {
+      stickyAvatar: $("layout-sticky"),
+      alignActionBar: $("layout-align"),
+      symmetricGutter: $("layout-symmetric"),
+      workingAvatar: $("layout-working")
+    };
+    for (const [key, input] of Object.entries(layoutControls)) {
+      input.onchange = () => {
+        if (!draft) return;
+        draft.layout = { ...normalizeLayout(draft.layout), [key]: input.checked };
+        if (!isGlobal()) layoutExplicit.add(key);
+        modified();
+      };
+    }
+    const messageDisplay = $("message-display");
+    messageDisplay.onchange = () => {
+      if (!draft) return;
+      draft.layout = { ...normalizeLayout(draft.layout), alignActionBar: messageDisplay.checked, symmetricGutter: messageDisplay.checked };
+      if (!isGlobal()) {
+        layoutExplicit.add("alignActionBar");
+        layoutExplicit.add("symmetricGutter");
+      }
+      modified();
+    };
     const sections = all("#sections button");
     function navigate(id) {
+      if (![...sections].some((tab) => tab.id === id)) id = "pages";
       team.stop();
       preview.stop();
       if (id !== "personal" && isMember(role)) role = "user";
@@ -3497,7 +4556,10 @@
         $(tab.getAttribute("aria-controls")).hidden = !selected;
       }
       render2();
-      if (host.closest("dialog")) host.closest("dialog").scrollTop = 0;
+      if (host.closest("dialog")) {
+        host.closest("dialog").scrollTop = 0;
+        host.scrollTop = 0;
+      }
     }
     for (const tab of sections) tab.onclick = () => {
       if (tab.id === "personal" && isMember(role)) role = "user";
@@ -3526,13 +4588,17 @@
       note("\u9884\u89C8\u4E2D \xB7 \u5C1A\u672A\u4FDD\u5B58");
       controls();
     });
+    picker.add(new Option(t("\u5168\u5C40"), GLOBAL_SCOPE));
     for (const space2 of spaces) {
       const option = new Option(space2.title || space2.path, space2.workspaceId);
       option.title = space2.path || space2.title;
       picker.add(option);
     }
-    if (session2?.pending && spaces.length) {
-      const index = spaces.findIndex((w) => String(w.workspaceId) === session2.pending.key);
+    const initialScope = preferGlobal ? GLOBAL_SCOPE : spaces.length ? String(spaces[0].workspaceId) : GLOBAL_SCOPE;
+    const initialIndex = Array.from(picker.options).findIndex((option) => option.value === initialScope);
+    picker.selectedIndex = initialIndex >= 0 ? initialIndex : 0;
+    if (session2?.pending) {
+      const index = Array.from(picker.options).findIndex((option) => option.value === session2.pending.key);
       if (index >= 0) picker.selectedIndex = index;
       else session2.pending = null;
     }
@@ -3578,6 +4644,7 @@
     }
     function controls() {
       const locked = busy || !draft;
+      const overridden = !isGlobal() && record?.overrides && Object.keys(record.overrides).length > 0;
       for (const tab of [...sections, $("discover"), $("try-five"), $("collection")]) tab.disabled = locked || !!clip;
       $("team-view").inert = locked;
       $("play-view").inert = locked;
@@ -3585,15 +4652,17 @@
       $("favorite").disabled = locked || !!clip;
       $("import-pack").disabled = dirty || stale;
       picker.disabled = locked || dirty || !!clip || picker.hidden;
+      $("reset-scope").hidden = isGlobal();
+      $("reset-scope").disabled = locked || !!clip || !dirty && !overridden;
       for (const button of all("nav button,#gallery button,#reset")) button.disabled = locked || !!clip;
       for (const button of all(".zoom button,input:not(#play-view input),#upload,#convert")) button.disabled = locked;
       $("upload").hidden = !!clip;
       $("trim").hidden = !clip;
       if (!clip) $("convert").textContent = t("\u751F\u6210\u5FAA\u73AF");
-      const retry = !draft && spaces.length > 0;
+      const retry = !draft;
       $("status").toggleAttribute("data-dirty", dirty);
       $("save").disabled = locked || !dirty || !!clip || stale;
-      $("undo").disabled = busy || !!clip || !(retry || stale || dirty || record?.previous);
+      $("undo").disabled = busy || !!clip || !(retry || stale || dirty || record?.canUndo);
       $("undo").title = t(retry ? "\u91CD\u8BD5\u8BFB\u53D6" : stale ? dirty ? "\u653E\u5F03\u5E76\u5237\u65B0" : "\u5237\u65B0\u8BBE\u7F6E" : dirty ? "\u653E\u5F03\u4FEE\u6539" : "\u64A4\u9500\u4FDD\u5B58");
       $("undo").textContent = retry || stale ? $("undo").title : t("\u64A4\u9500");
     }
@@ -3618,7 +4687,7 @@
       const styles = images.styles(draft);
       const member = isMember(role);
       const listing = !$("team-view").hidden;
-      $("discover").hidden = member || record.revision > 0;
+      $("discover").hidden = member || !isGlobal() && record.revision > 0;
       $("member-heading").hidden = !member;
       root.querySelector("nav").hidden = member;
       $("appearance").hidden = member;
@@ -3632,6 +4701,8 @@
         styles.assistant = styles[role] || background(current());
       }
       if (listing) team.update(space(), draft, styles);
+      for (const [key, input] of Object.entries(layoutControls)) input.checked = draft.layout?.[key] === true;
+      messageDisplay.checked = draft.layout?.alignActionBar === true || draft.layout?.symmetricGutter === true;
       preview.update(draft, styles);
       for (const icon2 of all("[data-face]")) icon2.style.background = styles[icon2.dataset.face];
       for (const button of roles) button.setAttribute("aria-pressed", button.dataset.role === role);
@@ -3676,10 +4747,16 @@
       importing = false;
       stale = false;
       record = value;
-      draft = { ...record.current, appearance: { ...record.current.appearance } };
+      draft = {
+        ...record.current,
+        appearance: { ...record.current.appearance || {} },
+        layout: normalizeLayout(record.current.layout)
+      };
       for (const [name2, preset] of Object.entries(defaults)) draft[name2] = record.current[name2] || initial(preset);
+      layoutExplicit = new Set(isGlobal() ? [] : Object.keys(record.overrides?.layout || {}));
       dirty = false;
-      note(message);
+      const missing = record.missing?.length > 0;
+      note(missing ? "\u90E8\u5206\u5934\u50CF\u56FE\u7247\u7F3A\u5931\uFF0C\u8BF7\u91CD\u65B0\u4E0A\u4F20\u3002" : message, missing);
       render2();
     }
     async function run(task) {
@@ -3693,7 +4770,7 @@
         if (!signal.aborted) {
           if (video.hasAttribute("src")) stopVideo();
           if (error instanceof RevisionConflict) stale = true;
-          const message = !draft ? "\u65E0\u6CD5\u8BFB\u53D6\u5934\u50CF\uFF0C\u8BF7\u68C0\u67E5\u6D4F\u89C8\u5668\u5B58\u50A8\u6743\u9650\u540E\u91CD\u8BD5\u3002" : error.name === "QuotaExceededError" ? "\u5B58\u50A8\u7A7A\u95F4\u4E0D\u8DB3\u3002\u8349\u7A3F\u5DF2\u4FDD\u7559\uFF0C\u91CA\u653E\u7A7A\u95F4\u540E\u53EF\u91CD\u8BD5\u3002" : error instanceof DOMException ? "\u6D4F\u89C8\u5668\u5B58\u50A8\u4E0D\u53EF\u7528\uFF0C\u4FEE\u6539\u672A\u4FDD\u5B58\u3002" : error.message;
+          const message = !draft ? error.message || "\u65E0\u6CD5\u8BFB\u53D6\u5934\u50CF\uFF0C\u8BF7\u68C0\u67E5\u6D4F\u89C8\u5668\u5B58\u50A8\u6743\u9650\u540E\u91CD\u8BD5\u3002" : error.name === "QuotaExceededError" ? "\u5B58\u50A8\u7A7A\u95F4\u4E0D\u8DB3\u3002\u8349\u7A3F\u5DF2\u4FDD\u7559\uFF0C\u91CA\u653E\u7A7A\u95F4\u540E\u53EF\u91CD\u8BD5\u3002" : error instanceof DOMException ? "\u6D4F\u89C8\u5668\u5B58\u50A8\u4E0D\u53EF\u7528\uFF0C\u4FEE\u6539\u672A\u4FDD\u5B58\u3002" : error.message;
           note(message, true);
         }
       } finally {
@@ -3701,24 +4778,25 @@
         controls();
       }
     }
-    function load() {
+    function load2() {
       return run(async (signal) => {
         const pending = session2?.pending;
         if (pending?.saving) await pending.saving.catch(() => {
         });
         if (signal.aborted) return;
-        const result = await read(picker.value);
+        const result2 = await read(picker.value);
         if (signal.aborted) return;
         if (!pending || session2.pending !== pending || pending.key !== picker.value) {
-          return restore(result, "\u5F53\u524D\u5DE5\u4F5C\u533A");
+          return restore(result2, isGlobal() ? "\u5168\u5C40\u9ED8\u8BA4" : "\u5F53\u524D\u5DE5\u4F5C\u533A");
         }
         session2.pending = null;
-        record = { ...result, revision: pending.revision };
+        record = { ...result2, revision: pending.revision };
         draft = pending.draft;
         role = pending.role;
         dirty = true;
         importing = pending.importing;
-        stale = pending.revision !== result.revision;
+        layoutExplicit = new Set(pending.layoutExplicit || []);
+        stale = pending.revision !== result2.revision;
         navigate(pending.tab);
         note(stale ? "\u5176\u4ED6\u7A97\u53E3\u5DF2\u66F4\u65B0\u3002\u8BF7\u5237\u65B0\u540E\u518D\u7F16\u8F91\u3002" : "\u5DF2\u6062\u590D\u8349\u7A3F \xB7 \u5C1A\u672A\u4FDD\u5B58", stale);
       });
@@ -3733,19 +4811,25 @@
       $("scene").style.removeProperty("--av-assistant");
       $("scene").style.removeProperty("--av-user");
       draft = record = null;
+      layoutExplicit = /* @__PURE__ */ new Set();
       shelf.release();
       images.release();
       for (const el of all("[data-face],#crop")) el.style.background = "";
-      load();
+      load2();
     };
     let saving;
-    function commit(pair2) {
+    function commit(value) {
       run(async (signal) => {
-        saving = save(picker.value, record.revision, pair2);
+        const scope = picker.value;
+        let payload = value;
+        if (value === null) payload = null;
+        else if (scope === GLOBAL_SCOPE) payload = value;
+        else if (value !== void 0) payload = buildOverrides(record.global, value, layoutExplicit);
+        saving = save(scope, record.revision, payload);
         try {
-          const result = await saving;
+          const result2 = await saving;
           if (session2?.pending?.saving === saving) session2.pending = null;
-          if (!signal.aborted) restore(result, pair2 ? "\u5DF2\u4FDD\u5B58\u5230\u5F53\u524D\u5DE5\u4F5C\u533A" : "\u5DF2\u64A4\u9500\u4E0A\u6B21\u4FDD\u5B58");
+          if (!signal.aborted) restore(result2, value ? scope === GLOBAL_SCOPE ? "\u5DF2\u4FDD\u5B58\u5230\u5168\u5C40\u9ED8\u8BA4" : "\u5DF2\u4FDD\u5B58\u5230\u5F53\u524D\u5DE5\u4F5C\u533A" : "\u5DF2\u64A4\u9500\u4E0A\u6B21\u4FDD\u5B58");
         } finally {
           saving = null;
         }
@@ -3753,14 +4837,29 @@
     }
     $("save").onclick = () => commit(importing ? draft : remember(record.current, draft));
     $("undo").onclick = () => {
-      if (stale || !draft) return load();
+      if (stale || !draft) return load2();
       if (dirty) restore(record, "\u5DF2\u653E\u5F03\u4FEE\u6539");
-      else commit();
+      else commit(null);
     };
     $("reset").onclick = () => {
       if (!isMember(role)) return change(initial(defaults[role]));
       delete draft[role];
       modified();
+    };
+    $("reset-scope").onclick = () => {
+      if (!draft || busy || isGlobal()) return;
+      const base = record.global;
+      draft = {
+        ...base,
+        appearance: { ...base.appearance || {} },
+        layout: normalizeLayout(base.layout)
+      };
+      for (const [name2, preset] of Object.entries(defaults)) draft[name2] = base[name2] || initial(preset);
+      layoutExplicit = /* @__PURE__ */ new Set();
+      importing = true;
+      role = "user";
+      modified();
+      note("\u5DF2\u6062\u590D\u5168\u5C40\u9ED8\u8BA4 \xB7 \u5C1A\u672A\u4FDD\u5B58");
     };
     for (const button of roles) button.onclick = () => {
       role = button.dataset.role;
@@ -3896,11 +4995,7 @@
       board.classList.remove("over");
       upload(e.dataTransfer.files[0]);
     };
-    if (spaces.length) load();
-    else {
-      controls();
-      note("\u8BF7\u5148\u6253\u5F00\u4E00\u4E2A\u5DE5\u4F5C\u533A\u3002");
-    }
+    load2();
     return () => {
       if (session2 && !session2.closed && dirty && draft) {
         session2.pending = {
@@ -3910,6 +5005,7 @@
           draft,
           saving,
           importing,
+          layoutExplicit: [...layoutExplicit],
           tab: root.querySelector("#sections [aria-pressed=true]").id
         };
       }
@@ -3919,6 +5015,7 @@
       team.dispose();
       preview.dispose();
       root.replaceChildren();
+      restoreScrollPadding?.();
     };
   }
 
@@ -3931,7 +5028,7 @@
       const key = JSON.stringify(spaces.map((w) => [w.workspaceId, w.title, w.path]));
       const latest2 = React.useRef(spaces);
       latest2.current = spaces;
-      React.useLayoutEffect(() => mount(ref.current, spaces, close, "user", () => latest2.current, session2), [key]);
+      React.useLayoutEffect(() => mount(ref.current, spaces, close, "user", () => latest2.current, session2, true), [key]);
       return h("div", { ref, style: { width: "100%", maxWidth: 840, margin: "auto" } });
     }
     function Settings({ useWorkspaces, useSessions }) {
@@ -3947,6 +5044,7 @@
       dialog.className = "av-dialog";
       dialog.setAttribute("aria-label", t("\u5934\u50CF\u5DE5\u574A"));
       const container = document.createElement("div");
+      container.className = "av-dialog-host";
       dialog.append(container);
       const dispose = mount(container, [space], () => dialog.close(), role);
       dismiss = () => {
@@ -3977,7 +5075,7 @@
   }
 
   // src/avatar.css
-  var avatar_default = '[data-av-role] {\n  position: relative;\n  --av-side: var(--av-diameter);\n  padding-inline-start: calc(var(--av-side) + 8px);\n  min-block-size: var(--av-side);\n}\n[data-av-role="user"] {\n  padding-inline: 0 calc(var(--av-side) + 8px);\n}\n[data-av-role] > button.av-face,\n[data-av-role="agent"]:not(:has(> .av-member))::before {\n  position: absolute;\n  inset-block-start: 1px;\n  inset-inline-start: 0;\n}\n[data-av-role="user"] > button.av-face { inset-inline: auto 0 }\n[data-av-child] [data-av-role="assistant"],[data-av-child] [data-av-role="continuation"] { --av-side:var(--av-agent) }\n[data-av-role="agent"] { --av-side: var(--av-agent); min-block-size: calc(var(--av-side) + 14px) }\n[data-av-role="agent"]:not(:has(> .av-member))::before {\n  content: "";\n  width: var(--av-side);\n  height: var(--av-side);\n  pointer-events: none;\n  background-image: linear-gradient(140deg, #7891ff 50%, #4d6bfe 50%);\n  border-radius: 50% 50% 50% 15%;\n}\n[data-av-role] > button.av-member { cursor:pointer }\nbutton.av-launch {\n  display: inline-flex;\n  align-items: center;\n  padding: 0 5px;\n  min-width: 30px;\n  height: 30px;\n  border: none;\n  border-radius: 9px;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n}\nbutton.av-launch:hover { background: color-mix(in srgb, currentColor 7%, transparent) }\ndialog.av-dialog {\n  width: min(820px, 96vw);\n  max-height: 92dvh;\n  margin: auto;\n  padding: 0;\n  border: none;\n  border-radius: 22px;\n  background: transparent;\n  box-shadow: 0 20px 80px #13262a30;\n  overscroll-behavior: contain;\n}\ndialog.av-dialog:not([open]) { display: none }\ndialog.av-dialog::backdrop { background: #0d1c2d66 }\n[data-av-role="continuation"] { min-block-size: 0 }\n\n/* The dock owns live status. Leave both other portraits interactive. */\n.av-launch[data-av-compact] .av-caption,\n.av-launch[data-av-compact] .av-ring::after {display:none}\n.av-dock {align-self:center;width:min(calc(100% - 28px),var(--dsh-chat-content-width,880px));container-type:inline-size}\n.av-live {\n  display:flex; align-items:center; flex:none; box-sizing:border-box;\n  width:fit-content; max-width:100%;\n  margin:8px auto 4px; padding:0 12px; border:1px solid light-dark(#dbe3fe,#39415e);\n  --av-rim:light-dark(#f8faff,#1e2230);background:var(--av-rim); color:light-dark(#202d52,#edf1ff);\n  border-radius:20px; box-shadow:0 3px 14px #0b1c4d0d;\n}\n.av-toggle {\n  flex:none;align-self:flex-start;display:grid;place-items:center;width:24px;height:24px;\n  margin:6px 0 0 6px;padding:0;cursor:pointer;border:0;border-radius:8px;\n  color:light-dark(#53669a,#a9bae6);background:transparent;\n}\n.av-toggle:is(:hover,:focus-visible){background:light-dark(#e4ebff,#343f67)}\n.av-toggle:focus-visible{outline:2px solid #6482ff}\n.av-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}\n.av-collapsed .av-toggle {align-self:center;margin-top:0}\n.av-collapsed .av-toggle svg {transform:rotate(180deg)}\n.av-live.av-collapsed {padding:0 6px;border-radius:15px}\n.av-live.av-collapsed > .av-badge {--av-side:24px;padding:7px 4px;font-size:12px}\n.av-collapsed .av-more {margin-left:6px;min-width:30px;height:24px;font-size:12px}\n.av-live > .av-badge {flex:none; padding:12px 6px; --av-side:clamp(34px,var(--av-diameter),42px); font-size:14px}\n.av-live .av-portrait {width:var(--av-side);height:var(--av-side);background:none}\n.av-live > .av-badge bdi,.av-team:empty {display:none}\n.av-team {\n  display:flex;gap:16px;padding:12px 0; margin-inline-start:16px;\n  --av-side:var(--av-agent);\n}\n:is(.av-team,.av-roster) .av-badge {display:grid; grid-template-columns:auto auto; gap:2px 10px; flex:none}\n:is(.av-team,.av-roster) .av-portrait {grid-row:1/3}\n:is(.av-team,.av-roster) bdi {display:flex;max-width:8em;min-width:0;white-space:pre}\n:is(.av-team,.av-roster) bdi span {overflow:hidden;text-overflow:ellipsis}\n:is(.av-team,.av-roster) .av-caption {font-size:11px;padding:0;background:none}\n:is(.av-team,.av-roster) .av-caption svg {width:13px;height:13px}\n.av-badge[data-phase=working] {--tone:light-dark(#3657d8,#a6baff)}\n@media(prefers-reduced-motion:no-preference){\n  .av-live > .av-badge[data-phase=working] .av-ring::after,\n  .av-launch[data-phase=working] .av-ring::after {animation:av-focus 2s ease-in-out infinite}\n}\n.av-team .av-badge[hidden],.av-more[hidden],.av-team:not(:has(> :not([hidden]))) {display:none}\n.av-compact .av-badge {display:flex;position:relative}\n.av-compact bdi,.av-compact .av-caption span,.av-compact [data-phase=working] .av-caption {display:none}\n.av-compact .av-caption {position:absolute;right:-6px;bottom:-5px;background:light-dark(white,#1e2230);padding:2px}\n.av-more {position:relative;overflow:visible;transform-origin:center bottom;padding:0;min-width:36px;height:32px;margin-left:12px;border:0;border-radius:12px;background:light-dark(#e4ebff,#343f67);color:light-dark(#2a49cc,#cfdbff);font:600 13px system-ui;cursor:pointer}\n.av-roster {\n  --av-side:var(--av-agent);position:fixed;inset:auto;margin:0;box-sizing:border-box;\n  width:min(320px,calc(100vw - 16px));overflow:auto;overscroll-behavior:contain;\n  --av-rim:light-dark(#fff,#202434);background:var(--av-rim);color:inherit;border:1px solid light-dark(#dee5fb,#3b4261);\n  border-radius:18px;box-shadow:0 8px 32px #0a163833;padding:10px 18px;\n}\n.av-roster > .av-badge {padding:10px 0;grid-template-columns:auto minmax(0,1fr) auto;display:grid}\n.av-roster .av-portrait {grid-row:auto}\n.av-roster bdi {max-width:none}\n@container (max-width:270px){.av-live > .av-badge .av-caption span {display:none}}\n@media(prefers-reduced-motion:no-preference){\n  .av-team > .av-badge {animation:av-arrive .26s ease-out}\n  @keyframes av-arrive {from{transform:translateY(4px);opacity:0}}\n}\n.av-live .av-cue.av-flight {\n  position:fixed;inset:0 auto auto 0;width:24px;height:20px;margin:0;padding:0;border:0;\n  background:transparent;overflow:visible;transform-origin:center;offset-rotate:auto 40deg;\n}\n.av-live .av-flight svg {stroke:#294eb1;filter:drop-shadow(0 1px 1px #fff)}\n.av-seal {position:absolute;inset:-29%;pointer-events:none;z-index:2}\n.av-seal svg {display:block;width:100%;height:100%;overflow:visible}\n.av-seal svg > * {transform-box:fill-box;transform-origin:center}\n@media(prefers-reduced-motion:no-preference){\n  .av-live.av-fold {animation:av-fold .28s cubic-bezier(.55,0,.83,.38) forwards}\n  @keyframes av-fold {from{clip-path:inset(0 round 20px)}to{opacity:0;transform:translateY(5px) scale(.92);clip-path:inset(0 50% round 20px)}}\n}\n\n[data-av-role=user] > .av-working {\n  display:flex; width:fit-content; gap:14px; margin-block:14px 5px;\n  --av-side:var(--av-diameter);\n}\n[data-av-child] [data-av-role=user] > .av-working {--av-side:var(--av-agent)}\n\n/* Upper left leaves the lower status and message code unobstructed. */\n.av-face[data-sign] .av-image::before{\n  content:"";position:absolute;z-index:1;left:0;top:0;transform:translate(-48%,-48%);\n  width:clamp(10px,37%,15px);aspect-ratio:1;pointer-events:none;border-radius:50%;\n  box-shadow:0 0 0 1.5px var(--av-rim,light-dark(#fff,#18191e));\n  background:var(--av-emblem) center/76% no-repeat,linear-gradient(145deg,var(--av-glint),var(--av-enamel))\n}\n[data-av-role="agent"].av-related{border-radius:10px;background:light-dark(#5273ff0e,#96b5ff12)}\n/* The status ring owns the outer contour. Keep the hover cue inside it. */\n.av-live .av-face:is(:hover,.av-related) .av-image{\n  box-shadow:inset 0 0 0 1px light-dark(#3657d899,#eff5ffc2);\n}\n\n/* DSH rows can clip, scroll and form independent stacking contexts. */\n.av-face :is(.av-image,.av-five)[popover] {\n  position:fixed;inset:auto;margin:0;border:0;padding:0;overflow:visible;\n  pointer-events:none;max-width:none;max-height:none;\n}\n.av-face .av-five[popover]{background:transparent}\n.av-face :is(.av-image,.av-five)[popover]::backdrop {background:transparent;pointer-events:none}\n[data-av-role] .av-face:is(.av-dragging,.av-airborne){outline:none}\n[data-av-role] .av-ready .av-image{outline:1.5px solid #6e8bff;outline-offset:3px}\n';
+  var avatar_default = '[data-av-role] {\n  position: relative;\n  --av-side: var(--av-diameter);\n  padding-inline-start: calc(var(--av-side) + 8px);\n  min-block-size: var(--av-side);\n}\n[data-av-role="user"] {\n  padding-inline: 0 calc(var(--av-side) + 8px);\n}\n[data-av-role] > button.av-face,\n[data-av-role="agent"]:not(:has(> .av-member))::before {\n  position: absolute;\n  inset-block-start: 1px;\n  inset-inline-start: 0;\n}\n[data-av-role="user"] > button.av-face { inset-inline: auto 0 }\n[data-av-child] [data-av-role="assistant"],[data-av-child] [data-av-role="continuation"] { --av-side:var(--av-agent) }\n[data-av-role="agent"] { --av-side: var(--av-agent); min-block-size: calc(var(--av-side) + 14px) }\n[data-av-role="agent"]:not(:has(> .av-member))::before {\n  content: "";\n  width: var(--av-side);\n  height: var(--av-side);\n  pointer-events: none;\n  background-image: linear-gradient(140deg, #7891ff 50%, #4d6bfe 50%);\n  border-radius: 50% 50% 50% 15%;\n}\n[data-av-role] > button.av-member { cursor:pointer }\nbutton.av-launch {\n  display: inline-flex;\n  align-items: center;\n  padding: 0 5px;\n  min-width: 30px;\n  height: 30px;\n  border: none;\n  border-radius: 9px;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n}\nbutton.av-launch:hover { background: color-mix(in srgb, currentColor 7%, transparent) }\ndialog.av-dialog {\n  width: min(820px, 96vw);\n  max-height: 92dvh;\n  margin: auto;\n  padding: 0;\n  border: none;\n  border-radius: 22px;\n  background: transparent;\n  box-shadow: 0 20px 80px #13262a30;\n  overscroll-behavior: contain;\n  /* Clip children (including the inner scroller\'s scrollbar) to the rounded\n     dialog. The host below owns scrolling; letting the dialog scroll directly\n     exposes square scrollbar/corner areas over this rounded frame. */\n  overflow: hidden;\n}\ndialog.av-dialog:not([open]) { display: none }\ndialog.av-dialog::backdrop { background: #0d1c2d66 }\n[data-av-role="continuation"] { min-block-size: 0 }\n\n/* The dock owns live status. Leave both other portraits interactive. */\n.av-launch[data-av-compact] .av-caption,\n.av-launch[data-av-compact] .av-ring::after {display:none}\n.av-dock {align-self:center;width:min(calc(100% - 28px),var(--dsh-chat-content-width,880px));container-type:inline-size}\n.av-live {\n  display:flex; align-items:center; flex:none; box-sizing:border-box;\n  width:fit-content; max-width:100%;\n  margin:8px auto 4px; padding:0 12px; border:1px solid light-dark(#dbe3fe,#39415e);\n  --av-rim:light-dark(#f8faff,#1e2230);background:var(--av-rim); color:light-dark(#202d52,#edf1ff);\n  border-radius:20px; box-shadow:0 3px 14px #0b1c4d0d;\n}\n.av-toggle {\n  flex:none;align-self:flex-start;display:grid;place-items:center;width:24px;height:24px;\n  margin:6px 0 0 6px;padding:0;cursor:pointer;border:0;border-radius:8px;\n  color:light-dark(#53669a,#a9bae6);background:transparent;\n}\n.av-toggle:is(:hover,:focus-visible){background:light-dark(#e4ebff,#343f67)}\n.av-toggle:focus-visible{outline:2px solid #6482ff}\n.av-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}\n.av-collapsed .av-toggle {align-self:center;margin-top:0}\n.av-collapsed .av-toggle svg {transform:rotate(180deg)}\n.av-live.av-collapsed {padding:0 6px;border-radius:15px}\n.av-live.av-collapsed > .av-badge {--av-side:24px;padding:7px 4px;font-size:12px}\n.av-collapsed .av-more {margin-left:6px;min-width:30px;height:24px;font-size:12px}\n.av-live > .av-badge {flex:none; padding:12px 6px; --av-side:clamp(34px,var(--av-diameter),42px); font-size:14px}\n.av-live .av-portrait {width:var(--av-side);height:var(--av-side);background:none}\n.av-live > .av-badge bdi,.av-team:empty {display:none}\n.av-team {\n  display:flex;gap:16px;padding:12px 0; margin-inline-start:16px;\n  --av-side:var(--av-agent);\n}\n:is(.av-team,.av-roster) .av-badge {display:grid; grid-template-columns:auto auto; gap:2px 10px; flex:none}\n:is(.av-team,.av-roster) .av-portrait {grid-row:1/3}\n:is(.av-team,.av-roster) bdi {display:flex;max-width:8em;min-width:0;white-space:pre}\n:is(.av-team,.av-roster) bdi span {overflow:hidden;text-overflow:ellipsis}\n:is(.av-team,.av-roster) .av-caption {font-size:11px;padding:0;background:none}\n:is(.av-team,.av-roster) .av-caption svg {width:13px;height:13px}\n.av-badge[data-phase=working] {--tone:light-dark(#3657d8,#a6baff)}\n@media(prefers-reduced-motion:no-preference){\n  .av-live > .av-badge[data-phase=working] .av-ring::after,\n  .av-launch[data-phase=working] .av-ring::after {animation:av-focus 2s ease-in-out infinite}\n}\n.av-team .av-badge[hidden],.av-more[hidden],.av-team:not(:has(> :not([hidden]))) {display:none}\n.av-compact .av-badge {display:flex;position:relative}\n.av-compact bdi,.av-compact .av-caption span,.av-compact [data-phase=working] .av-caption {display:none}\n.av-compact .av-caption {position:absolute;right:-6px;bottom:-5px;background:light-dark(white,#1e2230);padding:2px}\n.av-more {position:relative;overflow:visible;transform-origin:center bottom;padding:0;min-width:36px;height:32px;margin-left:12px;border:0;border-radius:12px;background:light-dark(#e4ebff,#343f67);color:light-dark(#2a49cc,#cfdbff);font:600 13px system-ui;cursor:pointer}\n.av-roster {\n  --av-side:var(--av-agent);position:fixed;inset:auto;margin:0;box-sizing:border-box;\n  width:min(320px,calc(100vw - 16px));overflow:auto;overscroll-behavior:contain;\n  --av-rim:light-dark(#fff,#202434);background:var(--av-rim);color:inherit;border:1px solid light-dark(#dee5fb,#3b4261);\n  border-radius:18px;box-shadow:0 8px 32px #0a163833;padding:10px 18px;\n}\n.av-roster > .av-badge {padding:10px 0;grid-template-columns:auto minmax(0,1fr) auto;display:grid}\n.av-roster .av-portrait {grid-row:auto}\n.av-roster bdi {max-width:none}\n@container (max-width:270px){.av-live > .av-badge .av-caption span {display:none}}\n@media(prefers-reduced-motion:no-preference){\n  .av-team > .av-badge {animation:av-arrive .26s ease-out}\n  @keyframes av-arrive {from{transform:translateY(4px);opacity:0}}\n}\n.av-live .av-cue.av-flight {\n  position:fixed;inset:0 auto auto 0;width:24px;height:20px;margin:0;padding:0;border:0;\n  background:transparent;overflow:visible;transform-origin:center;offset-rotate:auto 40deg;\n}\n.av-live .av-flight svg {stroke:#294eb1;filter:drop-shadow(0 1px 1px #fff)}\n.av-seal {position:absolute;inset:-29%;pointer-events:none;z-index:2}\n.av-seal svg {display:block;width:100%;height:100%;overflow:visible}\n.av-seal svg > * {transform-box:fill-box;transform-origin:center}\n@media(prefers-reduced-motion:no-preference){\n  .av-live.av-fold {animation:av-fold .28s cubic-bezier(.55,0,.83,.38) forwards}\n  @keyframes av-fold {from{clip-path:inset(0 round 20px)}to{opacity:0;transform:translateY(5px) scale(.92);clip-path:inset(0 50% round 20px)}}\n}\n\n[data-av-role=user] > .av-working {\n  display:flex; width:fit-content; gap:14px; margin-block:14px 5px;\n  --av-side:var(--av-diameter);\n}\n[data-av-child] [data-av-role=user] > .av-working {--av-side:var(--av-agent)}\n\n/* Upper left leaves the lower status and message code unobstructed. */\n.av-face[data-sign] .av-image::before{\n  content:"";position:absolute;z-index:1;left:0;top:0;transform:translate(-48%,-48%);\n  width:clamp(10px,37%,15px);aspect-ratio:1;pointer-events:none;border-radius:50%;\n  box-shadow:0 0 0 1.5px var(--av-rim,light-dark(#fff,#18191e));\n  background:var(--av-emblem) center/76% no-repeat,linear-gradient(145deg,var(--av-glint),var(--av-enamel))\n}\n[data-av-role="agent"].av-related{border-radius:10px;background:light-dark(#5273ff0e,#96b5ff12)}\n/* The status ring owns the outer contour. Keep the hover cue inside it. */\n.av-live .av-face:is(:hover,.av-related) .av-image{\n  box-shadow:inset 0 0 0 1px light-dark(#3657d899,#eff5ffc2);\n}\n\n/* DSH rows can clip, scroll and form independent stacking contexts. */\n.av-face :is(.av-image,.av-five)[popover] {\n  position:fixed;inset:auto;margin:0;border:0;padding:0;overflow:visible;\n  pointer-events:none;max-width:none;max-height:none;\n}\n.av-face .av-five[popover]{background:transparent}\n.av-face :is(.av-image,.av-five)[popover]::backdrop {background:transparent;pointer-events:none}\n[data-av-role] .av-face:is(.av-dragging,.av-airborne){outline:none}\n[data-av-role] .av-ready .av-image{outline:1.5px solid #6e8bff;outline-offset:3px}\n\n/* Opt-in display effects. Every rule is gated by a root attribute and is\n   completely inert when the matching switch is off. */\n[data-av-symmetric] { --av-gutter: calc(var(--av-diameter) + 8px); }\n[data-av-symmetric][data-av-child] { --av-gutter: calc(max(var(--av-diameter), var(--av-agent)) + 8px); }\n[data-av-symmetric] [data-av-role],\n[data-av-symmetric] [data-av-role="user"] { padding-inline: var(--av-gutter); }\n[data-av-symmetric] [data-av-role="agent"] { padding-inline: calc(max(var(--av-gutter), var(--av-agent) + 8px)); }\n/* The assistant action row lives in its own sibling flowItem. Symmetric\n   gutters give that row the same right inset as the message column; its left\n   inset stays owned by alignActionBar so the two switches remain independent. */\n[data-av-symmetric] [data-chat-flow-kind="turn-tail"] { padding-inline-end: var(--av-gutter); }\n\n[data-av-align] [data-chat-flow-kind="turn-tail"][data-av-align-actions] { padding-inline-start: calc(var(--av-diameter) + 8px); }\n[data-av-align][data-av-child] [data-chat-flow-kind="turn-tail"][data-av-align-actions] { padding-inline-start: calc(var(--av-agent) + 8px); }\n[data-av-align][data-av-symmetric] [data-chat-flow-kind="turn-tail"][data-av-align-actions] { padding-inline-start: var(--av-gutter); }\n[data-av-align][data-av-symmetric][data-av-child] [data-chat-flow-kind="turn-tail"][data-av-align-actions] { padding-inline-start: var(--av-gutter); }\n\n[data-av-sticky] [data-av-role] > button.av-face { inset-block-start: calc(1px + var(--av-sticky-top, 0px)); z-index: 2; }\n/* Single-row messages: the button is the first in-flow child of its row.\n   Floating it into the reserved gutter with a negative margin removes it from\n   the text flow, and `position: sticky` lets the browser pin it natively with\n   no animation or per-frame script. */\n[data-av-sticky] [data-av-role="assistant"] > button.av-face[data-av-native-stick] {\n  position: sticky;\n  inset: 8px auto auto auto;\n  float: left;\n  margin-block: 1px -1px;\n  margin-inline: calc(-1 * (var(--av-side) + 8px)) 0;\n}\n[data-av-sticky] [data-av-role="user"] > button.av-face[data-av-native-stick] {\n  position: sticky;\n  inset: 8px auto auto auto;\n  float: right;\n  margin-block: 1px -1px;\n  margin-inline: 0 calc(-1 * (var(--av-side) + 8px));\n}\n/* Multi-row assistant turns: a ScrollTimeline animation created in layout.js\n   drives the same first-row button through `translate` on the compositor. */\n[data-av-sticky] [data-av-role] > button.av-face[data-av-stick]:not([data-av-native-stick]) { will-change: translate; }\n';
 
   // src/client.js
   var slot = "conversation.session.header.utilities";
@@ -4016,6 +5114,7 @@
         const root = roots[0];
         const edit = space && ((role) => launch(child && role === "assistant" ? memberKey(sessionId) : role));
         const rows = attach(root, nodes, edit);
+        const effects = layoutEngine(root, rows);
         const button = anchor.current;
         const header = button ? badge(button) : () => {
         };
@@ -4029,6 +5128,7 @@
         document.addEventListener("resume", resume);
         const release = watch(root, key, (pair2, styles) => {
           rows.update(latest2.current, pair2, styles);
+          effects.configure(pair2.layout);
           if (child) styles.assistant = memberStyle(pair2, styles, sessionId);
           if (button) {
             applyAppearance(button, pair2.appearance);
@@ -4047,6 +5147,7 @@
           bar.clear();
           actions.dispose();
           release();
+          effects.dispose();
           rows.dispose();
           root.removeAttribute("data-av-child");
           root.removeAttribute("data-av-activity");

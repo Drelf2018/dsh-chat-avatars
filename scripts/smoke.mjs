@@ -21,6 +21,7 @@ import { checkMotion } from './motion.mjs'
 import { checkPat } from './pat.mjs'
 import { firstUse } from './first-use.mjs'
 import { checkEditor, checkRecovery } from './editor.mjs'
+import { checkScopes } from './scopes.mjs'
 import { checkTeam } from './team.mjs'
 import { lifecycle, longSession } from './lifecycle.mjs'
 
@@ -135,7 +136,9 @@ async function check(browser, url) {
   await openEditor()
   await page.locator('#gallery button').nth(2).waitFor()
   const modal = page.locator('dialog.av-dialog')
-  assert.equal(await modal.locator('#workspace').isVisible(), false)
+  assert.equal(await modal.locator('#workspace').isVisible(), true)
+  assert.equal(await modal.locator('#workspace option').first().getAttribute('value'), '__global__')
+  assert.equal(await modal.locator('#workspace option').count(), 2)
   const outside = () => page.mouse.click(2, 2)
   await page.locator('#crop').hover()
   await page.mouse.down()
@@ -169,11 +172,11 @@ async function check(browser, url) {
   await page.waitForFunction(before => getComputedStyle(document.querySelector('[data-av-role=user] .av-image')).backgroundImage !== before, original)
   await checkShape('80px', '0%')
   const custom = await userStyle()
-  assert.match(custom, /blob:/)
+  assert.match(custom, /\/avatar-studio\/asset\/assets\/user\//)
   await page.reload()
   await wait('[data-av-role=assistant]')
   assert.deepEqual(await roles(), ['user', 'assistant'])
-  await page.waitForFunction(() => getComputedStyle(document.querySelector('[data-av-role=user] .av-image')).backgroundImage.includes('blob:'))
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('[data-av-role=user] .av-image')).backgroundImage.includes('/avatar-studio/asset/'))
   await wait('.av-launch[data-phase=idle]')
   await checkMeeting(page, 'drag')
   await page.locator('[data-who=assistant]').press('Enter')
@@ -318,6 +321,7 @@ try {
   } else {
     await checkEditor(browser, process.env.AVATAR_TEST_VIDEO)
     await checkRecovery(browser)
+    await checkScopes(browser)
     await checkLibrary(browser)
     await checkDrafts(browser)
     await firstUse(browser)

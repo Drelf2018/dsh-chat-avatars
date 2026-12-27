@@ -6,7 +6,7 @@
     <button id="teams" aria-controls="team-view" aria-pressed="false">团队套装</button>
     <button id="pages" aria-controls="play-view" aria-pressed="false">互动体验</button>
   </div>
-  <select id="workspace" aria-label="工作区"></select>
+  <select id="workspace" aria-label="作用域"></select>
   <button id="theme" title="切换浅色与深色" aria-label="切换浅色与深色">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path fill="currentColor" d="M12 4a8 8 0 0 0 0 16Z"/></svg>
   </button>
@@ -102,7 +102,7 @@
       <label><input type="checkbox" id="with-members">导出成员头像及会话编号</label>
       <small>备份含当前配置、收藏、历史及裁剪外画面。导入前请先保存或撤销修改。</small>
     </details>
-    <small class="privacy"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 6 8 9 8-3 8-9V6ZM9 12l2 2 4-5"/></svg>仅保存在此浏览器，按工作区独立使用。</small>
+    <small class="privacy"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 6 8 9 8-3 8-9V6ZM9 12l2 2 4-5"/></svg>由 DSH 官方配置保存；图片存放在本机数据目录，不写入配置。</small>
   </aside>
 </main>
 <section id="play-view" hidden>
@@ -137,6 +137,8 @@
       </div>
       <label class="option" hidden><input type="checkbox" id="pair-pat">双人蓄力（长按时另一方跟着蹲下）</label>
       <label class="option"><input type="checkbox" id="auto-relay">自动播放交接动画</label>
+      <label class="option"><input type="checkbox" id="layout-sticky" aria-describedby="layout-sticky-hint">粘性跟随头像</label>
+      <small id="layout-sticky-hint">长回复滚动时，头像先随首行移动。首行滚出后吸附在对话顶部，直到消息末尾滚出后随最后一行离开。</small>
     </section>
     <section>
       <label class="switch"><strong>互动音效</strong><input type="checkbox" role="switch" id="sound-on"></label>
@@ -151,11 +153,23 @@
       <label class="switch"><strong>工作状态</strong><input type="checkbox" role="switch" id="status-on"></label>
       <label class="option"><input type="checkbox" id="live-on">在输入框上方显示协作栏</label>
       <small id="state-hint">主 AI 和子智能体的进度集中显示在协作栏。</small>
+      <label class="option"><input type="checkbox" id="layout-working" aria-describedby="layout-working-hint">思考中的占位头像</label>
+      <small id="layout-working-hint">开启头像占位后，当主 AI 尚未给出回复时，临时显示其头像。</small>
+    </section>
+    <section>
+      <label class="switch"><strong>消息显示</strong><input type="checkbox" role="switch" id="message-display"></label>
+      <label class="option"><input type="checkbox" id="layout-align" aria-describedby="layout-align-hint">操作栏与消息对齐</label>
+      <small id="layout-align-hint">消息下方的按钮栏改与消息内容边缘对齐，而不是停在头像槽或旧位置。</small>
+      <label class="option"><input type="checkbox" id="layout-symmetric" aria-describedby="layout-symmetric-hint">两侧对称留白</label>
+      <small id="layout-symmetric-hint">头像让一侧内缩多少，另一侧也内缩多少，消息列保持居中。</small>
     </section>
   </div>
 </section>
 <footer>
-  <span id="status" role="status"></span>
+  <div class="footer-status">
+    <span id="status" role="status"></span>
+    <button id="reset-scope" class="scope-reset" hidden>恢复默认</button>
+  </div>
   <button id="undo">撤销</button>
   <button id="save" class="primary">保存</button>
 </footer>

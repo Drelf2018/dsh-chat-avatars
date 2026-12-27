@@ -11,7 +11,7 @@ export function packedProfile(home, options) {
   ], {env:{...process.env,npm_config_cache:join(home,'cache')},encoding:'utf8'}))
   assert.deepEqual(info.files.map(f=>f.path).sort(), [
     'LICENSE','README.md','cordis.patch.yml','dist/client.js','docs/guide.md','docs/guide.zh.md',
-    'icon.svg','index.js','locale/en.json','locale/zh.json','package.json',
+    'icon.svg','index.js','lib/assets.js','locale/en.json','locale/zh.json','package.json','shared/model.js',
   ])
   const profile = join(home,'.dsh','profiles','web')
   const installed = join(profile,'node_modules',info.name)
@@ -50,7 +50,7 @@ export async function checkRecords(browser, url, {parent,fork,long}) {
     await root.locator('[data-turn-trigger]:visible').first().waitFor({timeout:30000})
     const id = await root.getAttribute('data-conversation-session')
     // Use the colliding forest portraits for this identity fixture. Both
-    // built-in animations and custom uploads can have blob: URLs.
+// built-in art uses data URLs; custom uploads use managed host asset URLs.
     if (!configured) {
       await page.locator('.av-launch').first().click()
       await page.locator('#teams').click()
@@ -134,9 +134,9 @@ export async function checkRecords(browser, url, {parent,fork,long}) {
   await page.locator('#close').click()
   for (const reload of [false,true]) {
     if (reload) await page.reload()
-    await page.locator('.av-member .av-image[style*="blob:"]').first().waitFor()
-    assert.match(await faces.first().locator('.av-image').getAttribute('style'), /blob:/)
-    assert.doesNotMatch(await faces.nth(1).locator('.av-image').getAttribute('style'), /blob:/)
+    await page.locator('.av-member .av-image[style*="/avatar-studio/asset/"]').first().waitFor()
+    assert.match(await faces.first().locator('.av-image').getAttribute('style'), /\/avatar-studio\/asset\/assets\/member\//)
+    assert.doesNotMatch(await faces.nth(1).locator('.av-image').getAttribute('style'), /\/avatar-studio\/asset\//)
   }
   const history = page.locator('[data-conversation-session="'+long+'"]')
   await page.getByText('Long report',{exact:true}).first().click()
@@ -144,15 +144,15 @@ export async function checkRecords(browser, url, {parent,fork,long}) {
   // multiple windows instead of assuming 2,000 simultaneous DOM nodes.
   const live = history.locator('.av-member:visible')
   await live.first().waitFor({timeout:30000})
-  await history.locator('.av-member .av-image[style*="blob:"]:visible').first().waitFor()
+  await history.locator('.av-member .av-image[style*="/avatar-studio/asset/"]:visible').first().waitFor()
   const checkWindow = async () => {
     const items = await live.evaluateAll(buttons => buttons.map(button => ({
       code:button.dataset.mark,
-      blob:button.firstElementChild.style.backgroundImage.includes('blob:'),
+      asset:button.firstElementChild.style.backgroundImage.includes('/avatar-studio/asset/'),
 
     })))
     assert.deepEqual(new Set(items.map(i=>i.code)), new Set([custom,standard]))
-    for (const item of items) assert.equal(item.blob, item.code===custom)
+    for (const item of items) assert.equal(item.asset, item.code===custom)
   }
   await checkWindow()
   // Scroll the host's actual history pane. DSH may retain offscreen rows.

@@ -1,6 +1,8 @@
 import { art, appearance, isMember } from './art.js'
 import { sets } from './sets.js'
 import { photo, validate } from './media.js'
+import { assetBlob } from './assets.js'
+import { LAYOUT_KEYS } from '../shared/model.js'
 
 // A length-prefixed UTF-8 manifest followed by original local image bytes.
 // No HTML, CSS, network references, file paths or executable data.
@@ -32,18 +34,44 @@ function preferences(source) {
     check(Number.isInteger(n) && n >= min && n <= max)
     out.appearance[key] = n
   }
+  if (source.layout != null) {
+    check(typeof source.layout === 'object')
+    for (const key of LAYOUT_KEYS) {
+      if (typeof source.layout[key] === 'boolean') {
+        out.layout = out.layout || {}
+        out.layout[key] = source.layout[key]
+      }
+    }
+  }
   return out
 }
 
-export function archive(pair, includeMembers) {
+// Managed assets live on disk, so export resolves their bytes first. Old local
+// blobs (drafts and the standalone preview) are packed without a round trip.
+export async function archive(pair, includeMembers, signal) {
   const files = new Map()
-  function pack({ x, y, zoom, preset, design, blob }) {
-    if (blob && !files.has(blob)) files.set(blob, files.size)
-    return {x, y, zoom, preset, design, file: files.get(blob)}
+  const fetched = new Map()
+  async function bytesOf(item) {
+    if (item.blob instanceof Blob) return item.blob
+    const key = item.asset || item.externalPath
+    if (!key) return undefined
+    if (!fetched.has(key)) fetched.set(key, await assetBlob(item, signal))
+    return await fetched.get(key)
   }
-  const data = { format, settings:preferences(pair), user:pack(pair.user), assistant:pack(pair.assistant),
-    favorites:(pair.favorites || []).map(pack), history:(pair.history || []).map(pack) }
-  if (includeMembers) data.members = Object.keys(pair).filter(isMember).map(key => [key,pack(pair[key])])
+  async function pack(item) {
+    const blob = await bytesOf(item)
+    if (blob && !files.has(blob)) files.set(blob, files.size)
+    return {x:item.x, y:item.y, zoom:item.zoom, preset:item.preset, design:item.design, file:files.get(blob)}
+  }
+  const data = { format, settings:preferences(pair), user:await pack(pair.user), assistant:await pack(pair.assistant),
+    favorites:[], history:[] }
+  for (const item of pair.favorites || []) data.favorites.push(await pack(item))
+  for (const item of pair.history || []) data.history.push(await pack(item))
+  if (includeMembers) {
+    data.members = []
+    for (const key of Object.keys(pair).filter(isMember)) data.members.push([key, await pack(pair[key])])
+  }
+  signal?.throwIfAborted?.()
   const media = [...files.keys()]
   data.media = media.map(({type,size}) => ({type,size}))
   const header = new TextEncoder().encode(JSON.stringify(data))

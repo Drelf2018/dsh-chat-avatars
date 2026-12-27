@@ -13,11 +13,32 @@ import playground from './playground.css'
 import { appearance, applyAppearance, zoomAt, workspaceDefaults, avatar, artwork, background, defaults, initial, size } from './art.js'
 import { limits, loop, movie, output, photo, validate } from './media.js'
 import { read, save, RevisionConflict } from './store.js'
+import { GLOBAL_SCOPE, buildOverrides, normalizeLayout } from '../shared/model.js'
 
 const clamp = (n, max = 100) => Math.min(max, Math.max(0, n))
 
-export function mount(host, spaces, close, role = 'user', getSpaces = () => spaces, session) {
+export function mount(host, spaces, close, role = 'user', getSpaces = () => spaces, session, preferGlobal = false) {
   const root = host.shadowRoot || host.attachShadow({ mode: 'open' })
+  // DSH's settings modal scrolls a padded column. A bottom-sticky footer stops
+  // at the content box edge, leaving the scroll container's bottom padding
+  // exposed below it (and causing a visible gap when scrolling back up). While
+  // this editor is mounted, fold that bottom padding into the footer so the
+  // bar is flush with the panel at every scroll position; restore the host's
+  // own padding on unmount.
+  let restoreScrollPadding
+  for (let el = host.parentElement; el && el !== document.documentElement; el = el.parentElement) {
+    const computed = getComputedStyle(el)
+    if (!/(auto|scroll|overlay)/.test(computed.overflowY)) continue
+    if ((parseFloat(computed.paddingBottom) || 0) > 0) {
+      const previous = el.style.paddingBottom
+      el.style.paddingBottom = '0px'
+      host.setAttribute('data-av-footer-flush', '')
+      restoreScrollPadding = () => {
+        if (el.style.paddingBottom === '0px') el.style.paddingBottom = previous
+      }
+    }
+    break
+  }
   root.innerHTML = '<style>' + style + motion + playground + '</style>' + markup
   root.querySelector('.logo').src = logo
   translateTemplate(root)
@@ -26,15 +47,20 @@ export function mount(host, spaces, close, role = 'user', getSpaces = () => spac
   const crop = $('crop')
   const video = root.querySelector('video')
   const picker = $('workspace')
-  picker.hidden = spaces.length < 2
+  picker.hidden = false
   const roles = all('nav button')
   const images = artwork()
   let record, draft, clip, drag
+  let layoutExplicit = new Set()
   let busy = false
   let dirty = false
   let stale = false
   let job = new AbortController()
+  const isGlobal = () => picker.value === GLOBAL_SCOPE
+  // Global scope has no single workspace. Team/member previews use a safe empty
+  // context instead of borrowing another workspace's identity.
   const space = () => getSpaces().find(w => String(w.workspaceId) === picker.value)
+    || { workspaceId: picker.value, members: [], senders: [] }
   const memberId = () => role.slice(memberKey('').length)
   const current = () => clip || avatar(draft, role) || automatic(draft.team, memberId())
   const team = teamView($, key => {
@@ -54,9 +80,11 @@ export function mount(host, spaces, close, role = 'user', getSpaces = () => spac
   const shelf = library($, { current, change, modified, run,
     note: (...args) => note(...args),
     replace(pair) {
-      const known = new Set([...directory(space(),draft).ids, ...(space()?.senders || [])])
-      for (const key of Object.keys(pair).filter(isMember)) {
-        if (!known.has(key.slice(memberKey('').length))) delete pair[key]
+      if (!isGlobal()) {
+        const known = new Set([...directory(space(), draft).ids, ...(space()?.senders || [])])
+        for (const key of Object.keys(pair).filter(isMember)) {
+          if (!known.has(key.slice(memberKey('').length))) delete pair[key]
+        }
       }
       draft = workspaceDefaults(pair)
       importing = true
@@ -66,8 +94,37 @@ export function mount(host, spaces, close, role = 'user', getSpaces = () => spac
     },
   })
   const galleryView = gallery($, change)
+  const layoutControls = {
+    stickyAvatar: $('layout-sticky'),
+    alignActionBar: $('layout-align'),
+    symmetricGutter: $('layout-symmetric'),
+    workingAvatar: $('layout-working'),
+  }
+  for (const [key, input] of Object.entries(layoutControls)) {
+    input.onchange = () => {
+      if (!draft) return
+      draft.layout = { ...normalizeLayout(draft.layout), [key]: input.checked }
+      if (!isGlobal()) layoutExplicit.add(key)
+      modified()
+    }
+  }
+  // The Message display card is used as a group: its header switch turns both
+  // message layout options on or off together, and reads as on while either
+  // individual option is selected.
+  const messageDisplay = $('message-display')
+  messageDisplay.onchange = () => {
+    if (!draft) return
+    draft.layout = { ...normalizeLayout(draft.layout), alignActionBar: messageDisplay.checked, symmetricGutter: messageDisplay.checked }
+    if (!isGlobal()) {
+      layoutExplicit.add('alignActionBar')
+      layoutExplicit.add('symmetricGutter')
+    }
+    modified()
+  }
   const sections = all('#sections button')
   function navigate(id) {
+    // Older pending drafts could remember the removed standalone Display tab.
+    if (![...sections].some(tab => tab.id === id)) id = 'pages'
     team.stop()
     preview.stop()
     if (id !== 'personal' && isMember(role)) role = 'user'
@@ -77,7 +134,10 @@ export function mount(host, spaces, close, role = 'user', getSpaces = () => spac
       $(tab.getAttribute('aria-controls')).hidden = !selected
     }
     render()
-    if (host.closest('dialog')) host.closest('dialog').scrollTop = 0
+    if (host.closest('dialog')) {
+      host.closest('dialog').scrollTop = 0
+      host.scrollTop = 0
+    }
   }
   for (const tab of sections) tab.onclick = () => {
     if (tab.id === 'personal' && isMember(role)) role = 'user'
@@ -107,13 +167,20 @@ export function mount(host, spaces, close, role = 'user', getSpaces = () => spac
     controls()
   })
 
+  picker.add(new Option(t('全局'), GLOBAL_SCOPE))
   for (const space of spaces) {
     const option = new Option(space.title || space.path, space.workspaceId)
     option.title = space.path || space.title
     picker.add(option)
   }
-  if (session?.pending && spaces.length) {
-    const index = spaces.findIndex(w => String(w.workspaceId) === session.pending.key)
+  // The full Settings section opens on global defaults; a workspace-scoped
+  // entry (the conversation quick editor or the offline preview) opens on its
+  // current workspace, with global one deliberate step away in the selector.
+  const initialScope = preferGlobal ? GLOBAL_SCOPE : spaces.length ? String(spaces[0].workspaceId) : GLOBAL_SCOPE
+  const initialIndex = Array.from(picker.options).findIndex(option => option.value === initialScope)
+  picker.selectedIndex = initialIndex >= 0 ? initialIndex : 0
+  if (session?.pending) {
+    const index = Array.from(picker.options).findIndex(option => option.value === session.pending.key)
     if (index >= 0) picker.selectedIndex = index
     else session.pending = null
   }
@@ -161,6 +228,7 @@ export function mount(host, spaces, close, role = 'user', getSpaces = () => spac
 
   function controls() {
     const locked = busy || !draft
+    const overridden = !isGlobal() && record?.overrides && Object.keys(record.overrides).length > 0
     for (const tab of [...sections, $('discover'), $('try-five'), $('collection')]) tab.disabled = locked || !!clip
     $('team-view').inert = locked
     $('play-view').inert = locked
@@ -168,15 +236,17 @@ export function mount(host, spaces, close, role = 'user', getSpaces = () => spac
     $('favorite').disabled = locked || !!clip
     $('import-pack').disabled = dirty || stale
     picker.disabled = locked || dirty || !!clip || picker.hidden
+    $('reset-scope').hidden = isGlobal()
+    $('reset-scope').disabled = locked || !!clip || (!dirty && !overridden)
     for (const button of all('nav button,#gallery button,#reset')) button.disabled = locked || !!clip
     for (const button of all('.zoom button,input:not(#play-view input),#upload,#convert')) button.disabled = locked
     $('upload').hidden = !!clip
     $('trim').hidden = !clip
     if (!clip) $('convert').textContent = t('生成循环')
-    const retry = !draft && spaces.length > 0
+    const retry = !draft
     $('status').toggleAttribute('data-dirty', dirty)
     $('save').disabled = locked || !dirty || !!clip || stale
-    $('undo').disabled = busy || !!clip || !(retry || stale || dirty || record?.previous)
+    $('undo').disabled = busy || !!clip || !(retry || stale || dirty || record?.canUndo)
     $('undo').title = t(retry ? '重试读取' : stale ? (dirty ? '放弃并刷新' : '刷新设置')
       : dirty ? '放弃修改' : '撤销保存')
     $('undo').textContent = retry || stale ? $('undo').title : t('撤销')
@@ -204,7 +274,7 @@ export function mount(host, spaces, close, role = 'user', getSpaces = () => spac
     const styles = images.styles(draft)
     const member = isMember(role)
     const listing = !$('team-view').hidden
-    $('discover').hidden = member || record.revision > 0
+    $('discover').hidden = member || (!isGlobal() && record.revision > 0)
     $('member-heading').hidden = !member
     root.querySelector('nav').hidden = member
     $('appearance').hidden = member
@@ -218,6 +288,8 @@ export function mount(host, spaces, close, role = 'user', getSpaces = () => spac
       styles.assistant = styles[role] || background(current())
     }
     if (listing) team.update(space(), draft, styles)
+    for (const [key, input] of Object.entries(layoutControls)) input.checked = draft.layout?.[key] === true
+    messageDisplay.checked = draft.layout?.alignActionBar === true || draft.layout?.symmetricGutter === true
     preview.update(draft, styles)
     for (const icon of all('[data-face]')) icon.style.background = styles[icon.dataset.face]
     for (const button of roles) button.setAttribute('aria-pressed', button.dataset.role === role)
@@ -265,10 +337,16 @@ export function mount(host, spaces, close, role = 'user', getSpaces = () => spac
     importing = false
     stale = false
     record = value
-    draft = { ...record.current, appearance: { ...record.current.appearance } }
+    draft = {
+      ...record.current,
+      appearance: { ...(record.current.appearance || {}) },
+      layout: normalizeLayout(record.current.layout),
+    }
     for (const [name, preset] of Object.entries(defaults)) draft[name] = record.current[name] || initial(preset)
+    layoutExplicit = new Set(isGlobal() ? [] : Object.keys(record.overrides?.layout || {}))
     dirty = false
-    note(message)
+    const missing = record.missing?.length > 0
+    note(missing ? '部分头像图片缺失，请重新上传。' : message, missing)
     render()
   }
 
@@ -282,7 +360,7 @@ export function mount(host, spaces, close, role = 'user', getSpaces = () => spac
       if (!signal.aborted) {
         if (video.hasAttribute('src')) stopVideo()
         if (error instanceof RevisionConflict) stale = true
-        const message = !draft ? '无法读取头像，请检查浏览器存储权限后重试。'
+        const message = !draft ? error.message || '无法读取头像，请检查浏览器存储权限后重试。'
           : error.name === 'QuotaExceededError' ? '存储空间不足。草稿已保留，释放空间后可重试。'
           : error instanceof DOMException ? '浏览器存储不可用，修改未保存。' : error.message
         note(message, true)
@@ -302,7 +380,7 @@ export function mount(host, spaces, close, role = 'user', getSpaces = () => spac
       const result = await read(picker.value)
       if (signal.aborted) return
       if (!pending || session.pending !== pending || pending.key !== picker.value) {
-        return restore(result, '当前工作区')
+        return restore(result, isGlobal() ? '全局默认' : '当前工作区')
       }
       session.pending = null
       record = { ...result, revision: pending.revision }
@@ -310,6 +388,7 @@ export function mount(host, spaces, close, role = 'user', getSpaces = () => spac
       role = pending.role
       dirty = true
       importing = pending.importing
+      layoutExplicit = new Set(pending.layoutExplicit || [])
       stale = pending.revision !== result.revision
       navigate(pending.tab)
       note(stale ? '其他窗口已更新。请刷新后再编辑。' : '已恢复草稿 · 尚未保存', stale)
@@ -325,19 +404,25 @@ export function mount(host, spaces, close, role = 'user', getSpaces = () => spac
     $('scene').style.removeProperty('--av-assistant')
     $('scene').style.removeProperty('--av-user')
     draft = record = null
+    layoutExplicit = new Set()
     shelf.release()
     images.release()
     for (const el of all('[data-face],#crop')) el.style.background = ''
     load()
   }
   let saving
-  function commit(pair) {
+  function commit(value) {
     run(async signal => {
-      saving = save(picker.value, record.revision, pair)
+      const scope = picker.value
+      let payload = value
+      if (value === null) payload = null
+      else if (scope === GLOBAL_SCOPE) payload = value
+      else if (value !== undefined) payload = buildOverrides(record.global, value, layoutExplicit)
+      saving = save(scope, record.revision, payload)
       try {
         const result = await saving
         if (session?.pending?.saving === saving) session.pending = null
-        if (!signal.aborted) restore(result, pair ? '已保存到当前工作区' : '已撤销上次保存')
+        if (!signal.aborted) restore(result, value ? (scope === GLOBAL_SCOPE ? '已保存到全局默认' : '已保存到当前工作区') : '已撤销上次保存')
       } finally { saving = null }
     })
   }
@@ -345,12 +430,30 @@ export function mount(host, spaces, close, role = 'user', getSpaces = () => spac
   $('undo').onclick = () => {
     if (stale || !draft) return load()
     if (dirty) restore(record, '已放弃修改')
-    else commit()
+    else commit(null)
   }
   $('reset').onclick = () => {
     if (!isMember(role)) return change(initial(defaults[role]))
     delete draft[role]
     modified()
+  }
+  $('reset-scope').onclick = () => {
+    if (!draft || busy || isGlobal()) return
+    const base = record.global
+    draft = {
+      ...base,
+      appearance: { ...(base.appearance || {}) },
+      layout: normalizeLayout(base.layout),
+    }
+    for (const [name, preset] of Object.entries(defaults)) draft[name] = base[name] || initial(preset)
+    layoutExplicit = new Set()
+    // Restore is verbatim: old workspace portraits are not copied into history,
+    // so saving leaves no workspace override behind and the workspace inherits
+    // the global settings (the previous snapshot still allows Undo).
+    importing = true
+    role = 'user'
+    modified()
+    note('已恢复全局默认 · 尚未保存')
   }
   for (const button of roles) button.onclick = () => {
     role = button.dataset.role
@@ -477,15 +580,12 @@ export function mount(host, spaces, close, role = 'user', getSpaces = () => spac
     board.classList.remove('over')
     upload(e.dataTransfer.files[0])
   }
-  if (spaces.length) load()
-  else {
-    controls()
-    note('请先打开一个工作区。')
-  }
+  load()
   return () => {
     if (session && !session.closed && dirty && draft) {
       session.pending = {
         key: picker.value, revision: record.revision, role, draft, saving, importing,
+        layoutExplicit: [...layoutExplicit],
         tab: root.querySelector('#sections [aria-pressed=true]').id,
       }
     }
@@ -495,5 +595,6 @@ export function mount(host, spaces, close, role = 'user', getSpaces = () => spac
     team.dispose()
     preview.dispose()
     root.replaceChildren()
+    restoreScrollPadding?.()
   }
 }

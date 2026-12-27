@@ -12,7 +12,7 @@ export function panels(React) {
     const key = JSON.stringify(spaces.map(w => [w.workspaceId, w.title, w.path]))
     const latest = React.useRef(spaces)
     latest.current = spaces
-    React.useLayoutEffect(() => mount(ref.current, spaces, close, 'user', () => latest.current, session), [key])
+    React.useLayoutEffect(() => mount(ref.current, spaces, close, 'user', () => latest.current, session, true), [key])
     return h('div', { ref, style: { width: '100%', maxWidth: 840, margin: 'auto' } })
   }
 
@@ -32,6 +32,7 @@ export function panels(React) {
     dialog.className = 'av-dialog'
     dialog.setAttribute('aria-label', t('头像工坊'))
     const container = document.createElement('div')
+    container.className = 'av-dialog-host'
     dialog.append(container)
     const dispose = mount(container, [space], () => dialog.close(), role)
     dismiss = () => {

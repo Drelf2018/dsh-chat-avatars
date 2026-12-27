@@ -246,7 +246,7 @@ export function interactions(root, edit, receiver, sound = instrument()) {
       user.append(guest, spark)
       // Make space for the visitor only for the duration of this preview.
       if (user.closest('#from-me')) animate(user, [
-        {translate:'0'}, {translate:'-120%',offset:.2}, {translate:'-120%',offset:.74}, {translate:'0'},
+        {transform:'none'}, {transform:'translateX(-120%)',offset:.2}, {transform:'translateX(-120%)',offset:.74}, {transform:'none'},
       ],1380)
       animate(spark, [
         pose(0, 'scale(.1) rotate(-24deg)', 0), pose(.31, 'translateY(-18%) scale(1.15)'),

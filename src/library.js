@@ -3,7 +3,8 @@ import { archive, capacity, unpack } from './archive.js'
 import { artwork, defaults, initial, isMember, memberKey } from './art.js'
 
 export function same(a, b) {
-  return a && b && a.blob === b.blob && a.preset === b.preset &&
+  return a && b && a.blob === b.blob && a.asset === b.asset && a.externalPath === b.externalPath &&
+    a.preset === b.preset &&
     a.design?.theme === b.design?.theme && a.design?.seed === b.design?.seed &&
     a.x === b.x && a.y === b.y && a.zoom === b.zoom
 }
@@ -76,13 +77,21 @@ export function library($, { current, change, modified, note, run, replace }) {
   }
   $('clear-history').onclick = () => { draft.history = []; modified() }
   $('export-pack').onclick = () => {
-    try {
-      const link = document.createElement('a')
-      link.href = URL.createObjectURL(archive(draft,$('with-members').checked))
-      link.download = 'avatar-studio.avatar'
-      link.click()
-      setTimeout(() => URL.revokeObjectURL(link.href),30000)
-    } catch (error) { note(error.message,true) }
+    run(async signal => {
+      try {
+        note('正在生成备份…')
+        const file = await archive(draft, $('with-members').checked, signal)
+        if (signal.aborted) return
+        const link = document.createElement('a')
+        link.href = URL.createObjectURL(file)
+        link.download = 'avatar-studio.avatar'
+        link.click()
+        setTimeout(() => URL.revokeObjectURL(link.href),30000)
+        note('已导出配置')
+      } catch (error) {
+        if (!signal.aborted) note(error.message === '部分头像图片缺失，无法完成操作。' ? '部分头像图片缺失，无法导出配置。' : error.message, true)
+      }
+    })
   }
   $('import-pack').onclick = () => $('pack-file').click()
   $('pack-file').onchange = e => {

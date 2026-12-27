@@ -1,4 +1,6 @@
 import { portrait, sets, defaultSet } from './sets.js'
+import { assetHref } from './assets.js'
+import { normalizeLayout } from '../shared/model.js'
 
 // Original miniature landscapes. The editor and message rows use the same artwork.
 function scene(top, bottom, drawing) {
@@ -44,7 +46,7 @@ export const initial = preset => ({ preset, x: 50, y: 50, zoom: 1, ratio: 1 })
 export function workspaceDefaults(pair) {
   const team = pair.team ?? defaultSet
   const teamLead = pair.teamLead ?? (sets[team]?.lead != null && !pair.assistant)
-  return { ...pair, team, teamLead }
+  return { ...pair, team, teamLead, layout: normalizeLayout(pair.layout) }
 }
 
 // The set can temporarily supply the main portrait without replacing personal artwork.
@@ -61,7 +63,8 @@ export function size({ ratio, zoom }) {
   return [Math.max(1, ratio) * zoom, Math.max(1, 1 / ratio) * zoom]
 }
 
-export function background(item, url = item.design ? portrait(item.design.theme, item.design.seed) : art[item.preset]) {
+export function background(item, url = item.design ? portrait(item.design.theme, item.design.seed)
+  : item.asset || item.externalPath ? assetHref(item) : art[item.preset]) {
   const [w, h] = size(item)
   return `url("${url}") ${item.x}% ${item.y}% / ${w * 100}% ${h * 100}% no-repeat`
 }
@@ -83,7 +86,7 @@ export function artwork() {
       const preset = defaults[role]
       const item = avatar(pair, role) || initial(preset)
       if (item.blob && !urls.has(item.blob)) urls.set(item.blob, URL.createObjectURL(item.blob))
-      result[role] = background(item, urls.get(item.blob))
+      result[role] = background(item, urls.get(item.blob)) // asset paths resolve inside background()
     }
     return result
   }

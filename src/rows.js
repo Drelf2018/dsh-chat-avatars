@@ -11,6 +11,7 @@ const attributes = ['data-chat-node-key', 'data-chat-flow-kind', 'data-chat-grou
 // Only add/remove our own controls. Never wrap or move host content.
 export function attach(root, nodes, interactive) {
   let pair = {}, styles = {}, members = directory(null, pair)
+  let showWorking = true
   // Relays can arrive before the catalog, or outlive it in inherited history.
   // Retain IDs only for this mount, so scrolling away cannot renumber a tie.
   const senders = new Set()
@@ -36,7 +37,7 @@ export function attach(root, nodes, interactive) {
   let activeTurn, workPending = false
   function syncWork() {
     workPending = false
-    if (!activeTurn) return working.remove()
+    if (!activeTurn || !showWorking) return working.remove()
     const replies = turns.get(activeTurn)
     if (replies) {
       for (const el of replies) {
@@ -76,7 +77,7 @@ export function attach(root, nodes, interactive) {
         binding.button = null
       } else if (binding.unsubscribe && !binding.button) {
         binding.button = face('assistant')
-        el.append(binding.button)
+        el.prepend(binding.button)
       }
     }
   }
@@ -98,17 +99,52 @@ export function attach(root, nodes, interactive) {
     for (const {target, isIntersecting} of entries) {
       const binding = rows.get(target)
       if (!binding) continue
+      binding.near = isIntersecting
+      const turn = binding.turn
       if (isIntersecting) {
         pending.delete(binding)
         binding.start()
-      } else pause(binding)
+        // A continuation row can be in view while the turn's first assistant
+        // row (which owns the only avatar button) is still far above it. Start
+        // that representative too so sticky positioning can keep the avatar
+        // beside the continuation rows.
+        const representative = turnRepresentative(turn)
+        if (representative && representative !== binding && !representative.unsubscribe) representative.start()
+      } else if (binding.element?.dataset.avRole === 'assistant' && turnNear(turn, binding.element)) {
+        // Keep the representative mounted while another row of the same
+        // message is near the viewport; pausing here would remove a sticky
+        // avatar from the middle of a multi-row reply.
+      } else {
+        pause(binding)
+        if (binding.element?.dataset.avRole === 'continuation') {
+          const representative = turnRepresentative(turn)
+          if (representative && !turnNear(turn)) pause(representative)
+        }
+      }
     }
   }, { rootMargin: '1200px 0px', scrollMargin: '1200px 0px' })
   function pause(binding) {
+    binding.near = false
     binding.button?.remove()
     binding.button = null
     try { binding.unsubscribe?.() } catch { /* Already released by host. */ }
     binding.unsubscribe = null
+  }
+  function turnNear(turn, except) {
+    if (!turn) return false
+    for (const el of turns.get(turn) || []) {
+      if (el === except) continue
+      if (rows.get(el)?.near) return true
+    }
+    return false
+  }
+  function turnRepresentative(turn) {
+    if (!turn) return null
+    for (const el of turns.get(turn) || []) {
+      const binding = rows.get(el)
+      if (binding && el.dataset.avRole === 'assistant') return binding
+    }
+    return null
   }
   function drop(element) {
     const binding = rows.get(element)
@@ -130,7 +166,7 @@ export function attach(root, nodes, interactive) {
     if (!key || !kind || !root.contains(element)) return
     if (kind === 'assistant-step' && part === 'reasoning') return
     const source = nodes.source(key)
-    const binding = { turn: element.dataset.chatTurn }
+    const binding = { turn: element.dataset.chatTurn, element, near: false }
     function paint() {
       let role, id
       try {
@@ -177,10 +213,17 @@ export function attach(root, nodes, interactive) {
         button.disabled = !interactive
         decorate(binding)
       }
-      if (binding.button) element.append(binding.button)
+      if (binding.button) {
+        // The avatar button must be the first in-flow child so the sticky
+        // display effect can float it into the gutter without wrapping host
+        // content. Its default absolute positioning is unaffected by order.
+        if (role === 'user') element.prepend(binding.button)
+        else element.append(binding.button)
+      }
     }
     binding.start = () => {
       if (binding.unsubscribe) return
+      pending.delete(binding)
       binding.unsubscribe = source.subscribe(paint)
       paint()
     }
@@ -228,7 +271,7 @@ export function attach(root, nodes, interactive) {
     root.querySelectorAll(row).forEach(bind)
     observer.observe(root, { subtree: true, childList: true, attributeFilter: attributes })
     return {
-      dispose, senders,
+      dispose, senders, turns,
       work(turn) {
         activeTurn = Number.isSafeInteger(turn) ? String(turn) : undefined
         syncWork()
@@ -238,6 +281,11 @@ export function attach(root, nodes, interactive) {
         if (styles !== nextStyles) backgrounds.clear()
         pair = nextPair
         styles = nextStyles
+        const nextWorking = nextPair?.layout?.workingAvatar !== false
+        if (showWorking !== nextWorking) {
+          showWorking = nextWorking
+          syncWork()
+        }
         rows.forEach(decorate)
       },
     }

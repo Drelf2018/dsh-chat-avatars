@@ -48,6 +48,10 @@ dialog.av-dialog {
   background: transparent;
   box-shadow: 0 20px 80px #13262a30;
   overscroll-behavior: contain;
+  /* Clip children (including the inner scroller's scrollbar) to the rounded
+     dialog. The host below owns scrolling; letting the dialog scroll directly
+     exposes square scrollbar/corner areas over this rounded frame. */
+  overflow: hidden;
 }
 dialog.av-dialog:not([open]) { display: none }
 dialog.av-dialog::backdrop { background: #0d1c2d66 }
@@ -155,3 +159,43 @@ dialog.av-dialog::backdrop { background: #0d1c2d66 }
 .av-face :is(.av-image,.av-five)[popover]::backdrop {background:transparent;pointer-events:none}
 [data-av-role] .av-face:is(.av-dragging,.av-airborne){outline:none}
 [data-av-role] .av-ready .av-image{outline:1.5px solid #6e8bff;outline-offset:3px}
+
+/* Opt-in display effects. Every rule is gated by a root attribute and is
+   completely inert when the matching switch is off. */
+[data-av-symmetric] { --av-gutter: calc(var(--av-diameter) + 8px); }
+[data-av-symmetric][data-av-child] { --av-gutter: calc(max(var(--av-diameter), var(--av-agent)) + 8px); }
+[data-av-symmetric] [data-av-role],
+[data-av-symmetric] [data-av-role="user"] { padding-inline: var(--av-gutter); }
+[data-av-symmetric] [data-av-role="agent"] { padding-inline: calc(max(var(--av-gutter), var(--av-agent) + 8px)); }
+/* The assistant action row lives in its own sibling flowItem. Symmetric
+   gutters give that row the same right inset as the message column; its left
+   inset stays owned by alignActionBar so the two switches remain independent. */
+[data-av-symmetric] [data-chat-flow-kind="turn-tail"] { padding-inline-end: var(--av-gutter); }
+
+[data-av-align] [data-chat-flow-kind="turn-tail"][data-av-align-actions] { padding-inline-start: calc(var(--av-diameter) + 8px); }
+[data-av-align][data-av-child] [data-chat-flow-kind="turn-tail"][data-av-align-actions] { padding-inline-start: calc(var(--av-agent) + 8px); }
+[data-av-align][data-av-symmetric] [data-chat-flow-kind="turn-tail"][data-av-align-actions] { padding-inline-start: var(--av-gutter); }
+[data-av-align][data-av-symmetric][data-av-child] [data-chat-flow-kind="turn-tail"][data-av-align-actions] { padding-inline-start: var(--av-gutter); }
+
+[data-av-sticky] [data-av-role] > button.av-face { inset-block-start: calc(1px + var(--av-sticky-top, 0px)); z-index: 2; }
+/* Single-row messages: the button is the first in-flow child of its row.
+   Floating it into the reserved gutter with a negative margin removes it from
+   the text flow, and `position: sticky` lets the browser pin it natively with
+   no animation or per-frame script. */
+[data-av-sticky] [data-av-role="assistant"] > button.av-face[data-av-native-stick] {
+  position: sticky;
+  inset: 8px auto auto auto;
+  float: left;
+  margin-block: 1px -1px;
+  margin-inline: calc(-1 * (var(--av-side) + 8px)) 0;
+}
+[data-av-sticky] [data-av-role="user"] > button.av-face[data-av-native-stick] {
+  position: sticky;
+  inset: 8px auto auto auto;
+  float: right;
+  margin-block: 1px -1px;
+  margin-inline: 0 calc(-1 * (var(--av-side) + 8px));
+}
+/* Multi-row assistant turns: a ScrollTimeline animation created in layout.js
+   drives the same first-row button through `translate` on the compositor. */
+[data-av-sticky] [data-av-role] > button.av-face[data-av-stick]:not([data-av-native-stick]) { will-change: translate; }

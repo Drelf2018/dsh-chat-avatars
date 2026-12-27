@@ -7,6 +7,9 @@
   display:block; color:var(--ink); background:var(--paper); font:14px/1.6 system-ui,sans-serif;
   container-type:inline-size; text-align:left; border-radius:22px;
 }
+/* The conversation quick editor makes its host the scroll container while the
+   dialog itself stays a rounded, non-scrolling clip. */
+:host(.av-dialog-host) { max-height: 92dvh; overflow: hidden auto; overscroll-behavior: contain; }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.75}
@@ -62,7 +65,8 @@ article>div{align-items:flex-start;gap:8px;min-height:44px}
 #gallery [aria-pressed=true] i{outline:2px solid var(--active);outline-offset:2px}
 .privacy{gap:6px;line-height:1.5}
 .privacy svg{width:16px;height:16px;flex:none;color:var(--accent)}
-#status{margin-right:auto;overflow-wrap:anywhere}
+.footer-status{display:flex;align-items:center;gap:8px;min-width:0;margin-right:auto;flex-wrap:wrap}
+#status{overflow-wrap:anywhere}
 #status[data-dirty]:not([data-error=true]){color:var(--accent);font-weight:550}
 #status[data-dirty]::before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:currentColor;vertical-align:1px}
 #status[data-error=true]{color:light-dark(#a22833,#ffaba7)}
@@ -76,12 +80,16 @@ article>div{align-items:flex-start;gap:8px;min-height:44px}
   #crop{width:min(176px,70%)}
   article{padding:14px;gap:14px}
   footer{flex-wrap:wrap}
-  #status{flex-basis:100%}
+  .footer-status{flex-basis:100%}
   #undo{margin-left:auto}
   select{max-width:32%;padding:7px}
 }
 section :is(button,input,summary){scroll-margin-bottom:110px}
 footer{position:sticky;bottom:0;z-index:1;background:var(--paper);border-radius:0 0 22px 22px}
+/* Inside DSH settings the editor absorbs the scroll column's bottom padding
+   (editor.js) so the footer can sit flush with the panel at every scroll
+   position; keep its bottom edge square and let the panel clip the corners. */
+:host([data-av-footer-flush]) footer{border-radius:0}
 @media(max-height:790px){
   header,footer{padding-block:12px}
   main{padding-block:15px}
@@ -132,6 +140,8 @@ header{flex-wrap:wrap}
 #sections button{flex:1;padding:6px 12px;border-radius:9px}
 #sections [aria-pressed=true]{background:var(--paper);color:var(--active);box-shadow:0 1px 5px #162e601f}
 #workspace{max-width:clamp(110px,20cqw,180px)}
+#reset-scope{flex:none;padding:4px 8px;font-size:12px;color:var(--accent);background:var(--tint);border-radius:9px}
+#reset-scope:disabled{opacity:.42}
 #workspace[hidden] + #theme{margin-left:auto}
 #collection{margin:0;max-width:64%;background:transparent;padding:4px 2px;font-size:14px;color:var(--accent)}
 option{background:var(--paper);color:var(--ink)}

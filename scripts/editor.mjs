@@ -59,7 +59,8 @@ export async function checkEditor(browser, video) {
   await status('当前工作区')
   assert.equal(await crop.evaluate(el => el.style.backgroundPosition), position)
   assert.deepEqual(await shape(), Array(3).fill(['80px', '0%']))
-  await page.selectOption('#workspace', { index: 1 })
+  // Option 0 is the new global scope; the two demo workspaces follow it.
+  await page.selectOption('#workspace', { index: 2 })
   await page.waitForFunction(first => document.querySelector('main').shadowRoot.getElementById('crop').style.backgroundImage === first, initial)
   assert.deepEqual(await shape(), Array(3).fill(['28px', '50%']))
   await page.click('#theme')
@@ -72,7 +73,7 @@ export async function checkEditor(browser, video) {
   await other.goto(url)
   await other.locator('#status').filter({ hasText: '当前工作区' }).waitFor()
   await other.locator('#gallery button').last().click()
-  await page.selectOption('#workspace', { index: 0 })
+  await page.selectOption('#workspace', { index: 1 })
   await page.locator('#crop[style*="blob:"]').waitFor()
   await page.click('#undo')
   await status('已撤销')

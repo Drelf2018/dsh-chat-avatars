@@ -4,6 +4,7 @@ import { name } from '../package.json'
 import { activity } from './contract.js'
 import { liveBar } from './live.js'
 import { attach } from './rows.js'
+import { layoutEngine } from './layout.js'
 import { panels } from './panel.js'
 import { watch } from './store.js'
 import { badge, track } from './status.js'
@@ -51,6 +52,7 @@ function component(React, Quick, open) {
       const root = roots[0]
       const edit = space && (role => launch(child && role === 'assistant' ? memberKey(sessionId) : role))
       const rows = attach(root, nodes, edit)
+      const effects = layoutEngine(root, rows)
       const button = anchor.current
       const header = button ? badge(button) : () => {}
       const actions = interactions(root, edit, button?.querySelector('.av-portrait'))
@@ -64,6 +66,7 @@ function component(React, Quick, open) {
       document.addEventListener('resume', resume)
       const release = watch(root, key, (pair, styles) => {
         rows.update(latest.current, pair, styles)
+        effects.configure(pair.layout)
         if (child) styles.assistant = memberStyle(pair, styles, sessionId)
         if (button) {
           applyAppearance(button, pair.appearance)
@@ -82,6 +85,7 @@ function component(React, Quick, open) {
         bar.clear()
         actions.dispose()
         release()
+        effects.dispose()
         rows.dispose()
         root.removeAttribute('data-av-child')
         root.removeAttribute('data-av-activity')

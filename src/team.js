@@ -100,7 +100,7 @@ export function directory(space, pair) {
   const artGroup = new Map()
   for (const id of codes.keys()) {
     const item = pair[memberKey(id)] || automatic(pair.team, id)
-    const key = item.blob || item.preset || portrait(item.design?.theme, item.design?.seed ?? seed(id))
+    const key = item.asset || item.externalPath || item.blob || item.preset || portrait(item.design?.theme, item.design?.seed ?? seed(id))
     if (!twins.has(key)) twins.set(key, [])
     const group = twins.get(key)
     group.push(id)

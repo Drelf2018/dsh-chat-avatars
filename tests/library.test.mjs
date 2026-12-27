@@ -13,15 +13,15 @@ test('portable settings omit IDs by default and support opt-in member overrides'
   const id = memberKey('private')
   const input = {...pair, [id]:item, sound:false, handoffSound:true,
     favorites:[{...item,zoom:2,x:0,y:100}], history:[{...initial(),design:{theme:'radio',seed:14}}]}
-  const file = archive(input)
+  const file = await archive(input)
   assert.doesNotMatch(await file.text(),/private/)
-  const restored = await unpack(archive(input,true),signal)
+  const restored = await unpack(await archive(input,true),signal)
   assert.deepEqual(JSON.parse(JSON.stringify(restored)),JSON.parse(JSON.stringify(input)))
 })
 
 test('the team lead survives export without replacing the personal portrait', async () => {
   const input = {...pair,team:'whale',teamLead:true,assistant:{...pair.assistant,zoom:1.5}}
-  const restored = await unpack(archive(input),signal)
+  const restored = await unpack(await archive(input),signal)
   assert.deepEqual(avatar(restored,'assistant').design,{theme:'whale',seed:21})
   assert.equal(avatar(restored,'user').preset,item.preset)
   restored.teamLead = false
@@ -30,11 +30,17 @@ test('the team lead survives export without replacing the personal portrait', as
 })
 
 test('bad headers, unknown presets, invalid crops and trailing bytes fail closed',async () => {
-  for (const file of [new Blob(['no']),new Blob([archive(pair),'x']),
-    archive({...pair,user:initial('__proto__')}),archive({...pair,user:{...item,zoom:-3}}),
-    archive({...pair,favorites:Array(capacity+1).fill(item)})]) {
+  for (const file of [new Blob(['no']),new Blob([await archive(pair),'x']),
+    await archive({...pair,user:initial('__proto__')}),await archive({...pair,user:{...item,zoom:-3}}),
+    await archive({...pair,favorites:Array(capacity+1).fill(item)})]) {
     await assert.rejects(unpack(file,signal))
   }
+})
+
+test('layout switches survive export and import',async () => {
+  const input = {...pair,layout:{stickyAvatar:true,alignActionBar:false,symmetricGutter:true}}
+  const restored = await unpack(await archive(input),signal)
+  assert.deepEqual(restored.layout,{stickyAvatar:true,alignActionBar:false,symmetricGutter:true})
 })
 
 test('history ignores unrelated settings and retains distinct saved framing up to capacity',() => {
