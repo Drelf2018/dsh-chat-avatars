@@ -5,7 +5,7 @@
 // are referenced by a relative `asset` path; nothing here reads or writes files.
 
 export const GLOBAL_SCOPE = '__global__'
-export const LAYOUT_KEYS = ['stickyAvatar', 'alignActionBar', 'symmetricGutter', 'workingAvatar']
+export const LAYOUT_KEYS = ['stickyAvatar', 'alignActionBar', 'symmetricGutter', 'workingAvatar', 'processAvatar']
 export const DEFAULT_LAYOUT = Object.freeze({
   stickyAvatar: false,
   alignActionBar: false,
@@ -13,6 +13,9 @@ export const DEFAULT_LAYOUT = Object.freeze({
   // Keep the upstream provisional avatar under the prompt while the AI has
   // no reply yet; the new switch lets users hide it.
   workingAvatar: true,
+  // A completed turn may contain only visible process steps and no assistant
+  // reply row. Show the main AI portrait beside its leading process group.
+  processAvatar: true,
 })
 export const APPEARANCE_KEYS = {
   diameter: [24, 80],

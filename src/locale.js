@@ -130,6 +130,8 @@ const english = new Map(Object.entries({
   '视频请先缩小到 4K 以内。':'Reduce the video to 4K or below.',
   '浏览器的视频帧格式不受支持。':'Unsupported video frame format.', '无效的视频时长。':'Invalid clip length.',
   '个人工作区':'Personal', '项目工作区':'Project', '研究员':'Researcher',
+  '过程分组头像':'Process group avatar',
+  '当主 AI 这一轮只有工作步骤、没有正文回复时，仍在过程分组旁显示头像。':'Show the AI avatar beside the process group when a turn has work steps but no reply text.',
   '设计师':'Designer', '工程师':'Engineer', '审校员':'Editor', '翻译':'Translator',
 }))
 

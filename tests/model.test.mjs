@@ -9,10 +9,10 @@ import {
 const asset = n => `assets/user/${String(n).repeat(64)}.webp`
 const item = (n, x = 50) => ({ asset: asset(n), x, y: 50, zoom: 1, ratio: 1 })
 
-test('global defaults keep the three layout switches off and the working avatar on', () => {
+test('global defaults keep the three layout switches off and both avatar helpers on', () => {
   const state = emptyState()
   const read = readScope(state)
-  assert.deepEqual(read.current.layout, { stickyAvatar: false, alignActionBar: false, symmetricGutter: false, workingAvatar: true })
+assert.deepEqual(read.current.layout, { stickyAvatar: false, alignActionBar: false, symmetricGutter: false, workingAvatar: true, processAvatar: true })
   assert.equal(read.revision, 0)
   assert.equal(read.canUndo, false)
 })
@@ -32,6 +32,19 @@ test('working avatar switch defaults on and can be explicitly turned off', () =>
   assert.equal(readScope(state, 'a').current.layout.stickyAvatar, true)
 })
 
+test('process group avatar defaults on and can be explicitly turned off', () => {
+  let state = emptyState()
+  assert.equal(readScope(state).current.layout.processAvatar, true)
+  state = saveWorkspace(state, 'a', 0, { layout: { processAvatar: false } })
+  assert.equal(readScope(state, 'a').current.layout.processAvatar, false)
+  assert.equal(readScope(state, 'b').current.layout.processAvatar, true)
+  assert.deepEqual(readScope(state, 'a').overrides, { layout: { processAvatar: false } })
+  state = saveGlobal(state, 0, { layout: { processAvatar: false } })
+  assert.equal(readScope(state).current.layout.processAvatar, false)
+  assert.equal(readScope(state, 'b').current.layout.processAvatar, false)
+  assert.equal(readScope(state, 'a').current.layout.processAvatar, false)
+})
+
 test('workspace overrides merge by leaf and replace avatars and arrays whole', () => {
   const global = {
     team: 'whale', status: true, layout: { stickyAvatar: false, alignActionBar: false, symmetricGutter: false },
@@ -48,7 +61,7 @@ test('workspace overrides merge by leaf and replace avatars and arrays whole', (
   const read = readScope(state, 'a')
   assert.equal(read.current.status, false)
   assert.equal(read.current.team, 'whale')
-  assert.deepEqual(read.current.layout, { stickyAvatar: true, alignActionBar: false, symmetricGutter: false, workingAvatar: true })
+assert.deepEqual(read.current.layout, { stickyAvatar: true, alignActionBar: false, symmetricGutter: false, workingAvatar: true, processAvatar: true })
   assert.deepEqual(read.current.appearance, { diameter: 48, radius: 50 })
   assert.deepEqual(read.current.user, item(2, 10))
   assert.deepEqual(read.current.assistant, global.assistant)
@@ -161,7 +174,7 @@ test('sanitizers drop binary fields, unknown keys, invalid paths and prototype t
   assert.deepEqual(clean.assistant, { asset: asset(3), x: 10, y: 20, zoom: 1.5, ratio: 1 })
   assert.equal(clean.favorites.length, 1)
   assert.equal(clean.favorites[0].preset, '日落')
-  assert.deepEqual(clean.layout, { stickyAvatar: true, alignActionBar: false, symmetricGutter: false, workingAvatar: true })
+assert.deepEqual(clean.layout, { stickyAvatar: true, alignActionBar: false, symmetricGutter: false, workingAvatar: true, processAvatar: true })
   assert.deepEqual(clean.appearance, { radius: 10 })
   assert.equal({}.polluted, undefined)
   assert.deepEqual(sanitizeOverrides({ layout: { alignActionBar: false } }), { layout: { alignActionBar: false } })
@@ -224,7 +237,7 @@ test('coerceState survives empty or partial config and keeps plain JSON', () => 
   assert.equal(state.revisions.global, 4)
   assert.equal(state.previous.global.team, 'forest')
   assert.equal(Object.hasOwn(state.previous.workspaces, 'a'), true)
-  assert.deepEqual(readScope(state).current.layout, { stickyAvatar: false, alignActionBar: false, symmetricGutter: false, workingAvatar: true })
+assert.deepEqual(readScope(state).current.layout, { stickyAvatar: false, alignActionBar: false, symmetricGutter: false, workingAvatar: true, processAvatar: true })
   assert.equal(deepEqual({ a: [1, { b: 2 }] }, { a: [1, { b: 2 }] }), true)
   assert.equal(deepEqual({ a: 1 }, { a: 2 }), false)
 })

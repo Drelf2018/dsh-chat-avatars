@@ -33,7 +33,9 @@ export async function checkScopes(browser) {
   // The four display preferences live under their matching subsections.
   const sectionOf = async selector => page.locator('#play-view section').filter({ has: page.locator(selector) })
   assert.equal(await (await sectionOf('#actions-on')).locator('#layout-sticky').count(), 1)
+  assert.equal(await (await sectionOf('#actions-on')).locator('#layout-process').count(), 1)
   assert.equal(await (await sectionOf('#status-on')).locator('#layout-working').count(), 1)
+  assert.equal(await (await sectionOf('#status-on')).locator('#layout-process').count(), 0)
   const messageSection = await sectionOf('#layout-align')
   assert.equal(await messageSection.locator('label.switch strong').innerText(), '消息显示')
   assert.equal(await messageSection.locator('label.switch #message-display').count(), 1)
@@ -43,7 +45,7 @@ export async function checkScopes(browser) {
   // Display preferences use the same .option checkboxes as the other
   // preferences on this page, directly inside their section (no wrapper row),
   // never .switch toggles. Their old source labels and reset buttons are gone.
-  for (const id of ['layout-sticky', 'layout-working', 'layout-align', 'layout-symmetric']) {
+  for (const id of ['layout-sticky', 'layout-working', 'layout-process', 'layout-align', 'layout-symmetric']) {
     assert.equal(await page.locator(`#play-view label.option:has(> #${id})`).count(), 1, id)
     assert.equal(await page.locator(`#play-view .switch #${id}`).count(), 0, id)
     assert.equal(await page.locator(`#${id}`).getAttribute('role'), null, id)
@@ -54,8 +56,10 @@ export async function checkScopes(browser) {
   assert.equal(await page.locator('#play-view').getByText('本工作区已覆盖').count(), 0)
   assert.equal(await page.locator('#layout-sticky-hint').innerText(), '长回复滚动时，头像先随首行移动。首行滚出后吸附在对话顶部，直到消息末尾滚出后随最后一行离开。')
   assert.equal(await page.locator('#layout-working-hint').innerText(), '开启头像占位后，当主 AI 尚未给出回复时，临时显示其头像。')
+  assert.equal(await page.locator('#layout-process-hint').innerText(), '当主 AI 这一轮只有工作步骤、没有正文回复时，仍在过程分组旁显示头像。')
   assert.equal(await page.locator('#layout-sticky').isChecked(), false)
   assert.equal(await page.locator('#layout-working').isChecked(), true)
+  assert.equal(await page.locator('#layout-process').isChecked(), true)
 
   // Global defaults: turn on sticky + symmetric.
   await page.selectOption('#workspace', '__global__')

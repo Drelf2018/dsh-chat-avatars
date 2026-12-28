@@ -99,6 +99,7 @@ export function mount(host, spaces, close, role = 'user', getSpaces = () => spac
     alignActionBar: $('layout-align'),
     symmetricGutter: $('layout-symmetric'),
     workingAvatar: $('layout-working'),
+    processAvatar: $('layout-process'),
   }
   for (const [key, input] of Object.entries(layoutControls)) {
     input.onchange = () => {

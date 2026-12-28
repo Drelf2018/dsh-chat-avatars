@@ -149,6 +149,13 @@ export function interactions(root, edit, receiver, sound = instrument()) {
     if (senders.has(origin) || !visible(origin)) return
     const who = origin.dataset.who
     const other = who === 'user' ? 'assistant' : 'user'
+    const segment = origin.closest('[data-av-segment]')?.dataset.avSegment
+    if (segment) {
+      const scope = '[data-av-segment="' + CSS.escape(segment) + '"]'
+      const selector = '.av-face[data-who=' + other + ']'
+      return Array.from(root.querySelectorAll(scope + ' > ' + selector +
+        (other === 'assistant' ? ', ' + scope + ' > .av-working ' + selector : ''))).find(visible)
+    }
     const turn = origin.closest('[data-chat-turn]')?.dataset.chatTurn
     if (!turn && root.hasAttribute('data-conversation-session')) return
     const exchange = turn ? '[data-chat-turn="' + CSS.escape(turn) + '"] > ' : ''

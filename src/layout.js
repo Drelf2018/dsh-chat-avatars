@@ -5,69 +5,58 @@
 // - data-av-align-actions markers: CSS moves the assistant action row to the
 //   current message column edge (the user row already contains its action row)
 // - data-av-sticky: the SAME avatar button moves inside its own message bounds.
-//   A one-row message uses pure CSS `position: sticky` on the avatar button
-//   (in-flow, pulled into the gutter with a negative float margin): the browser
-//   pins it on the compositor with no script or animation, so it cannot lag
-//   behind fast scrolling. A multi-row assistant turn keeps its first-row
-//   button and moves it with a ScrollTimeline animation spanning the whole
-//   scroll range, because CSS sticky is bounded by a single row. Older engines
-//   without ScrollTimeline fall back to a passive scroll listener + rAF.
+//   User messages, and AI replies that are a single row with no visible
+//   process group or turn-tail, use native `position: sticky` on the button
+//   inside that row. An AI reply spanning multiple rows or carrying process
+//   groups / a visible turn-tail moves its button into an exchange-segment
+//   rail (inside our own absolute layer in DSH's already-relative column). The
+//   rail spans that segment's visible rows, groups and turn-tail, and the
+//   button sticks natively inside it: no keyframes and no per-frame script.
 import { normalizeLayout } from '../shared/model.js'
+import { t } from './locale.js'
 
-const TOP_GAP = 8
 const BOTTOM_GAP = 2
-const NATIVE_SCROLL_TIMELINE = typeof ScrollTimeline === 'function'
-const NATIVE_POSITION_STICKY = typeof CSS !== 'undefined' && typeof CSS.supports === 'function'
-  && CSS.supports('position', 'sticky')
-// Only used to clean up the old CSS-driven implementation during HMR.
-const STICK_VARS = ['--av-stick-start', '--av-stick-end', '--av-stick-from', '--av-stick-to']
-
-// The whole sticky rule in JS fallback form. `natural` is the avatar's normal
-// position (first line plus offset), `sticky` the scrollport top plus gap,
-// `bottomLimit` the last line bottom minus avatar height and gap. A short
-// message whose bottom guard sits above its normal position never gets pulled
-// upward across its text.
-export function resolveStickyTop({ natural, sticky, bottomLimit }) {
-  if (natural >= sticky) return natural
-  return Math.max(natural, Math.min(sticky, bottomLimit))
-}
-
-// Bake delta(scroll) = clamp(scroll - start, 0, distance) into keyframes that
-// span the whole scroll range. Keeping the animation in its active phase for
-// every scroll offset lets Chromium keep it on the compositor; an
-// animation-range limited to the sticky phase falls back to the main thread in
-// the "before" phase and visibly lags behind fast scrolling.
-export function stickyKeyframes({ start, distance, scrollMax }) {
-  const max = Math.max(1, scrollMax)
-  const points = new Set([0, max])
-  for (const point of [start, start + distance]) {
-    if (point > 0 && point < max) points.add(Math.round(point * 100) / 100)
-  }
-  return [...points].sort((a, b) => a - b).map(point => ({
-    offset: Math.min(1, Math.max(0, point / max)),
-    translate: `0 ${Math.max(0, Math.min(distance, point - start)).toFixed(2)}px`,
-  }))
-}
 
 function visible(el) {
   if (!el || !el.isConnected) return false
   if (el.hidden || el.hasAttribute('hidden') || el.hasAttribute('data-turn-process-hidden')) return false
   if (el.dataset.chatGroupPart === 'reasoning') return false
+  // A row under a folded process group has no client rects even though it is
+  // connected and carries no own hidden attribute. Never let its zero rect
+  // become part of a turn's sticky bounds.
+  if (typeof el.getClientRects === 'function' && el.getClientRects().length === 0) return false
   return true
+}
+
+function assistantFace() {
+  const button = document.createElement('button')
+  button.className = 'av-face'
+  button.type = 'button'
+  button.dataset.who = 'assistant'
+  button.setAttribute('aria-label', t('AI 头像操作'))
+  const image = document.createElement('span')
+  image.className = 'av-image'
+  image.setAttribute('aria-hidden', 'true')
+  button.append(image)
+  return button
 }
 
 export function layoutEngine(root, tracks) {
   let flags = normalizeLayout(undefined)
   let frame = 0
-  let column
   let resizeObserver
+  let resized = new WeakSet()
   let mutationObserver
-  let listeningScroll = false
   let listeningResize = false
   let listeningMutations = false
-  const animations = new WeakMap()
-  let scrollTimeline
-  let timelineSource
+  let layer = null
+  const rails = new Map()
+  // Process-only turns (visible work steps, no visible assistant text) get a
+  // portrait on their first visible group root. This map owns those buttons;
+  // normal chat rows continue to be owned by rows.js.
+  const processFaces = new Map()
+
+  const ROW_BUTTONS = '[data-av-role="user"] > button.av-face[data-who="user"], [data-av-role="assistant"] > button.av-face[data-who="assistant"]'
 
   const schedule = () => {
     if (!flags.stickyAvatar || frame) return
@@ -86,210 +75,333 @@ export function layoutEngine(root, tracks) {
       if (turns.has(tail.dataset.chatTurn)) tail.setAttribute('data-av-align-actions', '')
       else tail.removeAttribute('data-av-align-actions')
     }
-  }
-
-  // The chat flow lives inside the Conversation scrollport in DSH 0.3. Fall
-  // back to the nearest real scroller so the same code works in embedded views.
-  function findScrollport() {
-    const marked = root.querySelector('[data-conversation-scroll]')
-    if (marked) return marked
-    for (const host of root.querySelectorAll('[data-av-role="user"], [data-av-role="assistant"]')) {
-      for (let el = host.parentElement; el && el !== document.documentElement; el = el.parentElement) {
-        const overflow = getComputedStyle(el).overflowY
-        if ((overflow === 'auto' || overflow === 'scroll' || overflow === 'overlay')
-          && el.scrollHeight > el.clientHeight + 1) return el
-      }
+    for (const group of root.querySelectorAll('[data-chat-group-key]')) {
+      if (turns.has(group.dataset.chatTurn)) group.setAttribute('data-av-align-group', '')
+      else group.removeAttribute('data-av-align-group')
     }
-    return null
   }
 
-  function linesOf(host, role) {
-    if (role === 'user') return [host]
-    const turn = host.dataset.chatTurn
-    const set = tracks.turns?.get(turn)
+  function rowForSegment(segment) {
+    if (!segment) return null
+    const set = tracks.turns?.get(segment)
+    if (!set) return null
+    let fallback = null
+    for (const el of set) {
+      if (el.dataset.avRole !== 'assistant') continue
+      if (!fallback && el.isConnected) fallback = el
+      if (visible(el)) return el
+    }
+    return fallback
+  }
+
+  function linesForSegment(segment, host) {
+    const set = tracks.turns?.get(segment)
     const lines = []
     if (set) for (const el of set) if (visible(el)) lines.push(el)
-    if (!lines.includes(host) && visible(host)) lines.push(host)
-    return lines.length ? lines : [host]
+    if (host && !lines.includes(host) && visible(host)) lines.push(host)
+    return lines
+  }
+
+  function landingHost(segment) {
+    return rowForSegment(segment) || processFaces.get(segment)?.host || null
+  }
+
+  function hasVisibleReply(segment) {
+    const set = tracks.turns?.get(segment)
+    if (!set) return false
+    for (const el of set) {
+      if ((el.dataset.avRole === 'assistant' || el.dataset.avRole === 'continuation') && visible(el)) return true
+    }
+    return false
+  }
+
+  function groupSegment(group) {
+    return tracks.segmentOf?.(group) || 't' + String(group.dataset.chatTurn) + ':0'
+  }
+
+  function dropProcessFace(segment) {
+    const key = String(segment)
+    const entry = processFaces.get(key)
+    if (!entry) return
+    entry.button?.remove()
+    if (entry.host?.isConnected && entry.host.dataset.avRole === 'assistant') {
+      entry.host.removeAttribute('data-av-role')
+      entry.host.removeAttribute('data-av-segment')
+    }
+    processFaces.delete(key)
+  }
+
+  function clearProcessFaces() {
+    for (const segment of [...processFaces.keys()]) dropProcessFace(segment)
+  }
+
+  function syncProcess() {
+    if (!flags.processAvatar) {
+      clearProcessFaces()
+      return
+    }
+    const groupsBySegment = new Map()
+    for (const group of root.querySelectorAll('[data-chat-group-key]')) {
+      if (!visible(group) || group.dataset.chatTurn == null) continue
+      const segment = groupSegment(group)
+      const list = groupsBySegment.get(segment)
+      if (list) list.push(group)
+      else groupsBySegment.set(segment, [group])
+    }
+    const workingTurn = root.querySelector('.av-working')?.closest('[data-chat-turn]')?.dataset.chatTurn
+    for (const [segment, entry] of [...processFaces]) {
+      const first = groupsBySegment.get(segment)?.[0]
+      if (!first || first !== entry.host || !entry.button.isConnected || hasVisibleReply(segment) || first.dataset.chatTurn === workingTurn) {
+        dropProcessFace(segment)
+        continue
+      }
+      const parent = entry.button?.parentElement
+      // A re-render or overlapping client update can leave a second copy in
+      // the same rail/host. Keep the button this engine owns and remove extras.
+      if (parent && (parent === entry.host || parent.classList.contains('av-rail'))) {
+        for (const other of parent.querySelectorAll(':scope > button.av-face[data-who="assistant"]')) {
+          if (other !== entry.button) other.remove()
+        }
+      }
+    }
+    let created = false
+    for (const [segment, groups] of groupsBySegment) {
+      const host = groups[0]
+      if (host.dataset.chatTurn === workingTurn || hasVisibleReply(segment) || processFaces.has(segment)) continue
+      const existing = [...host.querySelectorAll(':scope > button.av-face[data-who="assistant"]')]
+      for (const rail of root.querySelectorAll('.av-rail')) {
+        if (rail.dataset.avSegment !== segment) continue
+        existing.push(...rail.querySelectorAll(':scope > button.av-face[data-who="assistant"]'))
+      }
+      host.dataset.avSegment = segment
+      if (existing.length) {
+        for (const extra of existing.slice(1)) extra.remove()
+        host.dataset.avRole = 'assistant'
+        processFaces.set(segment, { host, button: existing[0] })
+        created = true
+        continue
+      }
+      const button = assistantFace()
+      host.dataset.avRole = 'assistant'
+      host.prepend(button)
+      processFaces.set(segment, { host, button })
+      created = true
+    }
+    if (created && flags.stickyAvatar) schedule()
   }
 
   function clearVars(button) {
-    button.removeAttribute('data-av-stick')
     button.removeAttribute('data-av-native-stick')
-    for (const key of STICK_VARS) button.style.removeProperty(key)
-    button.style.removeProperty('--av-sticky-top')
   }
 
-  function stopAnimation(button) {
-    const entry = animations.get(button)
-    if (entry === undefined) return
-    entry.animation.cancel()
-    animations.delete(button)
-  }
-
-  function timelineFor(port) {
-    if (timelineSource !== port) {
-      timelineSource = port
-      scrollTimeline = new ScrollTimeline({ source: port, axis: 'block' })
+  function observeGeometry() {
+    if (!resizeObserver) return
+    const column = root.querySelector('[data-chat-flow]')
+    for (const el of [root, column]) {
+      if (!el || resized.has(el)) continue
+      resized.add(el)
+      resizeObserver.observe(el)
     }
-    return scrollTimeline
+  }
+
+  function restoreRailButtons() {
+    for (const entry of rails.values()) {
+      const button = entry.el.querySelector(':scope > button.av-face')
+      if (!button) continue
+      const host = landingHost(entry.segment)
+      if (host) host.prepend(button)
+      clearVars(button)
+    }
+  }
+
+  function ensureLayer(column) {
+    if (layer && layer.isConnected && layer.parentElement === column) return layer
+    restoreRailButtons()
+    rails.clear()
+    layer?.remove()
+    layer = document.createElement('div')
+    layer.className = 'av-rails'
+    column.appendChild(layer)
+    return layer
+  }
+
+  function cleanupRails(used) {
+    for (const [segment, entry] of rails) {
+      if (used.has(segment)) continue
+      const button = entry.el.querySelector(':scope > button.av-face')
+      if (button) {
+        const host = landingHost(segment)
+        if (host) {
+          host.prepend(button)
+          clearVars(button)
+        }
+      }
+      entry.el.remove()
+      rails.delete(segment)
+    }
+    if (layer && rails.size === 0) {
+      layer.remove()
+      layer = null
+    }
   }
 
   function measure() {
     frame = 0
     if (!flags.stickyAvatar) return
-    if (resizeObserver && !column) {
-      column = root.querySelector('[data-chat-flow]')
-      if (column) resizeObserver.observe(column)
+    observeGeometry()
+    syncProcess()
+    const column = root.querySelector('[data-chat-flow]')
+    const colRect = column?.getBoundingClientRect()
+    const rowButtons = [...root.querySelectorAll(ROW_BUTTONS)]
+    const railButtons = layer
+      ? [...layer.querySelectorAll(':scope > .av-rail > button.av-face[data-who="assistant"]')]
+      : []
+    const buttons = [...new Set([...rowButtons, ...railButtons])]
+    if (!buttons.length) {
+      cleanupRails(new Set())
+      return
     }
-    const buttons = root.querySelectorAll(
-      '[data-av-role="user"] > button.av-face[data-who="user"], [data-av-role="assistant"] > button.av-face[data-who="assistant"]')
-    if (!buttons.length) return
-    const port = findScrollport()
-    if (!port) return
-    const portRect = port.getBoundingClientRect()
-    const stickyTop = portRect.top + TOP_GAP
-    const scrollTop = port.scrollTop
-    const scrollMax = Math.max(1, port.scrollHeight - port.clientHeight)
-    // Read phase: collect every rectangle first, then write only our styles.
+    // Read phase: collect every rectangle first, then write only our own DOM
+    // and inline styles.
     const pending = []
+    const usedSegments = new Set()
+    // Expanded process-group hints ("已完成分析", "已读取文件", ...) can lead
+    // an exchange segment before its first assistant flowItem. Include their
+    // visible roots in the same segment's rail bounds so the avatar starts
+    // beside them too.
+    const groupsBySegment = new Map()
+    for (const group of root.querySelectorAll('[data-chat-group-key]')) {
+      if (!visible(group) || group.dataset.chatTurn == null) continue
+      const segment = groupSegment(group)
+      const list = groupsBySegment.get(segment)
+      if (list) list.push(group)
+      else groupsBySegment.set(segment, [group])
+    }
+    // The turn tail holds the assistant actions, usage and feature panels such
+    // as edited files. It belongs to the last exchange segment, so the avatar
+    // stays beside that area instead of leaving at the end of the text row.
+    const tailsBySegment = new Map()
+    for (const tail of root.querySelectorAll('[data-chat-flow-kind="turn-tail"]')) {
+      if (!visible(tail)) continue
+      const segment = groupSegment(tail)
+      const list = tailsBySegment.get(segment)
+      if (list) list.push(tail)
+      else tailsBySegment.set(segment, [tail])
+    }
     for (const button of buttons) {
-      const host = button.parentElement?.closest('[data-av-role]')
-      if (!host) continue
-      const role = host.dataset.avRole
+      const rail = button.parentElement?.classList?.contains('av-rail') ? button.parentElement : null
+      const segment = rail ? rail.dataset.avSegment : (() => {
+        const el = button.parentElement?.closest('[data-av-role]')
+        return el?.dataset.avRole === 'assistant' ? groupSegment(el) : ''
+      })()
+      let host = rail
+        ? (processFaces.get(segment)?.host || null)
+        : button.parentElement?.closest('[data-av-role]')
+      const role = rail ? 'assistant' : host?.dataset.avRole
       if (role !== 'user' && role !== 'assistant') continue
-      const hostRect = host.getBoundingClientRect()
-      const lines = linesOf(host, role)
-      let top = Infinity
-      let bottom = -Infinity
-      for (const line of lines) {
-        const rect = line.getBoundingClientRect()
-        if (rect.top < top) top = rect.top
-        if (rect.bottom > bottom) bottom = rect.bottom
+      const turn = rail ? rail.dataset.chatTurn : host.dataset.chatTurn
+      if (role === 'assistant') {
+        const lines = linesForSegment(segment, host)
+        if (!lines.length) {
+          // Keep the rail and its button while the turn is temporarily without
+          // visible rows (for example during a fold batch).
+          if (rail) usedSegments.add(segment)
+          continue
+        }
+        const groups = groupsBySegment.get(segment) || []
+        const tails = tailsBySegment.get(segment) || []
+        if (lines.length > 1 || groups.length || tails.length) {
+          if (!column || !colRect) continue
+          let top = Infinity
+          let bottom = -Infinity
+          for (const el of [...lines, ...groups, ...tails]) {
+            const r = el.getBoundingClientRect()
+            if (r.top < top) top = r.top
+            if (r.bottom > bottom) bottom = r.bottom
+          }
+          if (!(bottom - top > 0.01)) continue
+          pending.push({ mode: 'rail', button, turn, segment, top: top - colRect.top, height: bottom - top })
+          usedSegments.add(segment)
+          continue
+        }
+        // A single visible row gets the normal in-row native sticky treatment.
+        if (!host) host = rowForSegment(segment)
+        if (!host) {
+          if (rail) usedSegments.add(segment)
+          continue
+        }
       }
-      const firstTop = Math.min(top, hostRect.top) + 1
+      if (!host) continue
+      const hr = host.getBoundingClientRect()
       const height = button.getBoundingClientRect().height || 28
-      const distance = bottom - firstTop - height - BOTTOM_GAP
-      if (distance <= 0.01) {
-        pending.push([button, null])
-        continue
-      }
-      // Assistant turns can span continuation rows, so CSS sticky (bounded by
-      // one containing block) only suffices for a single-row reply. User rows
-      // and single-row replies pin natively; the browser owns every scroll
-      // frame and there is no keyframe animation to lag behind.
-      if (NATIVE_POSITION_STICKY && (role === 'user' || lines.length === 1)) {
-        pending.push([button, { native: true }])
-        continue
-      }
-      if (NATIVE_SCROLL_TIMELINE) {
-        const start = firstTop + scrollTop - stickyTop
-        pending.push([button, { frames: stickyKeyframes({ start, distance, scrollMax }), port }])
-      } else {
-        const target = resolveStickyTop({ natural: firstTop, sticky: stickyTop, bottomLimit: bottom - height - BOTTOM_GAP })
-        const delta = Math.round((target - firstTop) * 100) / 100
-        pending.push([button, Math.abs(delta) < 0.01 ? '' : delta + 'px'])
-      }
+      const distance = hr.bottom - (hr.top + 1) - height - BOTTOM_GAP
+      pending.push({ mode: 'row', button, host, native: distance > 0.01 })
     }
     // Write phase.
-    if (NATIVE_SCROLL_TIMELINE) {
-      for (const [button, data] of pending) {
-        if (data === null) {
-          stopAnimation(button)
-          clearVars(button)
-          continue
+    if (pending.some(p => p.mode === 'rail') && column) ensureLayer(column)
+    for (const p of pending) {
+      if (p.mode === 'rail') {
+        let entry = rails.get(p.segment)
+        if (!entry) {
+          const el = document.createElement('div')
+          el.className = 'av-rail'
+          el.dataset.chatTurn = String(p.turn)
+          el.dataset.avSegment = p.segment
+          layer.appendChild(el)
+          entry = { el, turn: p.turn, segment: p.segment }
+          rails.set(p.segment, entry)
         }
-        if (data.native) {
-          stopAnimation(button)
-          if (!button.hasAttribute('data-av-stick')) button.setAttribute('data-av-stick', '')
-          if (!button.hasAttribute('data-av-native-stick')) button.setAttribute('data-av-native-stick', '')
-          for (const name of STICK_VARS) button.style.removeProperty(name)
-          button.style.removeProperty('--av-sticky-top')
-          continue
-        }
-        if (button.hasAttribute('data-av-native-stick')) button.removeAttribute('data-av-native-stick')
-        const key = data.frames.map(frame => `${frame.offset}:${frame.translate}`).join(';')
-        const existing = animations.get(button)
-        if (existing === undefined || existing.source !== data.port) {
-          stopAnimation(button)
-          const animation = button.animate(data.frames, {
-            timeline: timelineFor(data.port), fill: 'both', easing: 'linear',
-          })
-          animations.set(button, { animation, key, source: data.port })
-        } else if (existing.key !== key) {
-          existing.animation.effect.setKeyframes(data.frames)
-          existing.key = key
-        }
-        if (!button.hasAttribute('data-av-stick')) button.setAttribute('data-av-stick', '')
-        for (const name of STICK_VARS) button.style.removeProperty(name)
-        button.style.removeProperty('--av-sticky-top')
-      }
-    } else {
-      for (const [button, value] of pending) {
-        stopAnimation(button)
-        button.removeAttribute('data-av-stick')
-        button.removeAttribute('data-av-native-stick')
-        for (const key of STICK_VARS) button.style.removeProperty(key)
-        if (value && typeof value === 'object' && value.native) {
-          button.setAttribute('data-av-stick', '')
-          button.setAttribute('data-av-native-stick', '')
-          button.style.removeProperty('--av-sticky-top')
-          continue
-        }
-        if (button.style.getPropertyValue('--av-sticky-top') !== value) {
-          if (value) button.style.setProperty('--av-sticky-top', value)
-          else button.style.removeProperty('--av-sticky-top')
+        if (p.button.parentElement !== entry.el) entry.el.append(p.button)
+        entry.el.style.top = p.top.toFixed(2) + 'px'
+        entry.el.style.height = p.height.toFixed(2) + 'px'
+        clearVars(p.button)
+      } else {
+        if (p.button.parentElement !== p.host) p.host.prepend(p.button)
+        if (p.native) {
+          if (!p.button.hasAttribute('data-av-native-stick')) p.button.setAttribute('data-av-native-stick', '')
+        } else {
+          clearVars(p.button)
         }
       }
     }
+    cleanupRails(usedSegments)
   }
 
   const clearSticky = () => {
     if (frame && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(frame)
     frame = 0
-    for (const button of root.querySelectorAll('.av-face')) {
-      stopAnimation(button)
-      clearVars(button)
-    }
+    restoreRailButtons()
+    rails.clear()
+    layer?.remove()
+    layer = null
+    for (const button of root.querySelectorAll('.av-face')) clearVars(button)
   }
 
-  const onScroll = () => schedule()
   const onResize = () => schedule()
   const onMutation = () => {
+    syncProcess()
     syncActions()
     schedule()
   }
 
   function syncWatchers() {
-    // Native scroll timelines need no scroll listener. Both paths still watch
-    // layout changes to refresh the static parameters. The fallback keeps the
-    // per-scroll path only for engines without ScrollTimeline.
-    const wantScroll = flags.stickyAvatar && !NATIVE_SCROLL_TIMELINE
-    if (wantScroll && !listeningScroll) {
-      listeningScroll = true
-      root.addEventListener('scroll', onScroll, { capture: true, passive: true })
-    } else if (!wantScroll && listeningScroll) {
-      listeningScroll = false
-      root.removeEventListener('scroll', onScroll, { capture: true })
-    }
-    const wantResize = flags.stickyAvatar
-    if (wantResize && !listeningResize) {
+    const wantLayout = flags.stickyAvatar
+    if (wantLayout && !listeningResize) {
       listeningResize = true
       window.addEventListener('resize', onResize, { passive: true })
       if (typeof ResizeObserver === 'function') {
         resizeObserver = new ResizeObserver(() => schedule())
-        resizeObserver.observe(root)
-        column = root.querySelector('[data-chat-flow]')
-        if (column) resizeObserver.observe(column)
+        resized = new WeakSet()
+        observeGeometry()
       }
-    } else if (!wantResize && listeningResize) {
+    } else if (!wantLayout && listeningResize) {
       listeningResize = false
       window.removeEventListener('resize', onResize)
       resizeObserver?.disconnect()
       resizeObserver = undefined
-      column = undefined
+      resized = new WeakSet()
     }
-    const wantMutations = flags.stickyAvatar || flags.alignActionBar
+    const wantMutations = flags.stickyAvatar || flags.alignActionBar || flags.processAvatar
     if (wantMutations && !listeningMutations) {
       listeningMutations = true
       if (typeof MutationObserver === 'function') {
@@ -313,24 +425,26 @@ export function layoutEngine(root, tracks) {
     root.toggleAttribute('data-av-sticky', flags.stickyAvatar)
     root.toggleAttribute('data-av-align', flags.alignActionBar)
     root.toggleAttribute('data-av-symmetric', flags.symmetricGutter)
+    root.toggleAttribute('data-av-process', flags.processAvatar)
     syncWatchers()
+    syncProcess()
     syncActions()
     if (flags.stickyAvatar) schedule()
     else if (previous.stickyAvatar || frame) clearSticky()
   }
 
   function dispose() {
-    // Ensure every observer, animation and inline offset is released on unmount.
     flags = normalizeLayout(undefined)
     syncWatchers()
+    clearProcessFaces()
     clearSticky()
     syncActions()
     root.removeAttribute('data-av-sticky')
     root.removeAttribute('data-av-align')
     root.removeAttribute('data-av-symmetric')
+    root.removeAttribute('data-av-process')
     for (const el of root.querySelectorAll('[data-av-align-actions]')) el.removeAttribute('data-av-align-actions')
-    timelineSource = undefined
-    scrollTimeline = undefined
+    for (const el of root.querySelectorAll('[data-av-align-group]')) el.removeAttribute('data-av-align-group')
   }
 
   return { configure, dispose }

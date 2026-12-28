@@ -38,9 +38,9 @@ test('bad headers, unknown presets, invalid crops and trailing bytes fail closed
 })
 
 test('layout switches survive export and import',async () => {
-  const input = {...pair,layout:{stickyAvatar:true,alignActionBar:false,symmetricGutter:true}}
+  const input = {...pair,layout:{stickyAvatar:true,alignActionBar:false,symmetricGutter:true,processAvatar:false}}
   const restored = await unpack(await archive(input),signal)
-  assert.deepEqual(restored.layout,{stickyAvatar:true,alignActionBar:false,symmetricGutter:true})
+  assert.deepEqual(restored.layout,{stickyAvatar:true,alignActionBar:false,symmetricGutter:true,processAvatar:false})
 })
 
 test('history ignores unrelated settings and retains distinct saved framing up to capacity',() => {

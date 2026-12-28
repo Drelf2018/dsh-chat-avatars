@@ -25,9 +25,32 @@ export function attach(root, nodes, interactive) {
     button.setAttribute('aria-label', t('头像操作') + ' · ' + button.title)
   }
   const rows = new Map()
-  // One portrait per mounted turn. Process folding can change the first
-  // visible answer without changing a single chat node.
+  // One portrait per mounted exchange segment. A steering/user message inside
+  // the same DSH turn starts a new segment, so each answer gets its own avatar.
   const turns = new Map()
+  const boundaryIds = new WeakMap()
+  let nextBoundary = 0
+  const boundarySelector = '[data-chat-flow-kind="user"], [data-chat-flow-kind="steering"], [data-av-role="user"]'
+  // Exchange segment key: DSH turn plus the last user/steering row before this
+  // node in document order. The key is stable while that boundary node lives.
+  function segmentOf(element) {
+    if (!element) return ''
+    const turn = element.dataset.chatTurn
+    if (turn == null) return ''
+    let boundary = null
+    for (const user of root.querySelectorAll(boundarySelector)) {
+      if (user.dataset.chatTurn !== turn) continue
+      if (user === element) { boundary = user; break }
+      if (user.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING) boundary = user
+    }
+    if (!boundary) return 't' + turn + ':0'
+    let id = boundaryIds.get(boundary)
+    if (id == null) {
+      id = ++nextBoundary
+      boundaryIds.set(boundary, id)
+    }
+    return 't' + turn + ':u' + id
+  }
   // A live turn may spend minutes on tools before its first text block.
   // Keep the interactive portrait next to its own prompt until that reply
   // takes over. Do not assign a sender to context, reasoning or tool rows.
@@ -38,8 +61,8 @@ export function attach(root, nodes, interactive) {
   function syncWork() {
     workPending = false
     if (!activeTurn || !showWorking) return working.remove()
-    const replies = turns.get(activeTurn)
-    if (replies) {
+    for (const [key, replies] of turns) {
+      if (!key.startsWith('t' + activeTurn + ':')) continue
       for (const el of replies) {
         if (el.dataset.avRole === 'assistant') return working.remove()
       }
@@ -57,7 +80,7 @@ export function attach(root, nodes, interactive) {
   function group(element, turn) {
     const previous = element.dataset.avRole === 'assistant' || element.dataset.avRole === 'continuation'
     if (!turn && !previous) return
-    const key = rows.get(element)?.turn
+    const key = rows.get(element)?.segment
     if (!key) return
     const items = turns.get(key) || new Set()
     if (turn) items.add(element)
@@ -100,25 +123,24 @@ export function attach(root, nodes, interactive) {
       const binding = rows.get(target)
       if (!binding) continue
       binding.near = isIntersecting
-      const turn = binding.turn
       if (isIntersecting) {
         pending.delete(binding)
         binding.start()
-        // A continuation row can be in view while the turn's first assistant
-        // row (which owns the only avatar button) is still far above it. Start
-        // that representative too so sticky positioning can keep the avatar
-        // beside the continuation rows.
-        const representative = turnRepresentative(turn)
+        // A continuation row can be in view while its exchange segment's
+        // first assistant row (which owns the only avatar button) is still far
+        // above it. Start that representative too so sticky positioning can
+        // keep the avatar beside the continuation rows.
+        const representative = segmentRepresentative(binding.segment)
         if (representative && representative !== binding && !representative.unsubscribe) representative.start()
-      } else if (binding.element?.dataset.avRole === 'assistant' && turnNear(turn, binding.element)) {
+      } else if (binding.element?.dataset.avRole === 'assistant' && segmentNear(binding.segment, binding.element)) {
         // Keep the representative mounted while another row of the same
-        // message is near the viewport; pausing here would remove a sticky
-        // avatar from the middle of a multi-row reply.
+        // exchange segment is near the viewport; pausing here would remove a
+        // sticky avatar from the middle of the reply.
       } else {
         pause(binding)
         if (binding.element?.dataset.avRole === 'continuation') {
-          const representative = turnRepresentative(turn)
-          if (representative && !turnNear(turn)) pause(representative)
+          const representative = segmentRepresentative(binding.segment)
+          if (representative && !segmentNear(binding.segment)) pause(representative)
         }
       }
     }
@@ -130,17 +152,17 @@ export function attach(root, nodes, interactive) {
     try { binding.unsubscribe?.() } catch { /* Already released by host. */ }
     binding.unsubscribe = null
   }
-  function turnNear(turn, except) {
-    if (!turn) return false
-    for (const el of turns.get(turn) || []) {
+  function segmentNear(segment, except) {
+    if (!segment) return false
+    for (const el of turns.get(segment) || []) {
       if (el === except) continue
       if (rows.get(el)?.near) return true
     }
     return false
   }
-  function turnRepresentative(turn) {
-    if (!turn) return null
-    for (const el of turns.get(turn) || []) {
+  function segmentRepresentative(segment) {
+    if (!segment) return null
+    for (const el of turns.get(segment) || []) {
       const binding = rows.get(el)
       if (binding && el.dataset.avRole === 'assistant') return binding
     }
@@ -158,6 +180,7 @@ export function attach(root, nodes, interactive) {
     reports.delete(element)
     element.classList.remove('av-related')
     element.removeAttribute('data-av-role')
+    element.removeAttribute('data-av-segment')
   }
   function bind(element) {
     if (element.closest(session) !== root) return
@@ -166,7 +189,8 @@ export function attach(root, nodes, interactive) {
     if (!key || !kind || !root.contains(element)) return
     if (kind === 'assistant-step' && part === 'reasoning') return
     const source = nodes.source(key)
-    const binding = { turn: element.dataset.chatTurn, element, near: false }
+    const binding = { turn: element.dataset.chatTurn, segment: segmentOf(element), element, near: false }
+    element.dataset.avSegment = binding.segment
     function paint() {
       let role, id
       try {
@@ -271,7 +295,7 @@ export function attach(root, nodes, interactive) {
     root.querySelectorAll(row).forEach(bind)
     observer.observe(root, { subtree: true, childList: true, attributeFilter: attributes })
     return {
-      dispose, senders, turns,
+      dispose, senders, turns, segmentOf,
       work(turn) {
         activeTurn = Number.isSafeInteger(turn) ? String(turn) : undefined
         syncWork()

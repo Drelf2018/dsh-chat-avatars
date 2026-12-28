@@ -108,7 +108,7 @@ test('state route starts empty and save persists paths, not bytes, through confi
   assert.equal(body.host, 'avatar-studio')
   assert.equal(body.migrated, false)
   assert.equal(body.revision, 0)
-  assert.deepEqual(body.current.layout, { stickyAvatar: false, alignActionBar: false, symmetricGutter: false, workingAvatar: true })
+assert.deepEqual(body.current.layout, { stickyAvatar: false, alignActionBar: false, symmetricGutter: false, workingAvatar: true, processAvatar: true })
 
   response = await fetch(env.base + '/avatar-studio/api/asset?kind=user', {
     method: 'POST', headers: { 'content-type': 'image/webp' }, body: webp(1),
@@ -177,7 +177,7 @@ test('workspace overrides inherit, explicit false survives, revisions conflict a
   assert.equal(result.status, 200)
   assert.equal(result.body.isGlobal, false)
   assert.equal(result.body.current.status, false)
-  assert.deepEqual(result.body.current.layout, { stickyAvatar: false, alignActionBar: true, symmetricGutter: true, workingAvatar: true })
+assert.deepEqual(result.body.current.layout, { stickyAvatar: false, alignActionBar: true, symmetricGutter: true, workingAvatar: true, processAvatar: true })
   assert.deepEqual(result.body.overrides, { status: false, layout: { stickyAvatar: false, alignActionBar: true } })
   assert.equal(result.body.revision, 1)
   // Other workspaces inherit the global values untouched.
@@ -209,7 +209,7 @@ test('workspace overrides inherit, explicit false survives, revisions conflict a
   result = await json(await save({ scope: 'ws-a', revision: 1, undo: true }))
   assert.equal(result.status, 200)
   // Undo removed ws-a's only override, so it now inherits the *current* global.
-  assert.deepEqual(result.body.current.layout, { stickyAvatar: false, alignActionBar: false, symmetricGutter: true, workingAvatar: true })
+assert.deepEqual(result.body.current.layout, { stickyAvatar: false, alignActionBar: false, symmetricGutter: true, workingAvatar: true, processAvatar: true })
   assert.equal(result.body.current.status, false)
   assert.deepEqual(result.body.overrides, {})
   assert.equal(result.body.revision, 2)
@@ -401,7 +401,7 @@ test('stateOf reads volatile getters and ignores absent fields safely', () => {
   const wrapped = {}
   for (const [key, value] of Object.entries(state)) wrapped[key] = { get: () => value }
   const read = stateOf(wrapped)
-  assert.deepEqual(read.global.layout, { stickyAvatar: false, alignActionBar: false, symmetricGutter: false, workingAvatar: true })
+assert.deepEqual(read.global.layout, { stickyAvatar: false, alignActionBar: false, symmetricGutter: false, workingAvatar: true, processAvatar: true })
   assert.equal(read.migration.legacyImported, false)
   assert.equal(stateOf(undefined).revisions.global, 0)
 })

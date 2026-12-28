@@ -157,8 +157,8 @@ dialog.av-dialog::backdrop { background: #0d1c2d66 }
 }
 .av-face .av-five[popover]{background:transparent}
 .av-face :is(.av-image,.av-five)[popover]::backdrop {background:transparent;pointer-events:none}
-[data-av-role] .av-face:is(.av-dragging,.av-airborne){outline:none}
-[data-av-role] .av-ready .av-image{outline:1.5px solid #6e8bff;outline-offset:3px}
+:is([data-av-role],.av-rail) .av-face:is(.av-dragging,.av-airborne){outline:none}
+:is([data-av-role],.av-rail) .av-ready .av-image{outline:1.5px solid #6e8bff;outline-offset:3px}
 
 /* Opt-in display effects. Every rule is gated by a root attribute and is
    completely inert when the matching switch is off. */
@@ -176,8 +176,16 @@ dialog.av-dialog::backdrop { background: #0d1c2d66 }
 [data-av-align][data-av-child] [data-chat-flow-kind="turn-tail"][data-av-align-actions] { padding-inline-start: calc(var(--av-agent) + 8px); }
 [data-av-align][data-av-symmetric] [data-chat-flow-kind="turn-tail"][data-av-align-actions] { padding-inline-start: var(--av-gutter); }
 [data-av-align][data-av-symmetric][data-av-child] [data-chat-flow-kind="turn-tail"][data-av-align-actions] { padding-inline-start: var(--av-gutter); }
+/* Process-group hints (for example "ran code / wrote files") are not message
+   rows, but they live in the same message column. Reuse the existing switches:
+   symmetric gutters inset both sides, action alignment brings the left edge to
+   the assistant body, and neither adds a separate switch. */
+[data-av-symmetric] [data-chat-group-key] { padding-inline: var(--av-gutter); }
+[data-av-align] [data-chat-group-key][data-av-align-group] { padding-inline-start: calc(var(--av-diameter) + 8px); }
+[data-av-align][data-av-child] [data-chat-group-key][data-av-align-group] { padding-inline-start: calc(var(--av-agent) + 8px); }
+[data-av-align][data-av-symmetric] [data-chat-group-key][data-av-align-group] { padding-inline-start: var(--av-gutter); }
 
-[data-av-sticky] [data-av-role] > button.av-face { inset-block-start: calc(1px + var(--av-sticky-top, 0px)); z-index: 2; }
+[data-av-sticky] [data-av-role] > button.av-face { z-index: 2; }
 /* Single-row messages: the button is the first in-flow child of its row.
    Floating it into the reserved gutter with a negative margin removes it from
    the text flow, and `position: sticky` lets the browser pin it natively with
@@ -196,6 +204,37 @@ dialog.av-dialog::backdrop { background: #0d1c2d66 }
   margin-block: 1px -1px;
   margin-inline: 0 calc(-1 * (var(--av-side) + 8px));
 }
-/* Multi-row assistant turns: a ScrollTimeline animation created in layout.js
-   drives the same first-row button through `translate` on the compositor. */
-[data-av-sticky] [data-av-role] > button.av-face[data-av-stick]:not([data-av-native-stick]) { will-change: translate; }
+/* AI replies that span multiple rows, visible process groups or a visible
+   turn-tail: an absolute layer inside DSH's already-relative column holds one
+   rail per exchange segment. The rail matches that segment's visible rows,
+   groups and turn-tail and contains the same avatar button, so native sticky
+   is bounded by the rail without any keyframes or scroll listeners. */
+.av-rails {
+  position: absolute;
+  inset: 0;
+  margin: 0 !important;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.av-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  padding-bottom: 2px;
+  pointer-events: none;
+  --av-side: var(--av-diameter);
+}
+[data-av-child] .av-rail { --av-side: var(--av-agent); }
+[data-av-sticky] .av-rail > button.av-face[data-who="assistant"] {
+  position: sticky;
+  inset: 8px auto auto 0;
+  margin: 1px 0 0;
+  float: none;
+  z-index: 2;
+  pointer-events: auto;
+  translate: none;
+  will-change: auto;
+}
